@@ -36,7 +36,9 @@
   <!-- SLOT GUARD A (03) . DO NOT EDIT ADJACENT GUARD LINES      -->
   <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
   <!-- ============================================================ -->
-  <!-- PROJECT_SLOT:marketplace-ml -->
+  <url>
+    <loc>https://softwareplusai.github.io/projects/marketplace-ml/</loc>
+  </url>
   <!-- ============================================================ -->
   <!-- SLOT GUARD B (03) . END OF ISOLATED MERGE BOUNDARY        -->
   <!-- ============================================================ -->
