@@ -64,7 +64,9 @@
   <!-- SLOT GUARD A (07) . DO NOT EDIT ADJACENT GUARD LINES      -->
   <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
   <!-- ============================================================ -->
-  <!-- PROJECT_SLOT:shopbot -->
+  <url>
+    <loc>https://softwareplusai.github.io/projects/shopbot/</loc>
+  </url>
   <!-- ============================================================ -->
   <!-- SLOT GUARD B (07) . END OF ISOLATED MERGE BOUNDARY        -->
   <!-- ============================================================ -->
