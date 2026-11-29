@@ -160,18 +160,18 @@ img { max-width: 100%; display: block; }
 h1 {
   margin: 0;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(2.1rem, 4.8vw, 3.5rem);
-  line-height: 1.06;
+  font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+  line-height: 1.08;
   letter-spacing: -0.035em;
-  max-width: 22ch;
+  max-width: min(16em, 100%);
 }
 
 .dek {
-  margin: 1rem 0 0;
-  max-width: 44rem;
-  color: var(--muted);
-  font-size: 1.06rem;
-  line-height: 1.6;
+  margin: 1.1rem 0 0;
+  max-width: 40rem;
+  color: #3e5c74;
+  font-size: 1.08rem;
+  line-height: 1.65;
 }
 
 .hero-banner .dek {
@@ -413,10 +413,10 @@ h1 {
 }
 
 .card-summary {
-  margin: 0.2rem 0 0.4rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-  line-height: 1.55;
+  margin: 0.15rem 0 0.35rem;
+  font-size: 0.98rem;
+  color: #3e5c74;
+  line-height: 1.6;
   flex: 1;
 }
 
@@ -444,10 +444,17 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--signal);
+}
+
+.card-cta span:first-child {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.78rem;
 }
 
 .portal-footer {
@@ -504,3 +511,9 @@ h1 {
 }
 
 .missing a { font-weight: 600; color: var(--signal); }
+
+@media (max-width: 720px) {
+  .hero-banner { border-radius: 16px; padding: 1.4rem 1.2rem; }
+  .portal-footer { padding: 1.4rem; }
+  .card-cta { align-items: flex-start; }
+}
