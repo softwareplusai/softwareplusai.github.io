@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise Text-to-SQL & SACA Private AI - Software+AI Projects</title>
+  <meta name="description" content="Case study: Air-gapped Milvus RAG Text-to-SQL across Trino, PostgreSQL, and MongoDB with SACA zero-downtime Gemma-3 27B serving and nightly LLM-as-Judge CI.">
+  <link rel="canonical" href="https://softwareplusai.github.io/projects/text2sql/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enterprise Text-to-SQL & SACA Private AI - Software+AI Projects">
+  <meta property="og:description" content="Case study: Air-gapped Milvus RAG Text-to-SQL across Trino, PostgreSQL, and MongoDB with SACA zero-downtime Gemma-3 27B serving and nightly LLM-as-Judge CI.">
+  <meta property="og:url" content="https://softwareplusai.github.io/projects/text2sql/">
+  <meta property="og:image" content="https://softwareplusai.github.io/projects/text2sql/assets/hero.png">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../newsletter.css">
+</head>
+<body>
+  <header class="spai-bar">
+    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Field Dispatch . Issue 04</span></a>
+    <nav class="spai-links" aria-label="Portal navigation">
+      <a href="../../">Overview</a>
+      <a href="../">All Projects</a>
+      <a href="../../demo/">Live Demos</a>
+      <a href="https://softwareplusai.com/">Company Site</a>
+      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build Something Similar</a>
+    </nav>
+  </header>
+  <main class="issue-shell">
+    <div class="issue-meta-bar">
+      <span><strong>Issue 04</strong> . Enterprise Data, On-Premise LLMs &amp; CI/CD Quality Gates</span>
+      <span>Deployment: 100% On-Premise . Trino, PostgreSQL &amp; MongoDB</span>
+    </div>
+
+    <h1 class="issue-title">Enterprise Text-to-SQL &amp; SACA Private AI Suite</h1>
+    <p class="issue-Standfirst">Enterprise executives want instant answers from their data lakehouse, but regulated organizations cannot ship production schemas or customer rows to external cloud LLM APIs-nor can they tolerate hallucinated SQL joins. We engineered a decoupled Milvus RAG Text-to-SQL platform backed by on-premise Gemma-3 27B serving (`SACA`) and a nightly Jenkins `LLM-as-Judge` evaluation pipeline.</p>
+
+    <div class="tag-row">
+      <span class="tag-chip">Milvus Vector Store</span>
+      <span class="tag-chip">all-MiniLM-L6-v2 Embeddings</span>
+      <span class="tag-chip">Trino + PostgreSQL + MongoDB</span>
+      <span class="tag-chip">Gemma-3 27B on vLLM &amp; Ollama</span>
+      <span class="tag-chip">Zero-Downtime `fast-restart`</span>
+      <span class="tag-chip">Jenkins Groovy Nightly Judge</span>
+    </div>
+
+    <figure class="hero-showcase">
+      <img src="assets/hero.webp" alt="Enterprise Text-to-SQL and SACA Private AI showcase with Trino SQL generation and Jenkins LLM-as-Judge gate" width="2560" height="1600">
+      <figcaption>
+        <span><strong>Full System Showcase</strong> . Schema-grounded SQL synthesis, plain-English executive summary, private 27B serving, and nightly CI evaluation.</span>
+        <span>Air-Gapped &amp; On-Premise Ready</span>
+      </figcaption>
+    </figure>
+
+    <section class="kpi-strip" aria-label="System highlights">
+      <div class="kpi-box"><strong>2 Services</strong><span>Clean split between schema retrieval (`rag_app`) and sandboxed execution (`rest_api`)</span></div>
+      <div class="kpi-box"><strong>3 Engines</strong><span>Unified natural-language interface across Trino, PostgreSQL, and MongoDB</span></div>
+      <div class="kpi-box"><strong>27B On-Prem</strong><span>Served locally on vLLM + Ollama via SACA with zero external data egress</span></div>
+      <div class="kpi-box"><strong>01:00 Nightly</strong><span>Automated Jenkins Groovy CI booting Trino &amp; grading SQL with an LLM judge</span></div>
+    </section>
+
+    <div class="newsletter-grid">
+      <section class="dispatch-sec">
+        <p class="sec-kicker">01 . Architecture</p>
+        <h2>Why Naive Text-to-SQL Fails at Enterprise Scale-and How We Solved It</h2>
+        <p>Dumping 400+ warehouse tables into an LLM context window blows past token budgets and confuses column names across schemas. Our architecture separates knowledge retrieval from query execution: <code>rag_app</code> indexes table DDLs, foreign-key lineage, enum values, and verified analyst query pairs in <strong>Milvus</strong> using <code>all-MiniLM-L6-v2</code>, pruning each prompt down to the exact tables and business glossary rules needed.</p>
+        <figure class="plate-figure">
+          <img src="assets/architecture.webp" alt="Two-service Milvus RAG and multi-engine execution architecture diagram" loading="lazy">
+          <figcaption><strong>Plate 01 . End-to-End Guardrail Architecture</strong> . Semantic schema pruning, dialect synthesis, AST read-only enforcement, and SACA warm-GPU operations.</figcaption>
+        </figure>
+      </section>
+
+      <section class="specimen" aria-labelledby="sql-sandbox-title">
+        <p class="sec-kicker">02 . Interactive Specimen</p>
+        <h2 id="sql-sandbox-title">Inspect Multi-Engine Retrieval, Query Generation &amp; Nightly Judge Grading</h2>
+        <p>Switch across all three supported enterprise data engines below to see how the RAG layer prunes schemas, generates dialect-accurate queries, and verifies output in CI.</p>
+        <div class="spec-tabs" id="sql-tabs">
+          <button type="button" class="spec-tab is-active" data-engine="trino">Trino Federated Lakehouse</button>
+          <button type="button" class="spec-tab" data-engine="postgres">PostgreSQL Operational Replica</button>
+          <button type="button" class="spec-tab" data-engine="mongo">MongoDB Document Pipeline</button>
+        </div>
+        <div class="spec-panel">
+          <div id="sql-question" style="font-weight:700;color:#ffffff;font-size:1.02rem;margin-bottom:0.5rem;"></div>
+          <div id="sql-retrieved" style="font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:#38bdf8;margin-bottom:0.5rem;"></div>
+          <pre class="code-block" id="sql-code"></pre>
+          <div id="sql-summary" style="font-size:0.9rem;color:#6ee7b7;margin-top:0.6rem;"></div>
+        </div>
+      </section>
+
+      <section class="dispatch-sec">
+        <p class="sec-kicker">03 . Private AI Ops (`SACA`) &amp; DevOps Quality Gates</p>
+        <h2>Keeping 27-Billion-Parameter Weights Warm During Application Upgrades</h2>
+        <p>Reloading a 27B model into GPU VRAM on every backend patch creates unacceptable multi-minute outages for internal teams. Alongside the SQL suite, we built <strong>SACA</strong>-our on-premise AI assistant and operational control plane-and wired the entire stack into an automated nightly benchmark loop:</p>
+        <div class="two-col">
+          <div class="feature-card">
+            <h3>Zero-LLM-Downtime `fast-restart`</h3>
+            <p>Decouples stateless application containers from stateful vLLM &amp; Ollama GPU workers so UI and API updates roll out in seconds while 27B weights stay pinned in memory.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Transactional `accept / rollback`</h3>
+            <p>Every on-premise upgrade snapshots configuration and container state first; operators explicitly promote (`accept`) or instantaneously revert (`rollback`) with one command.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Nightly Ephemeral Trino Benchmarks</h3>
+            <p>At 01:00 AM, a declarative Jenkins Groovy pipeline deploys the latest `rag_app` + `rest_api`, spins up a seeded Trino container, and executes the golden analytical test suite.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Gemma-27B LLM-as-Judge</h3>
+            <p>Because two valid SQL queries can be written differently, our CI judge compares both AST equivalence and actual returned result sets before blessing a prompt or model change.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="conversion-box">
+      <div>
+        <p class="sec-kicker" style="color:#7dd3fc;">Work With Software+AI</p>
+        <h2>Need accurate natural-language analytics without sending data to the cloud?</h2>
+        <p>We deploy schema-grounded Text-to-SQL, private vLLM clusters, and automated LLM evaluation pipelines inside your own VPC or on-premise hardware.</p>
+      </div>
+      <div class="conversion-actions">
+        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email Our Engineering Team</a>
+        <a class="secondary" href="https://wa.me/96877539148">WhatsApp +968 7753 9148</a>
+        <a class="secondary" href="https://softwareplusai.com/">softwareplusai.com</a>
+      </div>
+    </section>
+
+    <nav class="issue-pager" aria-label="Adjacent project dispatches">
+      <a href="../marketplace-ml/">&larr; Previous: Ride-Hailing Marketplace ML</a>
+      <a href="../">Back to /projects Catalog</a>
+      <a href="../n8n-automation/">Next: Enterprise n8n Automation Suite &rarr;</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var EXAMPLES = {
+        trino: {
+          q: 'Question: "Compare Q3 net revenue and active enterprise accounts by region, ordered by QoQ growth."',
+          r: 'Milvus Top-3 Schemas: iceberg.billing.invoices . iceberg.crm.accounts . glossary.fiscal_quarters',
+          c: "SELECT a.region,\n       COUNT(DISTINCT a.account_id) AS active_enterprise,\n       ROUND(SUM(i.net_amount_usd) / 1e6, 2) AS q3_rev_m,\n       ROUND((SUM(i.q3_amt) - SUM(i.q2_amt)) * 100.0 / NULLIF(SUM(i.q2_amt), 0), 1) AS qoq_pct\nFROM iceberg.billing.invoices i\nJOIN iceberg.crm.accounts a ON a.account_id = i.account_id\nWHERE a.tier = 'ENTERPRISE' AND i.status = 'PAID'\nGROUP BY 1 ORDER BY qoq_pct DESC LIMIT 25;",
+          s: 'Judge CI Status: PASS (Result-set exact match vs. Golden Benchmark #14 . Execution 410ms . Read-Only Verified)'
+        },
+        postgres: {
+          q: 'Question: "Which warehouse fulfillment zones breached the 4-hour dispatch SLA more than 5 times this week?"',
+          r: 'Milvus Top-2 Schemas: public.shipments . public.warehouses . rule.sla_breach_definition',
+          c: "SELECT w.zone_code, w.city,\n       COUNT(*) FILTER (WHERE EXTRACT(EPOCH FROM (s.dispatched_at - s.created_at)) > 14400) AS sla_breaches,\n       ROUND(AVG(EXTRACT(EPOCH FROM (s.dispatched_at - s.created_at)) / 3600.0), 2) AS avg_hours\nFROM public.shipments s\nJOIN public.warehouses w ON w.id = s.warehouse_id\nWHERE s.created_at >= date_trunc('week', CURRENT_DATE)\nGROUP BY 1, 2 HAVING COUNT(*) FILTER (WHERE EXTRACT(EPOCH FROM (s.dispatched_at - s.created_at)) > 14400) > 5\nORDER BY sla_breaches DESC;",
+          s: 'Judge CI Status: PASS (PostgreSQL read-only replica role enforced . Execution 92ms)'
+        },
+        mongo: {
+          q: 'Question: "Break down customer support escalations by top 5 root-cause tags over the past 30 days."',
+          r: 'Milvus Collection Schema: support.tickets . embedded_field: resolution.tags[]',
+          c: 'db.tickets.aggregate([\n  { "$match": { "escalated": true, "createdAt": { "$gte": ISODate("2026-10-29T00:00:00Z") } } },\n  { "$unwind": "$resolution.tags" },\n  { "$group": { "_id": "$resolution.tags", "escalations": { "$sum": 1 }, "avgFirstReplyMin": { "$avg": "$metrics.firstReplyMinutes" } } },\n  { "$sort": { "escalations": -1 } },\n  { "$limit": 5 }\n])',
+          s: 'Judge CI Status: PASS (Blocked $out/$merge mutation stages . Aggregation verified)'
+        }
+      };
+      var tabs = document.querySelectorAll('#sql-tabs .spec-tab');
+      function render(key) {
+        var d = EXAMPLES[key];
+        document.getElementById('sql-question').textContent = d.q;
+        document.getElementById('sql-retrieved').textContent = d.r;
+        document.getElementById('sql-code').textContent = d.c;
+        document.getElementById('sql-summary').textContent = d.s;
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.toggle('is-active', b === t); });
+          render(t.getAttribute('data-engine'));
+        });
+      });
+      render('trino');
+    })();
+  </script>
+</body>
+</html>
