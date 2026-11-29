@@ -4,6 +4,68 @@
     <loc>https://softwareplusai.github.io/</loc>
   </url>
   <url>
+    <loc>https://softwareplusai.github.io/demo/</loc>
+  </url>
+  <url>
     <loc>https://softwareplusai.github.io/demo/lulupharmacy/</loc>
   </url>
+  <url>
+    <loc>https://softwareplusai.github.io/projects/</loc>
+  </url>
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (01) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:proptech-ai -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (01) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (02) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:voiceclub -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (02) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (03) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:marketplace-ml -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (03) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (04) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:text2sql -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (04) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (05) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:n8n-automation -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (05) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (06) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:factorr -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (06) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD A (07) . DO NOT EDIT ADJACENT GUARD LINES      -->
+  <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
+  <!-- ============================================================ -->
+  <!-- PROJECT_SLOT:shopbot -->
+  <!-- ============================================================ -->
+  <!-- SLOT GUARD B (07) . END OF ISOLATED MERGE BOUNDARY        -->
+  <!-- ============================================================ -->
 </urlset>

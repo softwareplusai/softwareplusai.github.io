@@ -1,5 +1,7 @@
-# Software+AI demos
+# Software+AI Showcase Portal (`softwareplusai.github.io`)
 
-Live previews published at https://softwareplusai.github.io/.
+Public showcase for **Software+AI** ([softwareplusai.com](https://softwareplusai.com/)):
 
-The company site is separate: https://softwareplusai.com/
+- `/` - Unified overview portal
+- `/projects/` - Completed production systems & technical case studies
+- `/demo/` - Interactive live client previews (including `/demo/lulupharmacy/`)
