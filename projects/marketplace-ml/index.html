@@ -902,7 +902,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);font-family:var(
   })();
   /* city grid */
   (function(){var host=document.getElementById('cityArt');if(!host)return;
-    var cities=[['Tehran',[1,3,4,5]],['Karaj',[1,3,4]],['Isfahan',[1,3,4]],['Shiraz',[1,3,4]],['Mashhad',[1,3,4]],['Qom',[1,3]],['Ahvaz',[1,3,4]],['Tabriz',[1,3]],['Gilan',[1]],['Mazandaran',[1]],['Hormozgan',[1]],['Qazvin',[1]],['Arak',[1]],['Urmia',[1]],['Kerman',[1]],['Yazd',[1]],['Hamedan',[1]]];
+    var cities=[['City 01',[1,3,4,5]],['City 02',[1,3,4]],['City 03',[1,3,4]],['City 04',[1,3,4]],['City 05',[1,3,4]],['City 06',[1,3]],['City 07',[1,3,4]],['City 08',[1,3]],['City 09',[1]],['City 10',[1]],['City 11',[1]],['City 12',[1]],['City 13',[1]],['City 14',[1]],['City 15',[1]],['City 16',[1]],['City 17',[1]]];
     cities.forEach(function(c){var d=document.createElement('div');d.className='c';var mx=Math.max.apply(null,c[1]);d.innerHTML='<b>'+c[0]+'</b><span class="vv">'+c[1].map(function(v){return '<span'+(v===mx&&c[1].length>1?' class="n"':'')+'>v'+v+'</span>';}).join('')+'</span>';host.appendChild(d);});
   })();
   /* platform boxes */
@@ -929,7 +929,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);font-family:var(
   })();
   /* MAPE heatmap */
   (function(){var host=document.getElementById('mapeArt');if(!host)return;
-    var cities=['Ahvaz','Ardabil','Kerman','Lorestan','Tabriz'],metrics=['rides','requests','price','distance','duration'];
+    var cities=['City A','City B','City C','City D','City E'],metrics=['rides','requests','price','distance','duration'];
     var v=[[5.3,7.4,4.4,3.5,7.7],[7.9,7.1,6.6,2.7,9.0],[9.4,7.5,2.9,2.1,6.1],[6.5,3.3,4.6,3.1,3.8],[4.4,8.0,4.8,2.7,10.2]];
     var W=560,H=280,L=78,T=30,cw=(W-L-6)/5,ch=(H-T-28)/5,svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
     metrics.forEach(function(m,j){txt(svg,L+j*cw+cw/2,20,m,{'font-family':'var(--font-mono)','font-size':'10.5','text-anchor':'middle',fill:'var(--muted)'});});
