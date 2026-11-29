@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZaminAI - Multimodal Real Estate Valuation & Voice CMA - Software+AI Projects</title>
+  <meta name="description" content="Case study of ZaminAI (zaminai.com): LightGBM + SigLIP/YOLOE multimodal property valuation across 264,454 listings, spatial maps, and an 8-agent Voice CMA.">
+  <link rel="canonical" href="https://softwareplusai.github.io/projects/zaminai/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="ZaminAI - Multimodal Real Estate Valuation & Voice CMA - Software+AI Projects">
+  <meta property="og:description" content="Case study of ZaminAI (zaminai.com): LightGBM + SigLIP/YOLOE multimodal property valuation across 264,454 listings, spatial maps, and an 8-agent Voice CMA.">
+  <meta property="og:url" content="https://softwareplusai.github.io/projects/zaminai/">
+  <meta property="og:image" content="https://softwareplusai.github.io/projects/zaminai/assets/hero.png">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../newsletter.css">
+</head>
+<body>
+  <header class="spai-bar">
+    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Field Dispatch . Issue 01</span></a>
+    <nav class="spai-links" aria-label="Portal navigation">
+      <a href="../../">Overview</a>
+      <a href="../">All Projects</a>
+      <a href="../../demo/">Live Demos</a>
+      <a href="https://softwareplusai.com/">Company Site</a>
+      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build Something Similar</a>
+    </nav>
+  </header>
+  <main class="issue-shell">
+    <div class="issue-meta-bar">
+      <span><strong>Issue 01</strong> . PropTech SaaS, Computer Vision &amp; Agentic Voice</span>
+      <span>Live Product: <a href="https://zaminai.com" target="_blank" rel="noopener">zaminai.com</a> . Web + iOS + MCP</span>
+    </div>
+
+    <h1 class="issue-title">ZaminAI: Multimodal Property Valuation &amp; 8-Agent Voice CMA</h1>
+    <p class="issue-Standfirst">Traditional automated valuation models (AVMs) are blind to the inside of a house-they know square footage and ZIP code, not whether the kitchen was gutted to quartz or stuck in 1988. We engineered ZaminAI end-to-end: combining 82 MLS &amp; ATTOM tabular attributes with 292 SigLIP and YOLOE visual features across 264,454 listings, wrapped in a SaaS studio, native iOS shell, and live 8-agent Voice CMA assistant.</p>
+
+    <div class="tag-row">
+      <span class="tag-chip">Next.js 16 + React 19</span>
+      <span class="tag-chip">FastAPI AI Microservice</span>
+      <span class="tag-chip">LightGBM Valuation &amp; Comp Ranking</span>
+      <span class="tag-chip">SigLIP + YOLOE Vision</span>
+      <span class="tag-chip">Deck.gl Spatial Choropleths</span>
+      <span class="tag-chip">8-Agent Voice CMA + MCP</span>
+      <span class="tag-chip">iOS WKWebView App</span>
+      <span class="tag-chip">Paddle Subscriptions</span>
+    </div>
+
+    <figure class="hero-showcase">
+      <img src="assets/hero.webp" alt="ZaminAI desktop CMA studio and iOS Zam Voice CMA assistant showcase" width="2560" height="1600">
+      <figcaption>
+        <span><strong>Full Product Showcase</strong> . Desktop CMA valuation workspace paired with the iOS Zam Voice CMA assistant.</span>
+        <span>386 multimodal features . San Diego County</span>
+      </figcaption>
+    </figure>
+
+    <section class="kpi-strip" aria-label="Verified system scale">
+      <div class="kpi-box"><strong>264,454</strong><span>Total MLS &amp; ATTOM parcel listings ingested (158,346 modeled non-lease sales)</span></div>
+      <div class="kpi-box"><strong>386</strong><span>Combined features: 82 tabular property/tract signals + 292 SigLIP &amp; YOLOE visual embeddings</span></div>
+      <div class="kpi-box"><strong>12,925</strong><span>Micro street-area polygons alongside 189 neighborhoods &amp; 14 macro districts</span></div>
+      <div class="kpi-box"><strong>8 Agents</strong><span>Coordinated voice &amp; chat CMA specialists exposed in-app and via OTP-authenticated MCP</span></div>
+    </section>
+
+    <div class="newsletter-grid">
+      <section class="dispatch-sec">
+        <p class="sec-kicker">01 . The Commercial Problem</p>
+        <h2>Why Realtors Still Spend Two Hours Building a CMA by Hand</h2>
+        <p>Agents preparing a Comparative Market Analysis (CMA) face a painful trade-off: consumer price estimates ignore interior condition, view quality, and lease-vs-sale pollution, while manual MLS spreadsheets force agents to eyeball dozens of listing galleries and hand-calculate UAD condition adjustments.</p>
+        <div class="callout-quote">Our core architectural thesis: let computer vision read every listing photo the way an appraiser does, fuse those visual scores with parcel-level tax and census signals, and put an 8-agent voice copilot in front of the math so an agent can build a defensible CMA from the driveway.</div>
+        <figure class="plate-figure">
+          <img src="assets/dashboard.webp" alt="ZaminAI live search and spatial discovery interface" loading="lazy">
+          <figcaption><strong>Product Interface</strong> . Live property discovery, neighborhood market pulse, and instant CMA entry flow on zaminai.com.</figcaption>
+        </figure>
+      </section>
+
+      <section class="dispatch-sec">
+        <p class="sec-kicker">02 . Multimodal Valuation &amp; Spatial Research</p>
+        <h2>Teaching LightGBM to See Kitchens, Baths, Exteriors &amp; Micro-Locations</h2>
+        <p>During research we uncovered a severe hidden failure mode in raw MLS feeds: leased properties mixed into sale records created bimodal price distributions that skewed standard regressors. After isolating 158,346 clean arms-length sales, we paired <strong>SigLIP</strong> zero-shot condition/material embeddings and <strong>YOLOE</strong> architectural object detections with ATTOM tax records and multi-scale geospatial polygons.</p>
+        <div class="plate-pair">
+          <figure>
+            <img src="assets/shap.webp" alt="SHAP feature importance chart for the ZaminAI valuation model" loading="lazy">
+            <figcaption><strong>SHAP Explainability</strong> . Every valuation exposes exact positive/negative dollar drivers rather than an opaque black-box number.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/accuracy.webp" alt="Predicted versus actual sale prices across property tiers" loading="lazy">
+            <figcaption><strong>Calibration Across Price Tiers</strong> . Predicted vs. actual validation across San Diego market segments.</figcaption>
+          </figure>
+        </div>
+        <figure class="plate-figure">
+          <img src="assets/geography.webp" alt="Multi-granularity San Diego spatial modeling map" loading="lazy">
+          <figcaption><strong>Spatial Hierarchy</strong> . Three-tier Deck.gl &amp; Google Maps boundary hierarchy: 14 macro districts, 189 neighborhoods, and 12,925 street-level micro-zones.</figcaption>
+        </figure>
+      </section>
+
+      <section class="specimen" aria-labelledby="cma-sim-title">
+        <p class="sec-kicker">03 . Interactive Specimen</p>
+        <h2 id="cma-sim-title">Try the Multimodal Condition &amp; Comparable Adjustment Engine</h2>
+        <p>Toggle the visual inspection signals extracted from listing photos below to see how ZaminAI updates its comparable adjustment grid and confidence-weighted valuation in real time.</p>
+        <div class="spec-tabs" id="zamin-toggles">
+          <button type="button" class="spec-tab is-active" data-lift="42000" data-label="Chef Kitchen Remodel (SigLIP 9.4)" aria-pressed="true">+ Remodeled Chef Kitchen (+$42k)</button>
+          <button type="button" class="spec-tab" data-lift="36000" data-label="Panoramic Coastal View (YOLOE + Elevation)" aria-pressed="false">+ Unobstructed Ocean View (+$36k)</button>
+          <button type="button" class="spec-tab" data-lift="28000" data-label="ADU / Pool Outdoor Living (YOLOE Detected)" aria-pressed="false">+ Pool &amp; Outdoor Deck (+$28k)</button>
+          <button type="button" class="spec-tab" data-lift="-31000" data-label="Dated 1990s Baths (SigLIP Condition C4)" aria-pressed="false">- Unrenovated Baths (-$31k)</button>
+        </div>
+        <div class="spec-panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;align-items:center;">
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:#7dd3fc;text-transform:uppercase;">Indicated Market Value</div>
+            <div id="zamin-price" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2.5rem;font-weight:800;color:#ffffff;line-height:1.1;margin:0.25rem 0;">$1,285,000</div>
+            <div id="zamin-range" style="font-size:0.86rem;color:#94a3b8;">Confidence Band: $1,259,000 � $1,311,000 . Tier A (94%)</div>
+          </div>
+          <div class="code-block" id="zamin-log" style="margin:0;">Base Hedonic + 4 Closed Comps: $1,243,000
+Active Visual Adjustments:
+  � Chef Kitchen Remodel (SigLIP 9.4): +$42,000
+Net Indicated CMA Value: $1,285,000</div>
+        </div>
+      </section>
+
+      <section class="dispatch-sec">
+        <p class="sec-kicker">04 . Full-Stack SaaS, iOS &amp; Agentic Delivery</p>
+        <h2>Built as a Commercial Subscription Business-Not Just a Notebook</h2>
+        <div class="two-col">
+          <div class="feature-card">
+            <h3>8-Agent Voice CMA &amp; MCP Server</h3>
+            <p>Specialized agents handle subject lookup, comparable search, visual condition diffs, UAD adjustment math, market trend synthesis, and PDF report generation-accessible by voice in the mobile app or from external AI clients via OTP-secured Model Context Protocol (MCP).</p>
+          </div>
+          <div class="feature-card">
+            <h3>10-Endpoint FastAPI AI Service</h3>
+            <p>Clean contract between the Next.js 16 product stack and the Python ML microservice covering instant valuation, comp ranking, photo scoring, neighborhood statistics, and explainability payloads.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Web + Native iOS Shell</h3>
+            <p>Responsive web studio paired with a native iOS WKWebView application featuring glassmorphic mobile navigation, microphone streaming, and instant shareable client links.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Production Telemetry &amp; Billing</h3>
+            <p>Shipped with Paddle subscription billing, tiered usage quotas, PostHog product analytics, and Sentry error tracing across frontend and inference tiers.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="conversion-box">
+      <div>
+        <p class="sec-kicker" style="color:#7dd3fc;">Work With Software+AI</p>
+        <h2>Building an AI-native vertical SaaS or multimodal valuation engine?</h2>
+        <p>We take vertical AI products from raw messy domain data and computer-vision research all the way to billed web & mobile SaaS.</p>
+      </div>
+      <div class="conversion-actions">
+        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email Our Engineering Team</a>
+        <a class="secondary" href="https://wa.me/96877539148">WhatsApp +968 7753 9148</a>
+        <a class="secondary" href="https://softwareplusai.com/">softwareplusai.com</a>
+      </div>
+    </section>
+
+    <nav class="issue-pager" aria-label="Adjacent project dispatches">
+      <a href="../shopbot/">&larr; Previous: Shopour & Wozzy</a>
+      <a href="../">Back to /projects Catalog</a>
+      <a href="../voiceclub/">Next: VoiceClub.ai &rarr;</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var base = 1243000;
+      var btns = document.querySelectorAll('#zamin-toggles .spec-tab');
+      var priceEl = document.getElementById('zamin-price');
+      var rangeEl = document.getElementById('zamin-range');
+      var logEl = document.getElementById('zamin-log');
+      function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function update() {
+        var total = base;
+        var lines = ['Base Hedonic + 4 Closed Comps: $1,243,000', 'Active Visual Adjustments:'];
+        var count = 0;
+        btns.forEach(function (b) {
+          if (b.classList.contains('is-active')) {
+            var lift = parseInt(b.getAttribute('data-lift'), 10);
+            total += lift;
+            count++;
+            lines.push('  � ' + b.getAttribute('data-label') + ': ' + (lift >= 0 ? '+' : '-') + fmt(Math.abs(lift)));
+          }
+        });
+        if (!count) lines.push('  � None selected (MLS tabular baseline only)');
+        lines.push('Net Indicated CMA Value: ' + fmt(total));
+        priceEl.textContent = fmt(total);
+        rangeEl.textContent = 'Confidence Band: ' + fmt(total * 0.98) + ' � ' + fmt(total * 1.02) + ' . Tier A (94%)';
+        logEl.textContent = lines.join('\n');
+      }
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var on = b.classList.toggle('is-active');
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          update();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
