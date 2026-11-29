@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Factorr - Computer-Vision Invoice OCR & Inventory Platform - Software+AI Projects</title>
-  <meta name="description" content="Case study of Factorr: cell-level invoice table detection, OCR extraction, native Android capture app, and multi-marketplace inventory price synchronization.">
+  <title>Factorr - Software+AI Projects</title>
+  <meta name="description" content="Case study: Factorr turns photographed supplier invoices into reviewed line items, updates inventory prices, and exports spreadsheets. Web, Android, and a shared API.">
   <link rel="canonical" href="https://softwareplusai.github.io/projects/factorr/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Factorr - Computer-Vision Invoice OCR & Inventory Platform - Software+AI Projects">
-  <meta property="og:description" content="Case study of Factorr: cell-level invoice table detection, OCR extraction, native Android capture app, and multi-marketplace inventory price synchronization.">
+  <meta property="og:title" content="Factorr - Software+AI Projects">
+  <meta property="og:description" content="Case study: Factorr turns photographed supplier invoices into reviewed line items, updates inventory prices, and exports spreadsheets.">
   <meta property="og:url" content="https://softwareplusai.github.io/projects/factorr/">
   <meta property="og:image" content="https://softwareplusai.github.io/projects/factorr/assets/hero.png">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -21,93 +21,94 @@
 </head>
 <body>
   <header class="spai-bar">
-    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Field Dispatch . Issue 06</span></a>
+    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Case study 06</span></a>
     <nav class="spai-links" aria-label="Portal navigation">
       <a href="../../">Overview</a>
       <a href="../">All Projects</a>
       <a href="../../demo/">Live Demos</a>
       <a href="https://softwareplusai.com/">Company Site</a>
-      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build Something Similar</a>
+      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build something similar</a>
     </nav>
   </header>
+
   <main class="issue-shell">
     <div class="issue-meta-bar">
-      <span><strong>Issue 06</strong> . Applied Computer Vision, Mobile Capture &amp; Multi-Marketplace Inventory</span>
-      <span>Surfaces: Django Web Portal + Native Android App + OpenAPI REST</span>
+      <span><strong>06</strong> &middot; Invoices and inventory</span>
+      <span>Web portal &middot; Android app &middot; one API</span>
     </div>
 
-    <h1 class="issue-title">Factorr: Computer-Vision Invoice OCR &amp; Multi-Marketplace Inventory</h1>
-    <p class="issue-Standfirst">Wholesale distributors and multi-branch retailers receive hundreds of paper supplier invoices ("factors") every week-skewed phone photos, stamped tables, and constantly shifting wholesale unit costs. Manual re-keying delays shelf re-pricing and corrupts stock counts. We built Factorr: a native Android scanner and web portal backed by cell-level table computer vision, OCR extraction, automatic marketplace price synchronization, and one-click Excel accounting books.</p>
+    <h1 class="issue-title">Paper invoices, captured as rows</h1>
+    <p class="issue-Standfirst">Distributors still receive supplier invoices as photographs of paper. Re-typing them delays the price on the shelf. Factorr gives the warehouse an Android app and the office a web portal. An operator frames the table, the service reads each cell, and a reviewer confirms the lines before inventory and the spreadsheet export change.</p>
 
     <div class="tag-row">
-      <span class="tag-chip">Table &amp; Cell Detection (`FactorProcess`)</span>
-      <span class="tag-chip">OCR Line-Item Extraction</span>
-      <span class="tag-chip">CropperJS Interactive Deskew</span>
-      <span class="tag-chip">Native Android Scanner App</span>
-      <span class="tag-chip">Django REST + JWT + Swagger</span>
-      <span class="tag-chip">Automated `.xlsx` Audit Exports</span>
+      <span class="tag-chip">Django</span>
+      <span class="tag-chip">Android app</span>
+      <span class="tag-chip">JWT API</span>
+      <span class="tag-chip">Tesseract OCR</span>
+      <span class="tag-chip">Operator review</span>
+      <span class="tag-chip">Spreadsheet export</span>
     </div>
 
     <figure class="hero-showcase">
-      <img src="assets/hero.webp" alt="Factorr computer-vision invoice cell detection and multi-marketplace inventory ledger showcase" width="2560" height="1600">
+      <img src="assets/hero.webp" alt="A supplier invoice with cells framed, beside the reviewed line items" width="2560" height="1600">
       <figcaption>
-        <span><strong>Full Product Showcase</strong> . Step 01 table/cell OCR bounding boxes paired with Step 02 multi-marketplace SKU stock &amp; price sync.</span>
-        <span>Web Portal + Android Companion App</span>
+        <span><strong>Frame, read, confirm.</strong> The rows on the right are a sample of the shape, not a scanned invoice.</span>
+        <span>Web and Android, one API</span>
       </figcaption>
     </figure>
 
-    <section class="kpi-strip" aria-label="Factorr capabilities">
-      <div class="kpi-box"><strong>Web + App</strong><span>Unified JWT REST backend serving both the warehouse Android app and accounting web portal</span></div>
-      <div class="kpi-box"><strong>Cell-Level CV</strong><span>Deskews, scales, and crops individual table cells (`xc, yc, w, h`) before OCR</span></div>
-      <div class="kpi-box"><strong>Auto Re-Price</strong><span>Detects wholesale cost changes and syncs updated prices across marketplace tenants</span></div>
-      <div class="kpi-box"><strong>3 Audit Books</strong><span>1-click `.xlsx` exports for Buy Factors, Sell Factors, and physical Stock Audits</span></div>
+    <section class="kpi-strip" aria-label="Factorr shape">
+      <div class="kpi-box"><strong>2 surfaces</strong><span>A web portal for the office and an Android app for the floor, on one JWT API</span></div>
+      <div class="kpi-box"><strong>Cell by cell</strong><span>The operator sets the box and the scale. OCR reads the crop, not the whole page</span></div>
+      <div class="kpi-box"><strong>A person checks</strong><span>Every invoice is assigned to an operator before it is trusted</span></div>
+      <div class="kpi-box"><strong>Books out</strong><span>Buy invoices, sell invoices, and inventory export to spreadsheets</span></div>
     </section>
 
     <div class="newsletter-grid">
       <section class="dispatch-sec">
-        <p class="sec-kicker">01 . Computer Vision Architecture</p>
-        <h2>Why Whole-Page OCR Breaks on Invoices-and How `FactorProcess` Fixes It</h2>
-        <p>Running generic full-page OCR over a photographed paper bill scrambles quantities, unit fees, and row totals whenever the camera is tilted by even two degrees. Factorr's <code>factor_detection</code> pipeline records exact geometric transforms (<code>scale</code>, rotation <code>angle</code>, and bounding region <code>xc, yc, w, h</code>), isolates individual table cells first, and feeds clean cell crops into OCR-followed by a fast human-in-the-loop review screen that highlights only low-confidence digits or wholesale price jumps.</p>
+        <p class="sec-kicker">01 &middot; Why the whole page is the wrong crop</p>
+        <h2>Read the cell, then let a person confirm it</h2>
+        <p>A full-page read of a photographed invoice scrambles quantities and totals as soon as the camera is off-axis. Factorr stores a process for each table: scale, an angle, and the box (center, width, height). The API crops to that box and reads the cells with Tesseract. The angle is recorded. Applying the rotation is not built yet, so the operator straightens the page in the cropper before submitting. A reviewer then checks the lines. Quantity, unit price, discount, tax, and the line total are all fields a person can correct.</p>
         <figure class="plate-figure">
-          <img src="assets/pipeline.webp" alt="Four-stage FactorProcess computer vision and ERP inventory sync pipeline" loading="lazy">
-          <figcaption><strong>Plate 01 . From Warehouse Receiving Dock to Accountant Ledger</strong> . Android/CropperJS intake, cell-grid slicing, price-delta reconciliation, and `.xlsx` export generation.</figcaption>
+          <img src="assets/pipeline.webp" alt="Four steps: capture, frame the table, read each cell, confirm and export" loading="lazy">
+          <figcaption><strong>Four steps.</strong> Capture, frame, read, confirm. Prices update from the confirmed lines, and the books export from there.</figcaption>
         </figure>
       </section>
 
-      <section class="specimen" aria-labelledby="factorr-sim-title">
-        <p class="sec-kicker">02 . Interactive Specimen</p>
-        <h2 id="factorr-sim-title">Simulate Invoice Cell Extraction &amp; Marketplace Shelf Re-Pricing</h2>
-        <p>Click through the extracted invoice rows below to inspect the raw CV cell geometry, OCR confidence, and automated inventory action triggered in `update_inventory_prices`.</p>
+      <section class="specimen" aria-labelledby="factorr-title">
+        <p class="sec-kicker">02 &middot; A sample line</p>
+        <h2 id="factorr-title">What the reviewer actually sees</h2>
+        <p>These rows are examples of the data shape. They are not a scanned invoice, and they do not carry a confidence score. Pick one.</p>
         <div class="spec-tabs" id="factorr-tabs">
-          <button type="button" class="spec-tab is-active" data-row="0">Row 01 . Arabica Beans 1kg (Steady Cost)</button>
-          <button type="button" class="spec-tab" data-row="1">Row 02 . Oat Barista Milk 1L (+4% Supplier Hike)</button>
-          <button type="button" class="spec-tab" data-row="2">Row 03 . Espresso Cups 12oz (New Batch)</button>
+          <button type="button" class="spec-tab is-active" data-row="0">Coffee beans</button>
+          <button type="button" class="spec-tab" data-row="1">Oat milk</button>
+          <button type="button" class="spec-tab" data-row="2">Paper cups</button>
         </div>
         <div class="spec-panel">
           <pre class="code-block" id="factorr-json"></pre>
-          <div id="factorr-action" style="font-size:0.9rem;color:#5eead4;margin-top:0.5rem;"></div>
+          <div id="factorr-action" style="font-size:0.92rem;color:#d6e4ee;margin-top:0.5rem;"></div>
         </div>
       </section>
 
       <section class="dispatch-sec">
-        <p class="sec-kicker">03 . Multi-Tenant Retail Operations</p>
-        <h2>Designed for Real Receiving Docks and Finance Teams</h2>
+        <p class="sec-kicker">03 &middot; After the review</p>
+        <h2>Inventory, prices, and the accountant's file</h2>
         <div class="two-col">
           <div class="feature-card">
-            <h3>Multi-Marketplace Isolation</h3>
-            <p>Each marketplace tenant maintains isolated goods catalogs, supplier buy factors, customer sell factors, and user permissions under JWT authentication.</p>
+            <h3>More than one marketplace</h3>
+            <p>Each marketplace has its own catalog, invoices, and users. The API is authenticated with JWT, and the same contract serves the app and the portal.</p>
           </div>
           <div class="feature-card">
-            <h3>Native Android Field Capture</h3>
-            <p>Storekeepers photograph incoming shipments directly at the loading bay on Android (`factorr-android`) without waiting to carry paper bills back to a desktop scanner.</p>
+            <h3>Capture where the goods arrive</h3>
+            <p>The Android app talks to the same API as the website, so a photo does not have to wait for a desktop scanner.</p>
           </div>
           <div class="feature-card">
-            <h3>Margin-Protecting Price Sync</h3>
-            <p>When a supplier raises unit cost on an incoming buy factor, `update_inventory_prices` flags the delta immediately so retail shelf prices never lag behind wholesale cost.</p>
+            <h3>Prices follow the latest invoice</h3>
+            <p>A command copies the latest confirmed unit prices onto the inventory. The shelf price is a decision after that, not a silent overwrite.</p>
           </div>
           <div class="feature-card">
-            <h3>Accountant-Ready Excel Books</h3>
-            <p>Dedicated endpoints (`export_buy_factors_excel`, `export_sell_factors_excel`, `export_inventory_excel`) produce formatted spreadsheets ready for tax and ERP import.</p>
+            <h3>Spreadsheets for the books</h3>
+            <p>Separate exports cover buy invoices, sell invoices, and inventory, over a chosen range of ids.</p>
           </div>
         </div>
       </section>
@@ -115,21 +116,21 @@
 
     <section class="conversion-box">
       <div>
-        <p class="sec-kicker" style="color:#7dd3fc;">Work With Software+AI</p>
-        <h2>Still keying paper invoices, delivery notes, or customs forms by hand?</h2>
-        <p>We build custom document-vision pipelines, mobile capture apps, and ERP integrations tailored to your exact paper formats and accounting rules.</p>
+        <p class="sec-kicker" style="color:#7dd3fc;">Work with Software+AI</p>
+        <h2>Still keying paper invoices by hand?</h2>
+        <p>We build the capture, the review screen, and the export to match the paper you actually receive.</p>
       </div>
       <div class="conversion-actions">
-        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email Our Engineering Team</a>
+        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email the team</a>
         <a class="secondary" href="https://wa.me/96877539148">WhatsApp +968 7753 9148</a>
         <a class="secondary" href="https://softwareplusai.com/">softwareplusai.com</a>
       </div>
     </section>
 
-    <nav class="issue-pager" aria-label="Adjacent project dispatches">
-      <a href="../n8n-automation/">&larr; Previous: Enterprise n8n Automation Suite</a>
-      <a href="../">Back to /projects Catalog</a>
-      <a href="../shopbot/">Next: Shopour & Wozzy &rarr;</a>
+    <nav class="issue-pager" aria-label="Other case studies">
+      <a href="../n8n-automation/">&larr; Workflow automation</a>
+      <a href="../">All projects</a>
+      <a href="../shopbot/">Shopour and Wozzy &rarr;</a>
     </nav>
   </main>
 
@@ -137,16 +138,16 @@
     (function () {
       var ROWS = [
         {
-          j: '{\n  "sku": "SKU-1042",\n  "item": "Arabica Beans 1kg",\n  "transform": { "angle": -0.8, "scale": 1.14, "cell_bbox": [118, 244, 610, 38] },\n  "ocr": { "qty": 24, "unit_cost": 14.50, "line_total": 348.00, "confidence": 0.994 },\n  "prev_unit_cost": 14.50\n}',
-          a: 'Ledger Action: Stock incremented (+24 -> 142 units). Wholesale cost unchanged; marketplace shelf price held steady.'
+          j: '{\n  "title": "Coffee beans, 1kg",\n  "quantity": 24,\n  "box": 4,\n  "price": 1450,\n  "discount": 0,\n  "tax": 0,\n  "total_price": 34800,\n  "status": "waiting for an operator"\n}',
+          a: 'Sample row. Nothing is written to inventory until an operator confirms the line.'
         },
         {
-          j: '{\n  "sku": "SKU-2098",\n  "item": "Oat Barista Milk 1L",\n  "transform": { "angle": -0.8, "scale": 1.14, "cell_bbox": [118, 286, 610, 38] },\n  "ocr": { "qty": 60, "unit_cost": 2.60, "line_total": 156.00, "confidence": 0.991 },\n  "prev_unit_cost": 2.50,\n  "price_delta_pct": "+4.0%"\n}',
-          a: 'Ledger Action: ALERT - Wholesale cost rose +4.0% ($2.50 -> $2.60). Triggered update_inventory_prices across connected marketplaces.'
+          j: '{\n  "title": "Oat milk, 1L",\n  "quantity": 60,\n  "box": 5,\n  "price": 260,\n  "discount": 0,\n  "tax": 0,\n  "total_price": 15600,\n  "status": "waiting for an operator"\n}',
+          a: 'Sample row. A later command can copy confirmed unit prices onto the inventory. It does not guess a percentage increase.'
         },
         {
-          j: '{\n  "sku": "SKU-3310",\n  "item": "Espresso Paper Cups (500pk)",\n  "transform": { "angle": -0.8, "scale": 1.14, "cell_bbox": [118, 328, 610, 38] },\n  "ocr": { "qty": 10, "unit_cost": 21.00, "line_total": 210.00, "confidence": 0.996 },\n  "audit_export": "included in export_buy_factors_excel & export_inventory_excel"\n}',
-          a: 'Ledger Action: Stock incremented (+10 -> 34 packs). Ready for one-click Buy Factor & Inventory .xlsx audit export.'
+          j: '{\n  "title": "Paper cups",\n  "quantity": 10,\n  "box": 1,\n  "price": 2100,\n  "discount": 0,\n  "tax": 0,\n  "total_price": 21000,\n  "status": "waiting for an operator"\n}',
+          a: 'Sample row. Confirmed invoices are what the buy, sell, and inventory spreadsheet exports read.'
         }
       ];
       var tabs = document.querySelectorAll('#factorr-tabs .spec-tab');

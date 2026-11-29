@@ -3,5 +3,5 @@
 Public showcase for **Software+AI** ([softwareplusai.com](https://softwareplusai.com/)):
 
 - `/` - Unified overview portal
-- `/projects/` - Completed production systems & technical case studies
+- `/projects/` - Case studies of completed production systems
 - `/demo/` - Interactive live client previews (including `/demo/lulupharmacy/`)
