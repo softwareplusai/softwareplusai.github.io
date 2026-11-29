@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise n8n Automation & Data Governance Suite - Software+AI Projects</title>
+  <meta name="description" content="Case study: 10 production AI and data governance workflows running on a hardened self-hosted queue-mode n8n Docker cluster with Traefik, Redis, Trino, and OpenMetadata.">
+  <link rel="canonical" href="https://softwareplusai.github.io/projects/n8n-automation/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Enterprise n8n Automation & Data Governance Suite - Software+AI Projects">
+  <meta property="og:description" content="Case study: 10 production AI and data governance workflows running on a hardened self-hosted queue-mode n8n Docker cluster with Traefik, Redis, Trino, and OpenMetadata.">
+  <meta property="og:url" content="https://softwareplusai.github.io/projects/n8n-automation/">
+  <meta property="og:image" content="https://softwareplusai.github.io/projects/n8n-automation/assets/hero.png">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../newsletter.css">
+</head>
+<body>
+  <header class="spai-bar">
+    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Field Dispatch . Issue 05</span></a>
+    <nav class="spai-links" aria-label="Portal navigation">
+      <a href="../../">Overview</a>
+      <a href="../">All Projects</a>
+      <a href="../../demo/">Live Demos</a>
+      <a href="https://softwareplusai.com/">Company Site</a>
+      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build Something Similar</a>
+    </nav>
+  </header>
+  <main class="issue-shell">
+    <div class="issue-meta-bar">
+      <span><strong>Issue 05</strong> . Enterprise Workflow Automation &amp; Data Governance</span>
+      <span>Infrastructure: Self-Hosted Queue-Mode n8n . Traefik + Redis + Postgres</span>
+    </div>
+
+    <h1 class="issue-title">Agentic n8n Workflow &amp; Autonomous Data Governance Suite</h1>
+    <p class="issue-Standfirst">Data engineering teams drown in repetitive glue work: thousands of undocumented Trino columns in OpenMetadata, analysts emailing spreadsheets to be indexed in Elasticsearch, and departments asking for custom RAG assistants. We deployed a hardened, horizontally scalable queue-mode n8n cluster and shipped 10 production AI and data workflows that eliminated those bottlenecks.</p>
+
+    <div class="tag-row">
+      <span class="tag-chip">n8n Queue Mode</span>
+      <span class="tag-chip">Scaled `n8n-worker` Pool</span>
+      <span class="tag-chip">Traefik HTTPS Ingress</span>
+      <span class="tag-chip">Redis Broker + PostgreSQL</span>
+      <span class="tag-chip">Trino &amp; OpenMetadata</span>
+      <span class="tag-chip">Elasticsearch &amp; Vector RAG</span>
+    </div>
+
+    <figure class="hero-showcase">
+      <img src="assets/hero.webp" alt="Enterprise n8n Automation Suite showcase featuring 10 shipped workflows and autonomous Trino to OpenMetadata pipeline" width="2560" height="1600">
+      <figcaption>
+        <span><strong>Full Cluster &amp; Workflow Showcase</strong> . Autonomous Trino &amp; OpenMetadata governance flow alongside all 10 production workflows.</span>
+        <span>Queue-Mode Docker Stack . Zero External SaaS Lock-In</span>
+      </figcaption>
+    </figure>
+
+    <section class="kpi-strip" aria-label="Automation metrics">
+      <div class="kpi-box"><strong>10</strong><span>Production AI, RAG, governance, and self-service ingestion workflows</span></div>
+      <div class="kpi-box"><strong>Queue Mode</strong><span>Redis-backed worker separation so heavy crawls never block live chat webhooks</span></div>
+      <div class="kpi-box"><strong>Zero Touch</strong><span>Scheduled Trino schema discovery &amp; OpenMetadata AI documentation writeback</span></div>
+      <div class="kpi-box"><strong>Self-Service</strong><span>Browser forms let business teams ingest `.xlsx` &amp; PDFs without engineering tickets</span></div>
+    </section>
+
+    <div class="newsletter-grid">
+      <section class="dispatch-sec">
+        <p class="sec-kicker">01 . The 10-Workflow Production Catalog</p>
+        <h2>One Shared Orchestration Fabric Across Governance, Search &amp; AI Assistants</h2>
+        <p>Rather than building ten separate bespoke microservices-each with its own auth, retry queue, and secret management-we standardized on a self-hosted enterprise n8n cluster where engineers and data stewards can inspect every node execution visually.</p>
+        <figure class="plate-figure">
+          <img src="assets/catalog-matrix.webp" alt="Matrix of all 10 production n8n workflows and queue-mode infrastructure" loading="lazy">
+          <figcaption><strong>Plate 01 . Complete 10-Workflow Inventory</strong> . Spanning autonomous metadata cataloging, vector RAG, conversational analytics, Excel-to-Elastic portals, and synthetic health probes.</figcaption>
+        </figure>
+      </section>
+
+      <section class="specimen" aria-labelledby="n8n-inspector-title">
+        <p class="sec-kicker">02 . Interactive Workflow Inspector</p>
+        <h2 id="n8n-inspector-title">Explore the Node Chains Inside Our Flagship Workflows</h2>
+        <p>Select a workflow family below to inspect its exact trigger mechanism, node graph, safety guardrails, and business outcome.</p>
+        <div class="spec-tabs" id="n8n-tabs">
+          <button type="button" class="spec-tab is-active" data-wf="catalog">01�02 . Trino &amp; OpenMetadata Governance</button>
+          <button type="button" class="spec-tab" data-wf="talk">03�06 . TalkWithData, RAG &amp; Vector Sync</button>
+          <button type="button" class="spec-tab" data-wf="excel">07 . Self-Service Excel2Elastic</button>
+          <button type="button" class="spec-tab" data-wf="agents">08�10 . Memory Agent, Summarizer &amp; Canary</button>
+        </div>
+        <div class="spec-panel">
+          <div id="n8n-title" style="font-weight:700;color:#ffffff;font-size:1.05rem;"></div>
+          <pre class="code-block" id="n8n-chain"></pre>
+          <div id="n8n-impact" style="font-size:0.9rem;color:#fdba74;"></div>
+        </div>
+      </section>
+
+      <section class="dispatch-sec">
+        <p class="sec-kicker">03 . Production Engineering</p>
+        <h2>Engineered for Reliability, Not Single-Container Demos</h2>
+        <div class="two-col">
+          <div class="feature-card">
+            <h3>Redis Queue + Dedicated Workers</h3>
+            <p>Main n8n handles UI and webhook ingress while scaled `n8n-worker` containers pull jobs from Redis-preventing multi-thousand-row catalog syncs from stalling interactive chat triggers.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Human-Curated Metadata Protection</h3>
+            <p>Our OpenMetadata and Trino workflows diff existing descriptions first, ensuring AI-generated column documentation fills blanks without overwriting steward-approved definitions.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Traefik TLS &amp; Credential Isolation</h3>
+            <p>Deployed behind Traefik automatic TLS routing with encrypted PostgreSQL state storage and scoped service tokens for Trino, OpenMetadata, and Elasticsearch.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Synthetic Canary (`Test Agent`)</h3>
+            <p>An automated probe workflow continuously tests LLM reachability, tool bindings, and worker queue latency so platform issues surface before business users notice.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="conversion-box">
+      <div>
+        <p class="sec-kicker" style="color:#7dd3fc;">Work With Software+AI</p>
+        <h2>Ready to replace manual data tickets and brittle glue scripts with resilient AI workflows?</h2>
+        <p>We architect self-hosted queue-mode n8n clusters and custom agentic workflows connected directly to your warehouse, ERP, and internal tools.</p>
+      </div>
+      <div class="conversion-actions">
+        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email Our Engineering Team</a>
+        <a class="secondary" href="https://wa.me/96877539148">WhatsApp +968 7753 9148</a>
+        <a class="secondary" href="https://softwareplusai.com/">softwareplusai.com</a>
+      </div>
+    </section>
+
+    <nav class="issue-pager" aria-label="Adjacent project dispatches">
+      <a href="../text2sql/">&larr; Previous: Enterprise Text-to-SQL & SACA</a>
+      <a href="../">Back to /projects Catalog</a>
+      <a href="../factorr/">Next: Factorr Invoice CV & Inventory &rarr;</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var WF = {
+        catalog: {
+          t: 'Workflows 01 & 02: Trino Data Catalog (12 Nodes) + OpenMetaDataCatalog (12 Nodes)',
+          c: '[Schedule Trigger] -> [HTTP: Auth Token] -> [Fetch Schemas & Tables]\n  -> [Split Out Columns] -> [Filter: description == empty]\n  -> [LLM Chain: Infer Column Semantics from Table + Sample Context]\n  -> [HTTP PATCH: Write Description & Tags to OpenMetadata]',
+          i: 'Impact: Eliminates manual schema documentation backlog while preserving 100% of human-curated steward edits.'
+        },
+        talk: {
+          t: 'Workflows 03, 04, 05 & 06: Document RAG + TalkWithData + Text2SQL + Scheduled Index Data',
+          c: '[Chat / Form Trigger] -> [Text Splitter & Embeddings] -> [Vector Store Retrieve]\n  -> [AI Agent + Sandboxed Code Tool + SQL Bridge]\n  -> [Cited Answer & Structured Metric Table]',
+          i: 'Impact: Gives operations and finance teams a single self-hosted portal to query both unstructured PDFs and structured tables.'
+        },
+        excel: {
+          t: 'Workflow 07: Excel2Elastic Self-Service Ingestion Portal',
+          c: '[n8n Web Form Upload (.xlsx/.csv)] -> [Extract Spreadsheet Rows]\n  -> [Schema & Type Normalization] -> [Batch Split]\n  -> [Elasticsearch _bulk Index API] -> [Instant Confirmation Receipt]',
+          i: 'Impact: Zero engineering tickets required when business analysts publish updated reference sheets into Elasticsearch.'
+        },
+        agents: {
+          t: 'Workflows 08, 09 & 10: Memory Agent (SerpAPI) + Document Summarizer + Synthetic Test Agent',
+          c: '[Webhook / Schedule] -> [Window Buffer Memory + SerpAPI Live Search | Map-Reduce Summarizer]\n  -> [Test Agent Canary: Verifies LLM Latency, Worker Queue & Credentials]',
+          i: 'Impact: Combines external web research and long-document briefings with continuous synthetic health monitoring.'
+        }
+      };
+      var tabs = document.querySelectorAll('#n8n-tabs .spec-tab');
+      function render(k) {
+        var d = WF[k];
+        document.getElementById('n8n-title').textContent = d.t;
+        document.getElementById('n8n-chain').textContent = d.c;
+        document.getElementById('n8n-impact').textContent = d.i;
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.toggle('is-active', b === t); });
+          render(t.getAttribute('data-wf'));
+        });
+      });
+      render('catalog');
+    })();
+  </script>
+</body>
+</html>
