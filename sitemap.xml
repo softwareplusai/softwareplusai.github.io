@@ -26,7 +26,9 @@
   <!-- SLOT GUARD A (02) . DO NOT EDIT ADJACENT GUARD LINES      -->
   <!-- ISOLATED MERGE BOUNDARY FOR INDEPENDENT PROJECT PR           -->
   <!-- ============================================================ -->
-  <!-- PROJECT_SLOT:voiceclub -->
+  <url>
+    <loc>https://softwareplusai.github.io/projects/voiceclub/</loc>
+  </url>
   <!-- ============================================================ -->
   <!-- SLOT GUARD B (02) . END OF ISOLATED MERGE BOUNDARY        -->
   <!-- ============================================================ -->
