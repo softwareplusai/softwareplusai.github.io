@@ -337,6 +337,10 @@ h1 {
   height: 100%;
 }
 
+.project-card > a > .card-body:first-child {
+  border-top: 3px solid var(--hero);
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -345,14 +349,17 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
-.card-media img {
+.card-media img,
+.card-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.35s ease;
 }
 
-.project-card:hover .card-media img {
+.project-card:hover .card-media img,
+.project-card:hover .card-media video {
   transform: scale(1.025);
 }
 

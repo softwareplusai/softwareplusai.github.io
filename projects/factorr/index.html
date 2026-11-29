@@ -10,7 +10,6 @@
   <meta property="og:title" content="Factorr - Computer-Vision Invoice OCR & Inventory Platform - Software+AI Projects">
   <meta property="og:description" content="Case study of Factorr: cell-level invoice table detection, OCR extraction, native Android capture app, and multi-marketplace inventory price synchronization.">
   <meta property="og:url" content="https://softwareplusai.github.io/projects/factorr/">
-  <meta property="og:image" content="https://softwareplusai.github.io/projects/factorr/assets/hero.png">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -48,14 +47,6 @@
       <span class="tag-chip">Automated `.xlsx` Audit Exports</span>
     </div>
 
-    <figure class="hero-showcase">
-      <img src="assets/hero.webp" alt="Factorr computer-vision invoice cell detection and multi-marketplace inventory ledger showcase" width="2560" height="1600">
-      <figcaption>
-        <span><strong>Full Product Showcase</strong> . Step 01 table/cell OCR bounding boxes paired with Step 02 multi-marketplace SKU stock &amp; price sync.</span>
-        <span>Web Portal + Android Companion App</span>
-      </figcaption>
-    </figure>
-
     <section class="kpi-strip" aria-label="Factorr capabilities">
       <div class="kpi-box"><strong>Web + App</strong><span>Unified JWT REST backend serving both the warehouse Android app and accounting web portal</span></div>
       <div class="kpi-box"><strong>Cell-Level CV</strong><span>Deskews, scales, and crops individual table cells (`xc, yc, w, h`) before OCR</span></div>
@@ -68,10 +59,6 @@
         <p class="sec-kicker">01 . Computer Vision Architecture</p>
         <h2>Why Whole-Page OCR Breaks on Invoices-and How `FactorProcess` Fixes It</h2>
         <p>Running generic full-page OCR over a photographed paper bill scrambles quantities, unit fees, and row totals whenever the camera is tilted by even two degrees. Factorr's <code>factor_detection</code> pipeline records exact geometric transforms (<code>scale</code>, rotation <code>angle</code>, and bounding region <code>xc, yc, w, h</code>), isolates individual table cells first, and feeds clean cell crops into OCR-followed by a fast human-in-the-loop review screen that highlights only low-confidence digits or wholesale price jumps.</p>
-        <figure class="plate-figure">
-          <img src="assets/pipeline.webp" alt="Four-stage FactorProcess computer vision and ERP inventory sync pipeline" loading="lazy">
-          <figcaption><strong>Plate 01 . From Warehouse Receiving Dock to Accountant Ledger</strong> . Android/CropperJS intake, cell-grid slicing, price-delta reconciliation, and `.xlsx` export generation.</figcaption>
-        </figure>
       </section>
 
       <section class="specimen" aria-labelledby="factorr-sim-title">

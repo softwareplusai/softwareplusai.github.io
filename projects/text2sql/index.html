@@ -10,7 +10,6 @@
   <meta property="og:title" content="Enterprise Text-to-SQL & SACA Private AI - Software+AI Projects">
   <meta property="og:description" content="Case study: Air-gapped Milvus RAG Text-to-SQL across Trino, PostgreSQL, and MongoDB with SACA zero-downtime Gemma-3 27B serving and nightly LLM-as-Judge CI.">
   <meta property="og:url" content="https://softwareplusai.github.io/projects/text2sql/">
-  <meta property="og:image" content="https://softwareplusai.github.io/projects/text2sql/assets/hero.png">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -48,14 +47,6 @@
       <span class="tag-chip">Jenkins Groovy Nightly Judge</span>
     </div>
 
-    <figure class="hero-showcase">
-      <img src="assets/hero.webp" alt="Enterprise Text-to-SQL and SACA Private AI showcase with Trino SQL generation and Jenkins LLM-as-Judge gate" width="2560" height="1600">
-      <figcaption>
-        <span><strong>Full System Showcase</strong> . Schema-grounded SQL synthesis, plain-English executive summary, private 27B serving, and nightly CI evaluation.</span>
-        <span>Air-Gapped &amp; On-Premise Ready</span>
-      </figcaption>
-    </figure>
-
     <section class="kpi-strip" aria-label="System highlights">
       <div class="kpi-box"><strong>2 Services</strong><span>Clean split between schema retrieval (`rag_app`) and sandboxed execution (`rest_api`)</span></div>
       <div class="kpi-box"><strong>3 Engines</strong><span>Unified natural-language interface across Trino, PostgreSQL, and MongoDB</span></div>
@@ -68,10 +59,6 @@
         <p class="sec-kicker">01 . Architecture</p>
         <h2>Why Naive Text-to-SQL Fails at Enterprise Scale-and How We Solved It</h2>
         <p>Dumping 400+ warehouse tables into an LLM context window blows past token budgets and confuses column names across schemas. Our architecture separates knowledge retrieval from query execution: <code>rag_app</code> indexes table DDLs, foreign-key lineage, enum values, and verified analyst query pairs in <strong>Milvus</strong> using <code>all-MiniLM-L6-v2</code>, pruning each prompt down to the exact tables and business glossary rules needed.</p>
-        <figure class="plate-figure">
-          <img src="assets/architecture.webp" alt="Two-service Milvus RAG and multi-engine execution architecture diagram" loading="lazy">
-          <figcaption><strong>Plate 01 . End-to-End Guardrail Architecture</strong> . Semantic schema pruning, dialect synthesis, AST read-only enforcement, and SACA warm-GPU operations.</figcaption>
-        </figure>
       </section>
 
       <section class="specimen" aria-labelledby="sql-sandbox-title">
