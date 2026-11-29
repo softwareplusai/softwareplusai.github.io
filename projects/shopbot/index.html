@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopour & Wozzy - Conversational Commerce & Labeling Studio - Software+AI Projects</title>
+  <meta name="description" content="Case study of Shopour & Wozzy: memory-aware voice/chat grocery shopping assistant paired with Wozzy v1.7 Wizard-of-Oz simulation and intent/slot labeling studio.">
+  <link rel="canonical" href="https://softwareplusai.github.io/projects/shopbot/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shopour & Wozzy - Conversational Commerce & Labeling Studio - Software+AI Projects">
+  <meta property="og:description" content="Case study of Shopour & Wozzy: memory-aware voice/chat grocery shopping assistant paired with Wozzy v1.7 Wizard-of-Oz simulation and intent/slot labeling studio.">
+  <meta property="og:url" content="https://softwareplusai.github.io/projects/shopbot/">
+  <meta property="og:image" content="https://softwareplusai.github.io/projects/shopbot/assets/hero.png">
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../newsletter.css">
+</head>
+<body>
+  <header class="spai-bar">
+    <a class="spai-brand" href="../../">Software<span>+</span>AI <span class="spai-crumb">Field Dispatch . Issue 07</span></a>
+    <nav class="spai-links" aria-label="Portal navigation">
+      <a href="../../">Overview</a>
+      <a href="../">All Projects</a>
+      <a href="../../demo/">Live Demos</a>
+      <a href="https://softwareplusai.com/">Company Site</a>
+      <a class="cta" href="mailto:softwareplusai2024@gmail.com">Build Something Similar</a>
+    </nav>
+  </header>
+  <main class="issue-shell">
+    <div class="issue-meta-bar">
+      <span><strong>Issue 07</strong> . Conversational Commerce &amp; Human-in-the-Loop Data Tooling</span>
+      <span>Two Coupled Products: Shopour Assistant + Wozzy Studio v1.7</span>
+    </div>
+
+    <h1 class="issue-title">Shopour &amp; Wozzy: Conversational Grocery Commerce &amp; Dialogue Labeling Studio</h1>
+    <p class="issue-Standfirst">Restocking weekly household groceries in a mobile catalog app takes nearly four minutes of repetitive searching, filtering, and tapping-even though 75% of the basket is identical to last week's order. When we set out to build <strong>Shopour</strong>, a memory-aware voice and chat shopping assistant, we hit every applied AI team's real bottleneck: no public dataset existed for multi-item, repeat-basket grocery dialogues. So we engineered <strong>Wozzy</strong> first-shipping seven iterative versions (`v1.0` to `v1.7`) of a live Wizard-of-Oz simulation and turn-level NLU annotation studio.</p>
+
+    <div class="tag-row">
+      <span class="tag-chip">Voice &amp; Chat Shopping Assistant</span>
+      <span class="tag-chip">Purchase-History Basket Memory</span>
+      <span class="tag-chip">Wizard-of-Oz Simulation (`shopping_woz`)</span>
+      <span class="tag-chip">Turn-Level Intent &amp; Slot Studio (`v1.7`)</span>
+      <span class="tag-chip">Real-Time WebSockets &amp; Presence</span>
+      <span class="tag-chip">Domain NLU Data Flywheel</span>
+    </div>
+
+    <figure class="hero-showcase">
+      <img src="assets/hero.webp" alt="Shopour consumer conversational grocery assistant alongside Wozzy v1.7 dialogue slot labeling studio" width="2560" height="1600">
+      <figcaption>
+        <span><strong>Dual-Product Showcase</strong> . Left: Shopour 38-second repeat-basket checkout. Right: Wozzy v1.7 real-time cart &amp; turn-level slot annotation studio.</span>
+        <span>Consumer Commerce + Custom Data Engine</span>
+      </figcaption>
+    </figure>
+
+    <section class="kpi-strip" aria-label="Shopour and Wozzy highlights">
+      <div class="kpi-box"><strong>~38 Sec</strong><span>Conversational repeat-basket checkout vs. ~3m 40s &amp; 18+ taps in catalog apps</span></div>
+      <div class="kpi-box"><strong>2 Products</strong><span>Consumer shopping assistant (`Shopour`) + internal data factory (`Wozzy`)</span></div>
+      <div class="kpi-box"><strong>v1.0 &rarr; v1.7</strong><span>Seven shipped studio iterations refining live cart state, presence &amp; slot labeling</span></div>
+      <div class="kpi-box"><strong>100%</strong><span>Turn-aligned intent, slot span, and SKU basket deltas captured as training JSON</span></div>
+    </section>
+
+    <div class="newsletter-grid">
+      <section class="dispatch-sec">
+        <p class="sec-kicker">01 . Solving Cold-Start Domain AI</p>
+        <h2>When Off-the-Shelf NLU Fails Real Shoppers, Build the Data Flywheel</h2>
+        <p>Real grocery shoppers don't speak in clean API parameters-they say <em>"Two 1-liter bottles of fresh milk and the same Greek yogurt tub I bought last week, actually make the milk low-fat."</em> Generic chatbots lose track of quantity revisions and habitual brand preferences. By pairing Shopour with Wozzy's dual-room simulation and dedicated annotation workspace, every realistic shopping conversation produced gold-standard intent, entity-span, and cart-transition training data.</p>
+        <figure class="plate-figure">
+          <img src="assets/wozzy-evolution.webp" alt="Consumer checkout benchmark and Wozzy v1.0 to v1.7 release evolution" loading="lazy">
+          <figcaption><strong>Plate 01 . Time-to-Basket Impact &amp; Wozzy Studio Evolution</strong> . Seven iterative releases separating live shopping simulation from focused turn-level NLU labeling.</figcaption>
+        </figure>
+      </section>
+
+      <section class="specimen" aria-labelledby="wozzy-sim-title">
+        <p class="sec-kicker">02 . Interactive Dual-View Specimen</p>
+        <h2 id="wozzy-sim-title">Step Through a Live Conversation in Both Shopour &amp; Wozzy v1.7</h2>
+        <p>Click each dialogue turn below to see what the shopper experiences on the phone alongside the structured intents, slot spans, and cart state captured inside Wozzy.</p>
+        <div class="spec-tabs" id="shopbot-tabs">
+          <button type="button" class="spec-tab is-active" data-turn="0">Turn 01 . Multi-Item + History Reference</button>
+          <button type="button" class="spec-tab" data-turn="1">Turn 02 . Mid-Sentence Constraint Revision</button>
+          <button type="button" class="spec-tab" data-turn="2">Turn 03 . One-Phrase Address &amp; Slot Lock</button>
+        </div>
+        <div class="spec-panel">
+          <div id="shopbot-utterance" style="font-weight:700;color:#ffffff;font-size:1.02rem;margin-bottom:0.45rem;"></div>
+          <pre class="code-block" id="shopbot-annotation"></pre>
+          <div id="shopbot-reply" style="font-size:0.9rem;color:#5eead4;margin-top:0.5rem;"></div>
+        </div>
+      </section>
+
+      <section class="dispatch-sec">
+        <p class="sec-kicker">03 . Product &amp; Tooling Craft</p>
+        <h2>Why Custom Annotation Tooling Multiplies Model Quality</h2>
+        <div class="two-col">
+          <div class="feature-card">
+            <h3>Habitual Brand &amp; Size Memory</h3>
+            <p>Shopour ranks candidate SKUs against each household's prior orders so "milk and eggs" resolves immediately to the buyer's preferred brand and pack size.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Live Shopping-List Verification (`v1.3`)</h3>
+            <p>Wozzy validates cart contents against target shopping scenarios in real time so wizards and annotators never save incomplete transaction trajectories.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Presence, Typing &amp; Accordions (`v1.4�1.6`)</h3>
+            <p>Real-time online/typing indicators keep live collection natural, while collapsible utterance accordions let annotators label 20-turn dialogues without scroll fatigue.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Decoupled Labeling Studio (`v1.7`)</h3>
+            <p>Separating live Wizard-of-Oz chat collection from asynchronous turn-by-turn intent/slot auditing doubled annotation throughput and inter-annotator agreement.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="conversion-box">
+      <div>
+        <p class="sec-kicker" style="color:#7dd3fc;">Work With Software+AI</p>
+        <h2>Launching a conversational commerce agent or need domain-specific AI training data?</h2>
+        <p>We design both the customer-facing voice/chat assistant and the human-in-the-loop evaluation & labeling platform that makes it accurate.</p>
+      </div>
+      <div class="conversion-actions">
+        <a class="primary" href="mailto:softwareplusai2024@gmail.com">Email Our Engineering Team</a>
+        <a class="secondary" href="https://wa.me/96877539148">WhatsApp +968 7753 9148</a>
+        <a class="secondary" href="https://softwareplusai.com/">softwareplusai.com</a>
+      </div>
+    </section>
+
+    <nav class="issue-pager" aria-label="Adjacent project dispatches">
+      <a href="../factorr/">&larr; Previous: Factorr Invoice CV & Inventory</a>
+      <a href="../">Back to /projects Catalog</a>
+      <a href="../proptech-ai/">Next: Stealth PropTech Valuation &amp; Voice CMA &rarr;</a>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var TURNS = [
+        {
+          u: 'Shopper: "Two 1L bottles of fresh milk and the same Greek yogurt tub I ordered last week."',
+          a: '{\n  "dialogue_acts": ["ORDER_ADD", "REPEAT_HISTORICAL_ITEM"],\n  "slots": [\n    { "span": "Two", "type": "QTY", "value": 2 },\n    { "span": "1L", "type": "UNIT_SIZE", "value": "1000ml" },\n    { "span": "fresh milk", "type": "PRODUCT", "resolved_sku": "SKU-MLK-101" },\n    { "span": "Greek yogurt tub ... last week", "type": "HISTORY_REF", "resolved_sku": "SKU-YGT-500" }\n  ],\n  "cart_state": ["Almarai Fresh Milk 1L x2", "Greek Yogurt 500g x1"]\n}',
+          r: 'Shopour Reply: "Added Almarai Full-Cream 1L x2 and your Greek Yogurt 500g from Nov 19. Anything else or deliver home?"'
+        },
+        {
+          u: 'Shopper: "Actually swap the milk to low-fat and add a dozen brown eggs."',
+          a: '{\n  "dialogue_acts": ["ORDER_MODIFY_ATTRIBUTE", "ORDER_ADD"],\n  "slots": [\n    { "span": "milk", "type": "TARGET_REF", "prev_sku": "SKU-MLK-101" },\n    { "span": "low-fat", "type": "VARIANT_CONSTRAINT", "new_sku": "SKU-MLK-104" },\n    { "span": "a dozen", "type": "QTY", "value": 12 },\n    { "span": "brown eggs", "type": "PRODUCT", "resolved_sku": "SKU-EGG-012" }\n  ],\n  "cart_state": ["Almarai Low-Fat Milk 1L x2", "Greek Yogurt 500g x1", "Organic Brown Eggs 12pk x1"]\n}',
+          r: 'Shopour Reply: "Swapped to Low-Fat 1L x2 and added Brown Eggs (12pk). Basket is 3 items ($14.80)."'
+        },
+        {
+          u: 'Shopper: "Perfect, send it to home address in the 6pm slot."',
+          a: '{\n  "dialogue_acts": ["CONFIRM_CHECKOUT", "SET_DELIVERY"],\n  "slots": [\n    { "span": "home address", "type": "SAVED_ADDRESS", "value": "ADDR_HOME_01" },\n    { "span": "6pm slot", "type": "DELIVERY_WINDOW", "value": "18:00-19:00" }\n  ],\n  "wozzy_shopping_list_check": "VERIFIED_COMPLETE (3/3 items)"\n}',
+          r: 'Shopour Reply: "Confirmed! Order #8841 is locked for 18:00�19:00 today. Total checkout time: 38 seconds."'
+        }
+      ];
+      var tabs = document.querySelectorAll('#shopbot-tabs .spec-tab');
+      function render(idx) {
+        var d = TURNS[idx];
+        document.getElementById('shopbot-utterance').textContent = d.u;
+        document.getElementById('shopbot-annotation').textContent = d.a;
+        document.getElementById('shopbot-reply').textContent = d.r;
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (b) { b.classList.toggle('is-active', b === t); });
+          render(parseInt(t.getAttribute('data-turn'), 10));
+        });
+      });
+      render(0);
+    })();
+  </script>
+</body>
+</html>
