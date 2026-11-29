@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride-Hailing Marketplace ML &amp; OpenShift MLOps - Software+AI Projects</title>
+<link rel="canonical" href="https://softwareplusai.github.io/projects/marketplace-ml/">
+<meta property="og:title" content="Ride-Hailing Marketplace ML &amp; OpenShift MLOps - Software+AI Projects">
+<meta property="og:image" content="https://softwareplusai.github.io/projects/marketplace-ml/assets/hero.png">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Case studies in production machine learning for a ride-hailing marketplace: real-time inference, streaming features, model release platforms and causal measurement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a technical dossier — a slim sticky index on the left (desktop), editorial
+   case-study spreads on the right; each spread opens with a meta column (client, period, role,
+   stack) beside a wide narrative column. One bold element: oversized display type + a single
+   route-line motif that threads the spreads. Everything else quiet. */
+:root{
+  --bg:#F3F5F8;            /* cool paper, slight blue bias */
+  --surface:#FFFFFF;
+  --surface-2:#E9EDF3;
+  --ink:#121A2B;           /* navy-ink */
+  --ink-2:#3A4457;
+  --muted:#66718A;
+  --line:#D5DBE5;
+  --line-2:#BFC7D4;
+  --accent:#2440C9;        /* ultramarine */
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E3E8FB;
+  --signal:#C67C00;        /* amber marker, used sparingly */
+  --signal-soft:#FBEFD6;
+  --code-bg:#0F1626;
+  --code-fg:#DCE3F0;
+  --shadow:0 1px 2px rgba(18,26,43,.06),0 12px 32px -16px rgba(18,26,43,.18);
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:66ch;
+  --radius:6px;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1220;--surface:#111A2C;--surface-2:#182338;--ink:#E8ECF4;--ink-2:#C2CAD9;--muted:#8E99B0;
+    --line:#243049;--line-2:#32405E;--accent:#8CA0FF;--accent-ink:#0B1220;--accent-soft:#1B2650;
+    --signal:#F0B23C;--signal-soft:#3A2B0C;--code-bg:#070C16;--code-fg:#DCE3F0;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);color-scheme:dark}
+}
+:root[data-theme="dark"]{
+  --bg:#0B1220;--surface:#111A2C;--surface-2:#182338;--ink:#E8ECF4;--ink-2:#C2CAD9;--muted:#8E99B0;
+  --line:#243049;--line-2:#32405E;--accent:#8CA0FF;--accent-ink:#0B1220;--accent-soft:#1B2650;
+  --signal:#F0B23C;--signal-soft:#3A2B0C;--code-bg:#070C16;--code-fg:#DCE3F0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -16px rgba(0,0,0,.6);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img,svg{max-width:100%}
+code,kbd,.mono{font-family:var(--font-mono);font-size:.86em}
+
+/* ---- shell ---- */
+.shell{display:grid;grid-template-columns:1fr;max-width:1360px;margin:0 auto}
+@media (min-width:1100px){.shell{grid-template-columns:220px minmax(0,1fr)}}
+.band{padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+
+/* ---- top bar ---- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in oklab,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.topbar-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-block:14px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.wordmark .mark{width:22px;height:22px;display:block}
+.topnav{display:none;gap:22px;font-family:var(--font-display);font-size:.9rem}
+.topnav a{color:var(--ink-2);text-decoration:none}
+.topnav a:hover{color:var(--accent)}
+@media (min-width:760px){.topnav{display:flex}}
+.cta{font-family:var(--font-display);font-weight:600;font-size:.88rem;background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.cta:hover{background:var(--accent);color:var(--accent-ink)}
+
+/* ---- left index ---- */
+.index{display:none}
+@media (min-width:1100px){
+  .index{display:block;position:sticky;top:calc(64px + env(safe-area-inset-top,0px));align-self:start;height:calc(100vh - 64px - env(safe-area-inset-top,0px));
+    padding:40px 0 40px var(--gutter-l);border-right:1px solid var(--line)}
+  .index ol{counter-reset:none;display:flex;flex-direction:column;gap:2px;font-family:var(--font-display);font-size:.84rem}
+  .index a{display:flex;gap:10px;align-items:baseline;color:var(--muted);text-decoration:none;padding:6px 14px 6px 0;border-right:2px solid transparent;margin-right:-1px}
+  .index a .n{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);min-width:2.2ch}
+  .index a:hover{color:var(--ink)}
+  .index a.on{color:var(--ink);border-right-color:var(--accent)}
+  .index .lbl{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+}
+
+/* ---- main ---- */
+main{min-width:0}
+.sec{padding-block:72px;border-bottom:1px solid var(--line)}
+@media (min-width:1100px){.sec{padding-left:56px}}
+.sec:last-of-type{border-bottom:0}
+.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.eyebrow.signal::before{background:var(--signal)}
+.lede{font-size:1.2rem;line-height:1.5;color:var(--ink-2);max-width:var(--measure)}
+.sec-head{display:grid;gap:16px;max-width:860px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+
+/* ---- hero ---- */
+.hero{padding-block:72px 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+@media (min-width:1100px){.hero{padding-left:56px}}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5.4rem);font-weight:600;letter-spacing:-.035em;line-height:.98;max-width:16ch;font-variation-settings:"opsz" 96,"wdth" 100}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:28px;font-size:1.25rem}
+.hero-grid{display:grid;gap:40px}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}}
+.hero-aside{display:grid;gap:12px;font-family:var(--font-display);font-size:.95rem;color:var(--ink-2)}
+.hero-aside .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.hero-aside .row:last-child{border-bottom:1px solid var(--line)}
+.hero-aside .k{color:var(--muted);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.hero-aside .v{font-weight:600;text-align:right}
+
+/* ---- KPI row ---- */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+@media (min-width:760px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--surface);padding:22px 20px;display:grid;gap:6px;min-width:0}
+.kpi .v{font-family:var(--font-display);font-size:clamp(1.9rem,3vw,2.6rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+.kpi .v small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .l{font-family:var(--font-display);font-size:.86rem;color:var(--muted);line-height:1.35}
+
+/* ---- capability grid ---- */
+.caps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:700px){.caps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.caps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cap{background:var(--surface);padding:28px 26px;display:grid;gap:12px;min-width:0;align-content:start}
+.cap h3{font-size:1.15rem}
+.cap p{font-size:.98rem;color:var(--ink-2);line-height:1.55}
+.cap .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.cap .ico{width:28px;height:28px;color:var(--accent)}
+
+/* ---- case study spread ---- */
+.case{display:grid;gap:36px;padding-block:72px;border-bottom:1px solid var(--line)}
+@media (min-width:1100px){.case{padding-left:56px}}
+@media (min-width:900px){.case{grid-template-columns:260px minmax(0,1fr);gap:56px}}
+.case-meta{display:grid;gap:18px;align-content:start;font-family:var(--font-display)}
+@media (min-width:900px){.case-meta{position:sticky;top:calc(80px + env(safe-area-inset-top,0px));align-self:start}}
+.case-meta .num{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.case-meta dl{display:grid;gap:10px;margin:0}
+.case-meta dt{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.case-meta dd{margin:0;font-size:.92rem;color:var(--ink-2);line-height:1.45}
+.case-meta .tags{display:flex;flex-wrap:wrap;gap:6px}
+.case-body{min-width:0;display:grid;gap:28px}
+.case-body h2{font-size:clamp(1.8rem,3.4vw,2.6rem);letter-spacing:-.025em;max-width:22ch}
+.case-body .lede{font-size:1.15rem}
+.case-body p{max-width:var(--measure);color:var(--ink);line-height:1.65}
+.case-body h3{font-size:1.1rem;margin-top:8px;color:var(--ink)}
+.case-body .cols{display:grid;gap:28px}
+@media (min-width:800px){.case-body .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case-body ul.pts{display:grid;gap:10px;max-width:var(--measure)}
+.case-body ul.pts li{position:relative;padding-left:22px;line-height:1.55}
+.case-body ul.pts li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--accent)}
+.outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:800px){.outcomes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.outcomes .o{background:var(--surface);padding:18px 18px 16px;min-width:0;display:grid;gap:4px}
+.outcomes .o .v{font-family:var(--font-display);font-size:1.7rem;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.outcomes .o .l{font-family:var(--font-display);font-size:.82rem;color:var(--muted);line-height:1.35}
+figure{margin:0;display:grid;gap:12px}
+figure .fig{background:var(--surface);border:1px solid var(--line);padding:18px;overflow-x:auto;box-shadow:var(--shadow)}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figcaption{font-family:var(--font-display);font-size:.85rem;color:var(--muted);max-width:var(--measure);line-height:1.45}
+.quote{border-left:2px solid var(--signal);padding:4px 0 4px 20px;font-size:1.08rem;color:var(--ink-2);font-style:italic;max-width:var(--measure)}
+
+/* ---- practices ---- */
+.practices{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:700px){.practices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.practice{background:var(--surface);padding:24px 24px;display:grid;gap:8px;min-width:0}
+.practice h3{font-size:1.02rem}
+.practice p{font-size:.95rem;color:var(--ink-2);line-height:1.55}
+
+/* ---- stack ---- */
+.stack{display:grid;gap:22px}
+.stack .row{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+@media (min-width:760px){.stack .row{grid-template-columns:200px minmax(0,1fr);gap:24px}}
+.stack .k{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.stack .v{display:flex;flex-wrap:wrap;gap:8px}
+.stack .v span{font-family:var(--font-display);font-size:.92rem;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:5px 10px;border-radius:4px}
+
+/* ---- timeline ---- */
+.timeline{display:grid;gap:0;border-top:1px solid var(--line)}
+.tl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@media (min-width:700px){.tl{grid-template-columns:96px minmax(0,1fr)}}
+.tl .y{font-family:var(--font-mono);font-size:.82rem;color:var(--accent)}
+.tl .t{font-family:var(--font-display);font-size:.98rem;color:var(--ink)}
+.tl .t small{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+
+/* ---- contact ---- */
+.contact{padding-block:80px 96px}
+@media (min-width:1100px){.contact{padding-left:56px}}
+.contact h2{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.03em;max-width:18ch}
+.contact .lede{margin-top:20px}
+.contact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+.contact .mail{font-family:var(--font-mono);font-size:.95rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:10px 14px;border-radius:999px;user-select:all}
+.btn{font-family:var(--font-display);font-weight:600;font-size:.92rem;border:1px solid var(--line-2);background:transparent;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);font-family:var(--font-display);font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media (min-width:1100px){footer{padding-left:56px}}
+.note{font-family:var(--font-display);font-size:.84rem;color:var(--muted);max-width:var(--measure);line-height:1.5}
+
+/* ---- v2: visual components ---- */
+.hero-art{min-width:0}
+.hero-art .art{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero-art .cap{font-family:var(--font-display);font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.45;padding:0;background:none;border:0;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-family:var(--font-display);font-size:.9rem;color:var(--ink-2)}
+.facts span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal);margin-right:8px;vertical-align:middle}
+.viz{background:var(--surface);border:1px solid var(--line);padding:16px 16px 12px;display:grid;gap:10px;min-width:0;align-content:start}
+.viz h4{font-family:var(--font-display);font-size:.9rem;font-weight:600;margin:0;color:var(--ink)}
+.viz svg{display:block;width:100%;height:auto}
+.viz .cap{font-family:var(--font-display);font-size:.8rem;color:var(--muted);line-height:1.4;padding:0;background:none;border:0;display:block}
+.viz .ill{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+.rank{display:grid;gap:5px;font-family:var(--font-display);font-size:.86rem}
+.rank .r{display:grid;grid-template-columns:34px 64px minmax(0,1fr) 46px;gap:10px;align-items:center}
+.rank .r.h{color:var(--muted);font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.rank .bar{height:12px;background:var(--surface-2);position:relative;border-radius:2px;overflow:hidden}
+.rank .bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);opacity:.55;border-radius:2px}
+.rank .r.top .bar i{opacity:1}
+.rank .p{font-variant-numeric:tabular-nums;text-align:right}
+.rank .s{font-variant-numeric:tabular-nums;color:var(--muted)}
+.citygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.citygrid .c{border:1px solid var(--line);padding:8px 9px;display:grid;gap:5px;min-width:0;background:var(--bg)}
+.citygrid .c b{font-family:var(--font-display);font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.citygrid .c .vv{display:flex;gap:3px;flex-wrap:wrap}
+.citygrid .c .vv span{font-family:var(--font-mono);font-size:.62rem;padding:1px 5px;border-radius:3px;background:var(--surface-2);color:var(--ink-2)}
+.citygrid .c .vv span.n{background:var(--accent);color:var(--accent-ink)}
+.mini{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:800px){.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mini .m{background:var(--surface);padding:18px 18px 14px;display:grid;gap:10px;align-content:start;min-width:0}
+.mini .m h3{font-size:1.02rem}
+.mini .m p{font-size:.92rem;color:var(--ink-2);line-height:1.5;max-width:none}
+.mini .m svg{display:block;width:100%;height:auto}
+.approach{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (min-width:640px){.approach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.approach{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.approach .a{background:var(--surface);padding:20px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.approach .a svg{width:26px;height:26px;color:var(--accent)}
+.approach .a h3{font-size:.98rem;margin-bottom:4px}
+.approach .a p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+.tline{display:grid;gap:18px;position:relative;padding-top:18px}
+@media (min-width:760px){.tline{grid-template-columns:repeat(4,minmax(0,1fr))}.tline::before{content:"";position:absolute;left:0;right:0;top:24px;height:2px;background:var(--line-2)}}
+.tline .n{position:relative;padding-top:18px;min-width:0}
+.tline .n::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line-2)}
+.tline .y{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);display:block;margin-bottom:6px}
+.tline .t{font-family:var(--font-display);font-size:.98rem;color:var(--ink);display:block;margin-bottom:4px}
+.tline .d{font-family:var(--font-display);font-size:.86rem;color:var(--muted);line-height:1.45}
+.case-body p.short{max-width:var(--measure)}
+
+/* ---- print ---- */
+@page{size:A4;margin:12mm 11mm 14mm}
+@media print{
+  html{zoom:.66}
+  .outcomes{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #work{padding-block:26px 0!important}
+  .tline,.tline .n,#timeline,#stack,.kpis,.hero-grid{break-inside:avoid}
+  .hero{padding-bottom:28px}
+  :root{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#EEF1F6;--ink:#121A2B;--ink-2:#3A4457;--muted:#66718A;--line:#D5DBE5;--line-2:#BFC7D4;--accent:#2440C9;--accent-ink:#fff;--accent-soft:#E3E8FB;--signal:#C67C00;--signal-soft:#FBEFD6;--shadow:none}
+  body{background:#fff;color:#121A2B}
+  body::before,.topbar,.index,#copyBtn,.btn{display:none!important}
+  .shell{grid-template-columns:1fr!important;max-width:none}
+  .sec,.case,.hero,.contact,footer{padding-left:0!important}
+  .hero{padding-top:12px;border-bottom:0}
+  .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;align-items:start!important}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .caps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .case{break-before:page;grid-template-columns:210px minmax(0,1fr)!important;gap:40px!important;padding-block:14px 0!important;border-bottom:0}
+  .case-body{gap:22px!important}
+  .contact{break-inside:avoid;break-before:page}
+  #work{padding-top:36px}
+  .case-meta{position:static!important}
+  .case-body .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mini{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .approach{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #approach{break-before:page}
+  .tline{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .tline::before{content:"";position:absolute;left:0;right:0;top:24px;height:2px;background:var(--line-2)}
+  .cap,.practice,.kpi,.o,figure,.viz,.mini .m,.approach .a,.citygrid .c,.outcomes,.rank{break-inside:avoid}
+  figure .fig{box-shadow:none;overflow:visible}
+  figure svg{min-width:0!important}
+  a{color:inherit;text-decoration:none}
+  .sec{padding-block:40px}
+  .contact{padding-block:40px 20px}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="../../" aria-label="Software+AI home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,19 8,11 13,15 22,4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="4" r="2.6" fill="var(--accent)"/></svg>
+      <span>Software+AI</span>
+    </a>
+    <nav class="topnav" aria-label="Sections"><a href="../../">Portal</a><a href="../">All Projects</a><a href="../../demo/">Demos</a>
+      <a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#stack">Stack</a><a href="#timeline">Timeline</a>
+    </nav>
+    <a class="cta" href="#contact">Start a conversation</a>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <aside class="index" aria-label="Contents">
+    <p class="lbl">Contents</p>
+    <ol>
+      <li><a href="#overview" data-sec="overview">Overview</a></li>
+      <li><a href="#capabilities" data-sec="capabilities">Capabilities</a></li>
+      <li><a href="#work" data-sec="work">Case studies</a></li>
+      <li><a href="#case-model" data-sec="case-model" style="padding-left:14px">Driver acceptance model</a></li>
+      <li><a href="#case-realtime" data-sec="case-realtime" style="padding-left:14px">Real-time inference</a></li>
+      <li><a href="#case-release" data-sec="case-release" style="padding-left:14px">Model release platform</a></li>
+      <li><a href="#case-causal" data-sec="case-causal" style="padding-left:14px">Counterfactual measurement</a></li>
+      <li><a href="#case-science" data-sec="case-science" style="padding-left:14px">Marketplace science</a></li>
+      <li><a href="#approach" data-sec="approach">Approach</a></li>
+      <li><a href="#stack" data-sec="stack">Stack</a></li>
+      <li><a href="#timeline" data-sec="timeline">Timeline</a></li>
+      <li><a href="#contact" data-sec="contact">Contact</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero band" id="overview">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio · Production machine learning</p>
+          <h1 style="margin-top:22px">Decision systems built for the <em>hot path</em>.</h1>
+          <p class="lede">We build and run the machine learning that decides inside a product: which driver gets the ride, what a pricing change really did, which model version goes live this week.</p>
+          <div class="facts"><span>Ride-hailing marketplace</span><span>Embedded ML &amp; platform team</span><span>Jan 2022 to Aug 2024</span><span>17 cities, 2 datacenters</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="art" id="heroArt" role="img" aria-label="Stylised city map on a hexagon grid: a ride request with a route to its destination and six nearby drivers, each labelled with the model's predicted probability of accepting the ride."></div>
+          <p class="cap">One ride, six candidates, six probabilities. Scores are the sample response documented for the inference service.</p>
+        </div>
+      </div>
+      <div class="kpis" aria-label="Key figures">
+        <div class="kpi"><span class="v">17</span><span class="l">cities with their own model in production</span></div>
+        <div class="kpi"><span class="v">51</span><span class="l">tagged model releases in 24 months</span></div>
+        <div class="kpi"><span class="v">32</span><span class="l">model versions served side by side</span></div>
+        <div class="kpi"><span class="v">1<small>%</small>→100<small>%</small></span><span class="l">per-city traffic ramp on every rollout</span></div>
+      </div>
+    </section>
+
+    <!-- ================= CAPABILITIES ================= -->
+    
+    <section class="sec band" id="showcase-plate" style="padding-block:40px 48px;">
+      <figure style="margin:0;">
+        <div class="fig" style="padding:10px;border-radius:12px;">
+          <img src="assets/hero.webp" alt="Marketplace Dispatch ML full showcase: 17-city driver acceptance prediction, Go inference gateway, and 51 immutable OpenShift releases" width="2560" height="1600" style="width:100%;height:auto;border-radius:8px;display:block;">
+        </div>
+        <figcaption style="margin-top:10px;"><strong>Issue 03 . Executive Showcase Plate</strong> - Per-city driver acceptance ranking, sub-300ms Go + Redis + TensorFlow Serving hot path, and 51 immutable Git-tagged OpenShift releases across 17 cities.</figcaption>
+      </figure>
+    </section>
+    <section class="sec band" id="capabilities">
+      <div class="sec-head">
+        <p class="eyebrow">Capabilities</p>
+        <h2>Six things we are hired to do</h2>
+      </div>
+      <div class="caps">
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3 6 16h8l-1 9 9-13h-8z"/></svg>
+          <h3>Real-time inference services</h3>
+          <p>Go services that score a full candidate list in one call and run live experiments between model versions.</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">Redis</span><span class="tag">TensorFlow Serving</span><span class="tag">Prometheus</span></div>
+        </article>
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8c4 0 4 4 8 4s4-4 8-4 4 4 6 4M3 14c4 0 4 4 8 4s4-4 8-4 4 4 6 4M3 20c4 0 4 4 8 4s4-4 8-4 4 4 6 4"/></svg>
+          <h3>Streaming feature pipelines</h3>
+          <p>Event consumers that turn a live ride stream into behavioural features, with idempotent writes and bounded concurrency.</p>
+          <div class="tags"><span class="tag">NATS JetStream</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span></div>
+        </article>
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 14a9 9 0 0 1-15.5 6.2M5 14A9 9 0 0 1 20.5 7.8"/><path d="M20 3v5h-5M8 25v-5h5"/></svg>
+          <h3>Model training and release</h3>
+          <p>Weekly retraining, GPU jobs on Kubernetes, experiment tracking, and immutable model images with one-click rollback.</p>
+          <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Airflow</span><span class="tag">MLflow</span><span class="tag">Helm</span></div>
+        </article>
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h22M6 22V12M11 22V7M16 22v-9M21 22V4"/><path d="M6 12 11 7l5 6 5-9" stroke-dasharray="2 3"/></svg>
+          <h3>Causal measurement</h3>
+          <p>Counterfactual forecasting from donor cities, switchback experiments, and leakage guards that fail the build.</p>
+          <div class="tags"><span class="tag">scikit-learn</span><span class="tag">statsmodels</span><span class="tag">ClickHouse</span></div>
+        </article>
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 25 8.5v11L14 25 3 19.5v-11z"/><path d="M3 8.5 14 14l11-5.5M14 14v11"/></svg>
+          <h3>Platform engineering</h3>
+          <p>Self-hosted MLOps on OpenShift: object storage, tracking, Redis with Sentinel, Spark on Kubernetes, autoscaling.</p>
+          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">MinIO</span><span class="tag">Spark</span><span class="tag">Redis Sentinel</span></div>
+        </article>
+        <article class="cap">
+          <svg class="ico" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h10l5 8.5-5 8.5H9L4 12.5z"/><circle cx="14" cy="12.5" r="2.5"/></svg>
+          <h3>Applied marketplace science</h3>
+          <p>Geospatial demand analysis on H3 hexagons, surge-conversion modelling and SHAP explainability for incentives.</p>
+          <div class="tags"><span class="tag">H3</span><span class="tag">LSTM</span><span class="tag">SHAP</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CASE STUDIES ================= -->
+    <section class="sec band" id="work" style="padding-bottom:0;border-bottom:0">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Case studies</p>
+        <h2>Five systems, one marketplace</h2>
+        <p class="lede">Built for one client over two and a half years. The model needs the features, the features need the pipeline, the experiments need the release system, and the measurement says whether any of it worked.</p>
+      </div>
+    </section>
+
+    <!-- CASE 1: the model -->
+    <article class="case band" id="case-model">
+      <aside class="case-meta">
+        <p class="num">Case study · 01</p>
+        <dl>
+          <div><dt>Codename</dt><dd>Poirot</dd></div>
+          <div><dt>Period</dt><dd>Aug 2021 to Aug 2024</dd></div>
+          <div><dt>Our role</dt><dd>Modelling, feature engineering, training automation</dd></div>
+          <div><dt>Stack</dt><dd class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">PySpark</span><span class="tag">Airflow</span><span class="tag">MLflow</span><span class="tag">MinIO</span><span class="tag">GPU jobs</span></dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <h2>Will this driver take this ride?</h2>
+        <p class="lede">Every offer the platform sends is scored by a neural network that predicts whether the driver will accept and complete it. One model per city, retrained every week.</p>
+        <p class="short">Roughly one offer in twenty ends in a completed ride, so the signal lives in driver behaviour: recent accepts, this week's income, preferred distances, familiar destinations. Features are built in Spark from windows that end the moment before each offer, so nothing from the future leaks into training. A run is promoted only if it clears a gate on PR-AUC, loss and F1.</p>
+        <div class="cols">
+          <div class="viz">
+            <h4>Four feature generations</h4>
+            <svg viewBox="0 0 520 176" role="img" aria-label="Bar chart of input features per model generation: v2 has 61 features of which 26 are active, v2x has 42, v3 has 34, v3.1 has 34 plus spatial features.">
+              <g font-family="var(--font-display)" font-size="12" fill="currentColor">
+                <text x="0" y="22" font-weight="600">v2</text><rect x="48" y="10" width="440" height="16" rx="3" fill="var(--accent)" opacity=".28"/><rect x="48" y="10" width="187.5" height="16" rx="3" fill="var(--accent)"/><text x="496" y="23" fill="var(--muted)">61</text><text x="52" y="22" fill="var(--accent-ink)" font-size="10.5">26 active via mask</text>
+                <text x="0" y="62" font-weight="600">v2x</text><rect x="48" y="50" width="303" height="16" rx="3" fill="var(--accent)"/><text x="359" y="63" fill="var(--muted)">42 engineered</text>
+                <text x="0" y="102" font-weight="600">v3</text><rect x="48" y="90" width="245" height="16" rx="3" fill="var(--accent)"/><text x="301" y="103" fill="var(--muted)">34 driver-history</text>
+                <text x="0" y="142" font-weight="600">v3.1</text><rect x="48" y="130" width="245" height="16" rx="3" fill="var(--accent)"/><rect x="295" y="130" width="60" height="16" rx="3" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="363" y="143" fill="var(--muted)">34 + spatial</text>
+                <text x="48" y="168" fill="var(--muted)" font-size="10.5">input features per offer</text>
+              </g>
+            </svg>
+            <p class="cap">Fewer, better features each generation: from raw weekly counters to recency, distance mix and district-level acceptance rates.</p>
+          </div>
+          <div class="viz">
+            <h4>Retraining calendar</h4>
+            <div id="calArt" role="img" aria-label="A week grid of two-hour slots showing nineteen staggered retraining jobs on Sunday to Tuesday for v2 models and the same pattern on Wednesday to Friday for v3 models."></div>
+            <p class="cap">19 cities, two model families, 2-hour slots staggered across the week so training never competes for the same GPU. <span class="ill">Schedule pattern</span></p>
+          </div>
+        </div>
+        <figure>
+          <div class="fig">
+            <svg viewBox="0 0 1000 320" role="img" aria-label="Weekly per-city pipeline orchestrated by Airflow: logs are extracted to Parquet, Spark builds features, a GPU job trains the city model, MLflow applies a promotion gate, promoted models become a tagged serving release, and a champion-versus-challenger job compares live versions on fresh offers." style="min-width:720px">
+              <defs>
+                <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+                <marker id="ah2-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker>
+              </defs>
+              <g font-family="var(--font-display)" font-size="12.5" fill="currentColor">
+                <rect x="30" y="24" width="940" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+                <text x="500" y="47" text-anchor="middle" font-size="12">Apache Airflow · 19 cities × 5 DAG families · weekly</text>
+                <rect x="30" y="104" width="165" height="68" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="112" y="131" text-anchor="middle" font-weight="600">Offer &amp; event logs</text>
+                <text x="112" y="150" text-anchor="middle" fill="var(--muted)" font-size="11.5">PostgreSQL · last 7 days</text>
+                <rect x="235" y="104" width="165" height="68" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="317" y="131" text-anchor="middle" font-weight="600">Parquet in object store</text>
+                <text x="317" y="150" text-anchor="middle" fill="var(--muted)" font-size="11.5">hour-by-hour extraction</text>
+                <rect x="440" y="104" width="165" height="68" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="522" y="131" text-anchor="middle" font-weight="600">Spark feature job</text>
+                <text x="522" y="150" text-anchor="middle" fill="var(--muted)" font-size="11.5">pre-offer windows only</text>
+                <rect x="645" y="104" width="165" height="68" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="727" y="131" text-anchor="middle" font-weight="600">GPU training job</text>
+                <text x="727" y="150" text-anchor="middle" fill="var(--muted)" font-size="11.5">TensorFlow · per-city DNN</text>
+                <rect x="850" y="104" width="120" height="68" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="910" y="131" text-anchor="middle" font-weight="600">MLflow gate</text>
+                <text x="910" y="150" text-anchor="middle" fill="var(--muted)" font-size="11.5">PR-AUC · loss · F1</text>
+                <line x1="195" y1="138" x2="233" y2="138" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah2)"/>
+                <line x1="400" y1="138" x2="438" y2="138" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah2)"/>
+                <line x1="605" y1="138" x2="643" y2="138" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah2)"/>
+                <line x1="810" y1="138" x2="848" y2="138" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah2)"/>
+                <line x1="112" y1="60" x2="112" y2="102" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                <line x1="317" y1="60" x2="317" y2="102" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                <line x1="522" y1="60" x2="522" y2="102" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                <line x1="727" y1="60" x2="727" y2="102" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                <line x1="910" y1="60" x2="910" y2="102" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+                <rect x="850" y="232" width="120" height="60" rx="4" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="910" y="257" text-anchor="middle" font-weight="600">Tagged release</text>
+                <text x="910" y="275" text-anchor="middle" fill="var(--muted)" font-size="11.5">serving image</text>
+                <line x1="910" y1="172" x2="910" y2="230" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ah2-acc)"/>
+                <text x="920" y="206" font-size="11" fill="var(--accent)">promoted</text>
+                <rect x="440" y="232" width="370" height="60" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="625" y="257" text-anchor="middle" font-weight="600">Champion against challenger</text>
+                <text x="625" y="275" text-anchor="middle" fill="var(--muted)" font-size="11.5">10,000 fresh offers scored on the live endpoint</text>
+                <line x1="848" y1="262" x2="812" y2="262" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah2)"/>
+                <line x1="438" y1="262" x2="262" y2="262" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#ah2)"/>
+                <text x="250" y="266" text-anchor="end" font-size="11.5" fill="var(--muted)">winner enters a live experiment</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>A week of logs becomes a candidate model, every week, for every city. Only runs that clear the gate are released.</figcaption>
+        </figure>
+        <ul class="pts">
+          <li>Weekly retraining since 2021: first 15 per-city Kubernetes CronJobs, then about 99 Airflow DAGs generated from city config.</li>
+          <li>GPU jobs for training, tuning and fine-tuning on 7-million-row samples, every run tracked in MLflow.</li>
+          <li>The network beat AutoML, bagging, XGBoost and stacking baselines on ROC-AUC (0.72 against 0.69) at a 5% positive rate.</li>
+        </ul>
+        <div class="outcomes" aria-label="Outcomes">
+          <div class="o"><span class="v">19</span><span class="l">city-specific model configurations</span></div>
+          <div class="o"><span class="v">~99</span><span class="l">Airflow DAGs generated from config</span></div>
+          <div class="o"><span class="v">4</span><span class="l">feature generations shipped, v2 to v3.1</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 2: real-time inference -->
+    <article class="case band" id="case-realtime">
+      <aside class="case-meta">
+        <p class="num">Case study · 02</p>
+        <dl>
+          <div><dt>Codenames</dt><dd>Nostradamus · Brooklyn</dd></div>
+          <div><dt>Period</dt><dd>Jun 2022 to Aug 2024</dd></div>
+          <div><dt>Our role</dt><dd>Design, build and operate</dd></div>
+          <div><dt>Stack</dt><dd class="tags"><span class="tag">Go 1.21</span><span class="tag">Gin</span><span class="tag">go-redis</span><span class="tag">NATS JetStream</span><span class="tag">PostgreSQL</span><span class="tag">TensorFlow Serving</span><span class="tag">Helm</span></dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <h2>Scoring every candidate while the request is still open</h2>
+        <p class="lede">Dispatch gives the model between 300 milliseconds and one second to answer for a whole list of drivers. We built the service that answers, and the stream that keeps its features fresh.</p>
+        <p class="short">One request per ride: price, distance, destination and every candidate driver. The gateway fetches precomputed driver features from Redis in two batched reads, adds ride context, and calls the city's TensorFlow model. A second service consumes ride events from NATS JetStream and keeps about forty behavioural features per driver current, with a six-hour TTL.</p>
+        <div class="cols">
+          <div class="viz">
+            <h4>Example response, one ride</h4>
+            <div class="rank" id="rankArt" role="table" aria-label="Candidate drivers ranked by predicted acceptance probability, with the platform's legacy driver score for comparison."></div>
+            <p class="cap">Sample request and response from the service documentation, 18 candidates, top 10 shown. The legacy score and the model disagree about who to offer to first.</p>
+          </div>
+          <div class="viz">
+            <h4>Three experiment designs</h4>
+            <svg viewBox="0 0 520 210" role="img" aria-label="Three experiment designs: ride-ID bucketing assigns a fixed share of rides to the new version; time-sliced switchback alternates versions every 15 or 60 minutes; day-of-week split assigns versions to weekdays.">
+              <g font-family="var(--font-display)" font-size="12" fill="currentColor">
+                <text x="0" y="20" font-weight="600">Ride-ID bucket</text><text x="520" y="20" text-anchor="end" fill="var(--muted)" font-size="11">rideID mod 100 &lt; n</text>
+                <g id="bk"></g>
+                <text x="0" y="90" font-weight="600">Time-sliced switchback</text><text x="520" y="90" text-anchor="end" fill="var(--muted)" font-size="11">every 15 or 60 min, parity flip</text>
+                <g id="sw"></g>
+                <text x="0" y="160" font-weight="600">Day of week</text><text x="520" y="160" text-anchor="end" fill="var(--muted)" font-size="11">Sat · Mon · Wed on v3</text>
+                <g id="dw"></g>
+              </g>
+            </svg>
+            <p class="cap">All three run per city from configuration. Version-against-version tests rolled out across eight cities.</p>
+          </div>
+        </div>
+        <figure>
+          <div class="fig">
+            <svg viewBox="0 0 1000 350" role="img" aria-label="Ride events flow through the feature service into PostgreSQL and Redis; the dispatch engine calls the inference gateway, which reads Redis and calls per-city TensorFlow Serving models, then returns acceptance probabilities." style="min-width:720px">
+              <defs>
+                <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor"/></marker>
+                <marker id="ah-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker>
+              </defs>
+              <g font-family="var(--font-display)" font-size="12.5" fill="currentColor">
+                <rect x="30" y="40" width="180" height="70" rx="4" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="120" y="68" text-anchor="middle" font-weight="600">Dispatch engine</text>
+                <text x="120" y="88" text-anchor="middle" fill="var(--muted)" font-size="11.5">client's matching service</text>
+                <rect x="340" y="40" width="200" height="70" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="440" y="68" text-anchor="middle" font-weight="600">Inference gateway</text>
+                <text x="440" y="88" text-anchor="middle" fill="var(--muted)" font-size="11.5">Go · picks model variant per ride</text>
+                <rect x="790" y="40" width="180" height="70" rx="4" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.5"/>
+                <text x="880" y="68" text-anchor="middle" font-weight="600">TensorFlow Serving</text>
+                <text x="880" y="88" text-anchor="middle" fill="var(--muted)" font-size="11.5">17 city models · versions = variants</text>
+                <line x1="210" y1="62" x2="338" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ah-acc)"/>
+                <text x="274" y="54" text-anchor="middle" font-size="11" fill="var(--accent)">ride + candidate drivers</text>
+                <line x1="338" y1="92" x2="212" y2="92" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-acc)"/>
+                <text x="274" y="108" text-anchor="middle" font-size="11" fill="var(--accent)">probability per driver</text>
+                <line x1="540" y1="62" x2="788" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ah-acc)"/>
+                <text x="664" y="54" text-anchor="middle" font-size="11" fill="var(--accent)">:predict · 61 or 42 features × N drivers</text>
+                <line x1="788" y1="92" x2="542" y2="92" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ah-acc)"/>
+                <text x="664" y="108" text-anchor="middle" font-size="11" fill="var(--accent)">predictions</text>
+                <rect x="640" y="160" width="150" height="56" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="715" y="183" text-anchor="middle" font-weight="600">Redis</text>
+                <text x="715" y="201" text-anchor="middle" fill="var(--muted)" font-size="11.5">driver features · 6 h TTL</text>
+                <path d="M470 110 V188 H638" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah)"/>
+                <text x="548" y="182" text-anchor="middle" font-size="11" fill="var(--muted)">MGET, two batched reads</text>
+                <rect x="30" y="250" width="180" height="70" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="120" y="278" text-anchor="middle" font-weight="600">Ride events</text>
+                <text x="120" y="298" text-anchor="middle" fill="var(--muted)" font-size="11.5">NATS JetStream</text>
+                <rect x="340" y="250" width="200" height="70" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="440" y="278" text-anchor="middle" font-weight="600">Feature service</text>
+                <text x="440" y="298" text-anchor="middle" fill="var(--muted)" font-size="11.5">Go · ~40 features per driver</text>
+                <rect x="790" y="250" width="180" height="70" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="1.2"/>
+                <text x="880" y="278" text-anchor="middle" font-weight="600">PostgreSQL</text>
+                <text x="880" y="298" text-anchor="middle" fill="var(--muted)" font-size="11.5">offers · events · metrics</text>
+                <line x1="210" y1="285" x2="338" y2="285" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah)"/>
+                <text x="274" y="277" text-anchor="middle" font-size="11" fill="var(--muted)">offer · accepted · finished</text>
+                <line x1="540" y1="300" x2="788" y2="300" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah)"/>
+                <text x="664" y="316" text-anchor="middle" font-size="11" fill="var(--muted)">idempotent batch inserts</text>
+                <path d="M540 270 H715 V218" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#ah)"/>
+                <text x="600" y="262" text-anchor="middle" font-size="11" fill="var(--muted)">write features</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>The hot path (in colour) is one request from dispatch, two Redis reads, one model call. Everything slow or stateful happens off the request path.</figcaption>
+        </figure>
+        <ul class="pts">
+          <li>Bounded concurrency, durable consumers with explicit acks, idempotent batch inserts, graceful shutdown.</li>
+          <li>43% of the inference service is tests, including integration tests against in-memory Redis and a mocked model server.</li>
+          <li>52 Prometheus metrics across the two services: cache-hit composition, model-call failures, per-version compute time.</li>
+        </ul>
+        <div class="outcomes" aria-label="Outcomes">
+          <div class="o"><span class="v">17</span><span class="l">cities configured with their own thresholds and buckets</span></div>
+          <div class="o"><span class="v">5–18</span><span class="l">autoscaled inference pods per region</span></div>
+          <div class="o"><span class="v">3</span><span class="l">experiment designs available per city</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 3: release platform -->
+    <article class="case band" id="case-release">
+      <aside class="case-meta">
+        <p class="num">Case study · 03</p>
+        <dl>
+          <div><dt>Codename</dt><dd>Haddock, and the training platform</dd></div>
+          <div><dt>Period</dt><dd>Aug 2022 to Aug 2024</dd></div>
+          <div><dt>Our role</dt><dd>Platform design, CI/CD, operations</dd></div>
+          <div><dt>Stack</dt><dd class="tags"><span class="tag">TensorFlow Serving 2.9</span><span class="tag">Helm</span><span class="tag">OpenShift</span><span class="tag">GitLab CI</span><span class="tag">MinIO</span><span class="tag">MLflow 2.12</span><span class="tag">Airflow 2.6</span><span class="tag">Spark on K8s</span><span class="tag">Redis Sentinel</span></dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <h2>Seventeen city models, one immutable release</h2>
+        <p class="lede">A git tag is the release. Everything between a trained model and a serving pod is automated, and rolling back is one step.</p>
+        <p class="short">The pipeline pulls each city's SavedModel from object storage, lays out the model tree, bakes every version into one TensorFlow Serving image and deploys it with Helm: rolling updates, 3 to 30 pods on CPU autoscaling, routes to both datacenters. Around it we ran the team's self-hosted MLOps platform on OpenShift.</p>
+        <div class="viz">
+          <h4>Every tagged release, August 2022 to August 2024</h4>
+          <div id="relArt" role="img" aria-label="Timeline of 51 tagged model releases between August 2022 and August 2024, dense from late 2023 onward, with the model-server upgrade and the start of v3 models marked."></div>
+          <p class="cap">Each dot is a git tag that became a serving image. Dates from the release repository.</p>
+        </div>
+        <div class="cols">
+          <div class="viz">
+            <h4>What one image serves</h4>
+            <div class="citygrid" id="cityArt" aria-label="Seventeen city models with the model versions each one serves"></div>
+            <p class="cap">17 city models, 32 versions in one container. Several versions stay live per city so experiments can compare them.</p>
+          </div>
+          <div class="viz">
+            <h4>The platform around it</h4>
+            <svg viewBox="0 0 520 250" role="img" aria-label="Self-hosted MLOps platform components on OpenShift: MLflow tracking with PostgreSQL and MinIO artifacts, Airflow with Celery workers, Spark on Kubernetes, Redis with Sentinel, GPU training jobs, Prometheus.">
+              <g font-family="var(--font-display)" font-size="12" fill="currentColor">
+                <rect x="0" y="0" width="520" height="250" rx="6" fill="none" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.1"/>
+                <text x="14" y="22" font-size="11" fill="var(--muted)">OPENSHIFT · ML TEAM NAMESPACES</text>
+                <g id="plat"></g>
+              </g>
+            </svg>
+            <p class="cap">Each box is a service we deployed and ran, as GitLab-CI-managed manifests with one build, release, deploy, rollback template.</p>
+          </div>
+        </div>
+        <ul class="pts">
+          <li>Highly available Redis with Sentinel (one primary, four replicas), delivered on OpenShift's restricted security policy with a Helm post-renderer rather than a loosened policy.</li>
+          <li>Spark on Kubernetes through the operator, with S3 buckets and quotas provisioned declaratively.</li>
+          <li>A model-quality exporter prototyped for Prometheus: per-city precision, recall and F1 recomputed from live outcomes every two minutes.</li>
+        </ul>
+        <div class="outcomes" aria-label="Outcomes">
+          <div class="o"><span class="v">51</span><span class="l">tagged releases in 24 months</span></div>
+          <div class="o"><span class="v">32</span><span class="l">model versions live at once</span></div>
+          <div class="o"><span class="v">3–30</span><span class="l">serving pods, scaled on CPU</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 4: counterfactual -->
+    <article class="case band" id="case-causal">
+      <aside class="case-meta">
+        <p class="num">Case study · 04</p>
+        <dl>
+          <div><dt>Codenames</dt><dd>Shamsi · Apollo</dd></div>
+          <div><dt>Period</dt><dd>Jan 2022 to May 2023</dd></div>
+          <div><dt>Our role</dt><dd>Method, service, deployment</dd></div>
+          <div><dt>Stack</dt><dd class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">statsmodels</span><span class="tag">ClickHouse</span><span class="tag">MinIO</span><span class="tag">Prometheus</span><span class="tag">testcontainers</span></dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <h2>What would this city have done without the change?</h2>
+        <p class="lede">When pricing or dispatch changes in one city there is no control group. We built a service that estimates the counterfactual from the cities that did not change.</p>
+        <p class="short">On the pre-treatment window, a model learns how a target city's daily metric tracks the same metric in donor cities, then keeps predicting after the change. The gap is the estimated effect. Treated cities freeze their pre-treatment model and stream predicted, actual and signed error to a dashboard every morning.</p>
+        <div class="cols">
+          <div class="viz">
+            <h4>How the estimate reads</h4>
+            <div id="cfArt" role="img" aria-label="Line chart: actual metric and counterfactual prediction track each other before a change is deployed, then diverge; the shaded gap after the change is the estimated effect."></div>
+            <p class="cap">Actual against counterfactual, indexed to 100. The shaded gap after the change is the effect. <span class="ill">Illustrative series</span></p>
+          </div>
+          <div class="viz">
+            <h4>Post-period error by city and metric</h4>
+            <div id="mapeArt" role="img" aria-label="Heatmap of mean absolute percentage error for five cities across five metrics; values range from 2.1 to 10.2 percent."></div>
+            <p class="cap">Mean absolute percentage error over the post-period, from the delivered reports. Part of this gap is the treatment itself.</p>
+          </div>
+        </div>
+        <ul class="pts">
+          <li>Gradient-boosted regressors chosen after benchmarking eleven classical time-series families and Bayesian ridge across four cities.</li>
+          <li>A leakage test in CI fails the build if a treated city appears in another city's donor pool.</li>
+          <li>The same method evaluated a new dispatch mode in two cities with a weekday switchback and t-tests. The effect was not significant, and the report said so.</li>
+        </ul>
+        <div class="outcomes" aria-label="Outcomes">
+          <div class="o"><span class="v">2–10<small style="font-size:.6em;color:var(--muted)">%</small></span><span class="l">post-period error, five cities, five metrics</span></div>
+          <div class="o"><span class="v">11</span><span class="l">forecasting families benchmarked</span></div>
+          <div class="o"><span class="v">34</span><span class="l">cities of daily KPIs in the donor pool</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- CASE 5: marketplace science -->
+    <article class="case band" id="case-science">
+      <aside class="case-meta">
+        <p class="num">Case study · 05</p>
+        <dl>
+          <div><dt>Codename</dt><dd>Athena, and shorter studies</dd></div>
+          <div><dt>Period</dt><dd>2022 to 2024</dd></div>
+          <div><dt>Our role</dt><dd>Research and analysis</dd></div>
+          <div><dt>Stack</dt><dd class="tags"><span class="tag">Python</span><span class="tag">TensorFlow / Keras</span><span class="tag">scikit-learn</span><span class="tag">SHAP</span><span class="tag">H3</span><span class="tag">folium</span><span class="tag">ClickHouse</span></dd></div>
+        </dl>
+      </aside>
+      <div class="case-body">
+        <h2>Three questions the marketplace needed answered</h2>
+        <p class="lede">Shorter studies that fed product decisions: how surge converts, where pooling is possible, and what drives a driver's response to an incentive.</p>
+        <div class="mini">
+          <div class="m">
+            <h3>How does surge convert?</h3>
+            <svg viewBox="0 0 300 120" role="img" aria-label="Two bars: mean absolute error 12.3 with surge features only, 4.6 with surge plus marketplace features.">
+              <g font-family="var(--font-display)" font-size="11.5" fill="currentColor">
+                <text x="0" y="22">Surge features only</text><rect x="0" y="30" width="260" height="14" rx="3" fill="var(--muted)" opacity=".45"/><text x="268" y="42" fill="var(--muted)">12.3</text>
+                <text x="0" y="76">Surge + marketplace</text><rect x="0" y="84" width="97" height="14" rx="3" fill="var(--accent)"/><text x="105" y="96" font-weight="600">4.6</text>
+                <text x="0" y="116" fill="var(--muted)" font-size="10.5">mean absolute error, rides per price check</text>
+              </g>
+            </svg>
+            <p>Per-hexagon LSTM models on 30-second supply and demand buckets. Adding marketplace state to the surge engine's features cut error by 63%.</p>
+          </div>
+          <div class="m">
+            <h3>Where is pooling possible?</h3>
+            <div id="poolArt" role="img" aria-label="Hexagon heatmap of shareable demand concentration over a city, with a meter showing that 24 to 29 percent of rides had a co-located match candidate."></div>
+            <p>1.2 million rides matched on origin and destination hexagons within the same window. Between 24% and 29% had at least one match candidate. <span class="ill">Map illustrative</span></p>
+          </div>
+          <div class="m">
+            <h3>What drives incentive response?</h3>
+            <div id="shapArt" role="img" aria-label="Illustrative SHAP summary: six feature rows with dots spread by their push on the prediction."></div>
+            <p>SHAP explanations over a 59-feature incentive-response model, so the incentive team could see which levers the model used. <span class="ill">Illustrative plot</span></p>
+          </div>
+        </div>
+        <div class="outcomes" aria-label="Outcomes">
+          <div class="o"><span class="v">63<small style="font-size:.6em;color:var(--muted)">%</small></span><span class="l">lower error on surge conversion</span></div>
+          <div class="o"><span class="v">1.2M</span><span class="l">rides analysed for pooling potential</span></div>
+          <div class="o"><span class="v">59</span><span class="l">features explained with SHAP</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ================= APPROACH ================= -->
+    <section class="sec band" id="approach">
+      <div class="sec-head">
+        <p class="eyebrow">Approach</p>
+        <h2>How we work when the system is live</h2>
+      </div>
+      <div class="approach">
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20h20M4 14h14M4 8h8"/><circle cx="22" cy="8" r="2"/></svg><div><h3>Ship behind a dial</h3><p>Per city, bucketed by ride ID: 1%, 10%, 50%, 100%. The same dials run the experiments.</p></div></div>
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 5 5L23 7"/></svg><div><h3>Test the serving path</h3><p>Unit and integration tests boot the real server against in-memory dependencies. CI blocks on them.</p></div></div>
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 22 10 12l5 6 4-9 6 13"/></svg><div><h3>Measure in production</h3><p>Metrics from the first deploy. Model quality recomputed from live outcomes, not only the validation set.</p></div></div>
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="18" height="14" rx="2"/><path d="M9 9V6a5 5 0 0 1 10 0v3"/></svg><div><h3>Release immutably</h3><p>Models baked into tagged images. Deploy, rollback and delete are each one step.</p></div></div>
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 24 7v7c0 6-4 9-10 11C8 23 4 20 4 14V7z"/></svg><div><h3>Guard the experiment</h3><p>Leakage checks fail the build. Null results are reported as null results.</p></div></div>
+        <div class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 7h18M5 14h18M5 21h18"/><circle cx="10" cy="7" r="2" fill="var(--surface)"/><circle cx="18" cy="14" r="2" fill="var(--surface)"/><circle cx="8" cy="21" r="2" fill="var(--surface)"/></svg><div><h3>Configure per market</h3><p>Thresholds, quantiles, buckets and versions live in config. A new city is a config change.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="sec band" id="stack">
+      <div class="sec-head">
+        <p class="eyebrow">Stack</p>
+        <h2>Tools we have run in production</h2>
+      </div>
+      <div class="stack">
+        <div class="row"><span class="k">Languages</span><div class="v"><span>Go</span><span>Python</span><span>SQL</span><span>Protobuf</span></div></div>
+        <div class="row"><span class="k">Machine learning</span><div class="v"><span>TensorFlow / Keras</span><span>scikit-learn</span><span>statsmodels</span><span>SHAP</span><span>PySpark</span></div></div>
+        <div class="row"><span class="k">Serving &amp; MLOps</span><div class="v"><span>TensorFlow Serving</span><span>MLflow</span><span>Apache Airflow</span><span>GPU jobs on Kubernetes</span><span>GitLab CI</span></div></div>
+        <div class="row"><span class="k">Data &amp; streaming</span><div class="v"><span>PostgreSQL</span><span>ClickHouse</span><span>Redis &amp; Sentinel</span><span>MinIO / S3</span><span>Apache Spark</span><span>NATS JetStream</span><span>Apache Kafka</span></div></div>
+        <div class="row"><span class="k">Platform</span><div class="v"><span>Kubernetes</span><span>OpenShift / OKD</span><span>Helm</span><span>Prometheus</span><span>cert-manager</span><span>H3</span></div></div>
+      </div>
+    </section>
+
+    <!-- ================= TIMELINE ================= -->
+    <section class="sec band" id="timeline">
+      <div class="sec-head">
+        <p class="eyebrow">Timeline</p>
+        <h2>Two and a half years, in order</h2>
+      </div>
+      <div class="tline">
+        <div class="n"><span class="y">2022 · Q1</span><span class="t">First counterfactual service</span><span class="d">Daily donor-city models for five cities, on dashboards.</span></div>
+        <div class="n"><span class="y">2022 · Q2–Q3</span><span class="t">The real-time stack lands</span><span class="d">Data pipeline, inference API, immutable releases and the MLOps platform, within three months.</span></div>
+        <div class="n"><span class="y">2023</span><span class="t">Automated retraining</span><span class="d">Weekly Airflow DAGs, GPU jobs, Spark on Kubernetes, the v2x and v3 model families.</span></div>
+        <div class="n"><span class="y">2024</span><span class="t">Feature store and live experiments</span><span class="d">JetStream feature service, switchback tests in eight cities, version-against-version comparisons.</span></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact band" id="contact">
+      <p class="eyebrow signal">Work with us</p>
+      <h2 style="margin-top:22px">Have a decision your product makes thousands of times an hour?</h2>
+      <p class="lede">We take on embedded engagements: a small ML and platform team that ships into your stack, owns it in production and hands it over documented.</p>
+      <div class="actions">
+        <span class="mail" id="mail">softwareplusai2024@gmail.com</span>
+        <button class="btn" type="button" id="copyBtn">Copy address</button>
+      </div>
+      <p class="note" style="margin-top:40px">Client name withheld under confidentiality. Figures come from the delivered code, configuration and release history. Graphics marked illustrative show the shape of a result, not client data.</p>
+    </section>
+
+    <div class="band" style="padding-block:24px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-display);font-size:.9rem;border-top:1px solid var(--line);">
+      <a href="../voiceclub/">&larr; Previous: VoiceClub.ai Dubbing &amp; Voice Studio</a>
+      <a href="../">All Completed Projects (/projects)</a>
+      <a href="../text2sql/">Next: Enterprise Text-to-SQL &amp; SACA &rarr;</a>
+    </div>
+    <footer class="band">
+      <span>Software+AI · Portfolio, November 2026</span>
+      <span>Production machine learning for marketplaces</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  function txt(p,x,y,s,a){var t=el('text',Object.assign({x:x,y:y},a||{}),p);t.textContent=s;return t;}
+  function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+  function hexPts(cx,cy,r){var p=[];for(var k=0;k<6;k++){var a=Math.PI/180*(60*k-30);p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));}return p.join(' ');}
+  function blobs(list){return function(x,y){var t=0;list.forEach(function(b){var dx=x-b[0],dy=y-b[1];t+=b[2]*Math.exp(-(dx*dx+dy*dy)/(2*b[3]*b[3]));});return Math.min(1,t);};}
+  function hexField(host,W,H,r,heat,seed,opts){
+    opts=opts||{};var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});var rnd=rng(seed);
+    var g=el('g',{fill:'var(--surface)',stroke:'var(--line)','stroke-width':'1'},svg);
+    var w=r*Math.sqrt(3),h=r*1.5,centers=[];
+    for(var row=-1;row*h<H+r;row++){for(var col=-1;col*w<W+w;col++){var cx=col*w+(row%2?w/2:0),cy=row*h;centers.push([cx,cy]);el('polygon',{points:hexPts(cx,cy,r-0.6)},g);}}
+    var hg=el('g',{fill:'var(--accent)',stroke:'none'},svg);
+    centers.forEach(function(c){var t=heat(c[0],c[1])*(0.85+0.3*rnd());if(t>0.06)el('polygon',{points:hexPts(c[0],c[1],r-0.6),'fill-opacity':(Math.min(1,t)*(opts.maxOp||0.5)).toFixed(3)},hg);});
+    host.appendChild(svg);return {svg:svg,centers:centers};
+  }
+  /* hero: dispatch map */
+  (function(){var host=document.getElementById('heroArt');if(!host)return;
+    var W=560,H=430,r=22;var f=hexField(host,W,H,r,blobs([[300,210,0.9,110],[120,330,0.5,70],[470,110,0.45,70]]),7,{maxOp:0.28});var svg=f.svg;
+    var route='M300,214 L262,180 L224,196 L190,160 L150,146 L118,100';
+    el('path',{d:route,fill:'none',stroke:'var(--ink)','stroke-width':'2.6','stroke-linecap':'round','stroke-linejoin':'round',opacity:'.9'},svg);
+    el('path',{d:route,fill:'none',stroke:'var(--surface)','stroke-width':'1','stroke-dasharray':'3 6','stroke-linecap':'round'},svg);
+    el('rect',{x:118-6,y:100-6,width:12,height:12,fill:'var(--ink)',transform:'rotate(45 118 100)'},svg);
+    txt(svg,132,96,'destination',{'font-family':'var(--font-display)','font-size':'11','fill':'var(--muted)'});
+    el('circle',{cx:300,cy:214,r:16,fill:'var(--accent)','fill-opacity':'.18'},svg);
+    el('circle',{cx:300,cy:214,r:7.5,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':'2.5'},svg);
+    txt(svg,300,246,'ride request',{'font-family':'var(--font-display)','font-size':'11','fill':'var(--muted)','text-anchor':'middle'});
+    var drivers=[[392,250,'0.34',true],[352,318,'0.28',false],[232,286,'0.23',false],[412,166,'0.18',false],[460,306,'0.14',false],[250,362,'0.08',false]];
+    drivers.forEach(function(d){var cx=d[0],cy=d[1];
+      el('line',{x1:cx,y1:cy,x2:300,y2:214,stroke:d[3]?'var(--accent)':'var(--line-2)','stroke-width':d[3]?'1.6':'1','stroke-dasharray':d[3]?'none':'2 4'},svg);
+      el('circle',{cx:cx,cy:cy,r:6.5,fill:d[3]?'var(--accent)':'var(--surface)',stroke:d[3]?'var(--accent)':'var(--ink)','stroke-width':'1.8'},svg);
+      var lw=40,lx=cx+10,ly=cy-11;el('rect',{x:lx,y:ly,width:lw,height:20,rx:4,fill:d[3]?'var(--accent)':'var(--surface)',stroke:d[3]?'var(--accent)':'var(--line-2)','stroke-width':'1'},svg);
+      txt(svg,lx+lw/2,ly+14,d[2],{'font-family':'var(--font-mono)','font-size':'11.5','text-anchor':'middle',fill:d[3]?'var(--accent-ink)':'var(--ink)'});
+    });
+    svg.setAttribute('style','display:block;width:100%;height:auto');
+  })();
+  /* retraining calendar */
+  (function(){var host=document.getElementById('calArt');if(!host)return;
+    var W=520,H=232,svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});var days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],L=40,T=22,cw=(W-L-4)/7,ch=(H-T-20)/12;
+    days.forEach(function(d,i){txt(svg,L+i*cw+cw/2,14,d,{'font-family':'var(--font-mono)','font-size':'10','text-anchor':'middle',fill:'var(--muted)'});});
+    for(var s=0;s<12;s++){if(s%3===0)txt(svg,L-6,T+s*ch+ch*0.72,(s*2<10?'0':'')+s*2+':00',{'font-family':'var(--font-mono)','font-size':'9','text-anchor':'end',fill:'var(--muted)'});
+      for(var d=0;d<7;d++)el('rect',{x:L+d*cw+1,y:T+s*ch+1,width:cw-2,height:ch-2,rx:2,fill:'var(--surface-2)'},svg);}
+    var slots=[];for(var k=0;k<19;k++){var d=k%3,s=(Math.floor(k/3)*3+ (k>=12?1:0))%12;if(k>=12){d=(k-12)%3;s=1+Math.floor((k-12)/3)*3;}else{d=k%3;s=Math.floor(k/3)*3;}slots.push([d,s]);}
+    slots.forEach(function(p){el('rect',{x:L+(1+p[0])*cw+1,y:T+p[1]*ch+1,width:cw-2,height:ch-2,rx:2,fill:'var(--accent)'},svg);el('rect',{x:L+(4+p[0])*cw+1,y:T+p[1]*ch+1,width:cw-2,height:ch-2,rx:2,fill:'var(--accent)','fill-opacity':'.45'},svg);});
+    var lg=H-6;el('rect',{x:L,y:lg-9,width:10,height:10,rx:2,fill:'var(--accent)'},svg);txt(svg,L+15,lg,'v2 retrain',{'font-family':'var(--font-display)','font-size':'10.5',fill:'var(--muted)'});
+    el('rect',{x:L+90,y:lg-9,width:10,height:10,rx:2,fill:'var(--accent)','fill-opacity':'.45'},svg);txt(svg,L+105,lg,'v2x / v3 retrain',{'font-family':'var(--font-display)','font-size':'10.5',fill:'var(--muted)'});
+    host.appendChild(svg);
+  })();
+  /* ranking table */
+  (function(){var host=document.getElementById('rankArt');if(!host)return;
+    var rows=[[1159,0.343],[888,0.284],[1156,0.227],[1301,0.183],[831,0.142],[1006,0.087],[1506,0.085],[1117,0.084],[1123,0.084],[1150,0.084]];
+    var h=document.createElement('div');h.className='r h';h.innerHTML='<span>#</span><span>legacy score</span><span>predicted acceptance</span><span style="text-align:right">p</span>';host.appendChild(h);
+    rows.forEach(function(r,i){var d=document.createElement('div');d.className='r'+(i===0?' top':'');d.innerHTML='<span class="s">'+(i+1)+'</span><span class="s">'+r[0]+'</span><span class="bar"><i style="width:'+(r[1]/0.35*100).toFixed(1)+'%"></i></span><span class="p">'+r[1].toFixed(2)+'</span>';host.appendChild(d);});
+  })();
+  /* experiment designs */
+  (function(){var bk=document.getElementById('bk');if(!bk)return;
+    for(var i=0;i<40;i++)el('rect',{x:i*13,y:30,width:11,height:22,rx:2,fill:'var(--accent)','fill-opacity':i<8?'1':'.18'},bk);
+    txt(bk,0,66,'8 of 100 ride buckets on the new version',{'font-size':'10.5',fill:'var(--muted)'});
+    var sw=document.getElementById('sw');for(var j=0;j<16;j++)el('rect',{x:j*32.5,y:100,width:30.5,height:22,rx:2,fill:'var(--accent)','fill-opacity':j%2?'.18':'1'},sw);
+    txt(sw,0,136,'09:00',{'font-size':'10.5',fill:'var(--muted)','font-family':'var(--font-mono)'});txt(sw,520,136,'17:00',{'font-size':'10.5',fill:'var(--muted)','font-family':'var(--font-mono)','text-anchor':'end'});
+    var dw=document.getElementById('dw'),days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];days.forEach(function(d,i){var on=(i===0||i===2||i===4);el('rect',{x:i*74.3,y:170,width:72,height:22,rx:2,fill:'var(--accent)','fill-opacity':on?'1':'.18'},dw);txt(dw,i*74.3+36,185,d,{'font-size':'10.5','text-anchor':'middle',fill:on?'var(--accent-ink)':'var(--ink)'});});
+  })();
+  /* release timeline */
+  (function(){var host=document.getElementById('relArt');if(!host)return;
+    var tags='2022-08-17 2022-08-17 2022-08-17 2022-08-17 2022-08-17 2022-08-17 2022-08-18 2023-03-07 2023-03-07 2023-03-07 2023-03-07 2023-03-11 2023-03-11 2023-03-11 2023-03-11 2023-03-11 2023-03-11 2023-10-29 2023-10-29 2023-10-30 2023-12-03 2023-12-03 2023-12-20 2023-12-20 2023-12-20 2024-01-31 2024-01-31 2024-02-06 2024-02-14 2024-02-14 2024-03-13 2024-03-13 2024-03-16 2024-04-21 2024-04-21 2024-04-23 2024-05-11 2024-05-14 2024-05-14 2024-06-05 2024-06-09 2024-06-15 2024-07-03 2024-07-09 2024-07-21 2024-07-22 2024-07-22 2024-07-24 2024-07-28 2024-08-03 2024-08-06'.split(' ');
+    var W=1000,H=150,L=16,R=16,base=108,t0=Date.UTC(2022,7,1),t1=Date.UTC(2024,8,1);var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    function X(iso){var p=iso.split('-');return L+(Date.UTC(+p[0],+p[1]-1,+p[2])-t0)/(t1-t0)*(W-L-R);}
+    el('line',{x1:L,y1:base,x2:W-R,y2:base,stroke:'var(--line-2)','stroke-width':'1.2'},svg);
+    [[2022,8,'Aug 2022'],[2023,0,'2023'],[2023,6,'Jul 2023'],[2024,0,'2024'],[2024,6,'Jul 2024']].forEach(function(m){var x=L+(Date.UTC(m[0],m[1],1)-t0)/(t1-t0)*(W-L-R);el('line',{x1:x,y1:base,x2:x,y2:base+6,stroke:'var(--line-2)'},svg);txt(svg,x,base+22,m[2],{'font-family':'var(--font-mono)','font-size':'10.5',fill:'var(--muted)','text-anchor':'middle'});});
+    var cnt={};tags.forEach(function(t){cnt[t]=(cnt[t]||0)+1;});
+    Object.keys(cnt).forEach(function(t){var x=X(t);for(var k=0;k<cnt[t];k++)el('circle',{cx:x.toFixed(1),cy:base-7-k*11,r:4.2,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':'1.2'},svg);});
+    function note(iso,label,dy){var x=X(iso);el('line',{x1:x,y1:base-dy+4,x2:x,y2:base-2,stroke:'var(--signal)','stroke-width':'1','stroke-dasharray':'2 3'},svg);txt(svg,x+6,base-dy,label,{'font-family':'var(--font-display)','font-size':'11',fill:'var(--signal)'});}
+    note('2023-03-07','model server upgraded 2.4 to 2.9',92);note('2023-10-29','v3 models go live',60);note('2024-02-14','v3 against v4 comparisons',96);
+    svg.setAttribute('style','display:block;width:100%;height:auto');host.appendChild(svg);
+  })();
+  /* city grid */
+  (function(){var host=document.getElementById('cityArt');if(!host)return;
+    var cities=[['City 01',[1,3,4,5]],['City 02',[1,3,4]],['City 03',[1,3,4]],['City 04',[1,3,4]],['City 05',[1,3,4]],['City 06',[1,3]],['City 07',[1,3,4]],['City 08',[1,3]],['City 09',[1]],['City 10',[1]],['City 11',[1]],['City 12',[1]],['City 13',[1]],['City 14',[1]],['City 15',[1]],['City 16',[1]],['City 17',[1]]];
+    cities.forEach(function(c){var d=document.createElement('div');d.className='c';var mx=Math.max.apply(null,c[1]);d.innerHTML='<b>'+c[0]+'</b><span class="vv">'+c[1].map(function(v){return '<span'+(v===mx&&c[1].length>1?' class="n"':'')+'>v'+v+'</span>';}).join('')+'</span>';host.appendChild(d);});
+  })();
+  /* platform boxes */
+  (function(){var g=document.getElementById('plat');if(!g)return;
+    var boxes=[[14,34,150,44,'MLflow 2.12','tracking · Postgres · S3'],[180,34,150,44,'MinIO','150 GiB · TLS via cert-manager'],[346,34,160,44,'Airflow 2.6','Celery workers · StatsD'],[14,96,150,44,'Redis + Sentinel','1 primary · 4 replicas'],[180,96,150,44,'Spark on K8s','operator · S3 buckets as CRDs'],[346,96,160,44,'GPU jobs','train · tune · fine-tune'],[14,158,150,44,'TF Serving','17 models · REST + gRPC'],[180,158,150,44,'Prometheus','52 service metrics + exporter'],[346,158,160,44,'GitLab CI','build · release · deploy · rollback']];
+    boxes.forEach(function(b){el('rect',{x:b[0],y:b[1],width:b[2],height:b[3],rx:4,fill:'var(--bg)',stroke:'var(--line-2)'},g);txt(g,b[0]+10,b[1]+18,b[4],{'font-weight':'600','font-size':'11.5'});txt(g,b[0]+10,b[1]+34,b[5],{'font-size':'10.5',fill:'var(--muted)'});});
+    txt(g,14,232,'one Helm template, one CI pipeline shape, every service',{'font-size':'10.5',fill:'var(--muted)'});
+  })();
+  /* counterfactual chart */
+  (function(){var host=document.getElementById('cfArt');if(!host)return;
+    var W=560,H=280,L=40,R=14,T=18,B=34,n=90,tr=60,rnd=rng(21),a=[],c=[];
+    for(var i=0;i<n;i++){var base=100+5*Math.sin(i/11)+3.2*Math.sin(2*Math.PI*i/7)+(rnd()-0.5)*3.4;var cf=base+(rnd()-0.5)*1.6;var ramp=i<tr?0:Math.min(1,(i-tr)/7);a.push(base*(1+0.085*ramp));c.push(cf);}
+    var lo=84,hi=122;function X(i){return L+i/(n-1)*(W-L-R);}function Y(v){return T+(hi-v)/(hi-lo)*(H-T-B);}
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    [90,100,110,120].forEach(function(v){el('line',{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:'var(--line)','stroke-width':'1'},svg);txt(svg,L-8,Y(v)+4,String(v),{'font-family':'var(--font-mono)','font-size':'10',fill:'var(--muted)','text-anchor':'end'});});
+    var area='M'+X(tr)+','+Y(a[tr]);for(var i=tr;i<n;i++)area+=' L'+X(i)+','+Y(a[i]);for(var j=n-1;j>=tr;j--)area+=' L'+X(j)+','+Y(c[j]);area+='Z';el('path',{d:area,fill:'var(--signal)','fill-opacity':'.18'},svg);
+    function line(arr,st){var d='';arr.forEach(function(v,i){d+=(i?' L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);});el('path',Object.assign({d:d,fill:'none','stroke-width':'2','stroke-linejoin':'round'},st),svg);}
+    line(c,{stroke:'var(--accent)','stroke-dasharray':'5 4'});line(a,{stroke:'var(--ink)'});
+    el('line',{x1:X(tr),y1:T,x2:X(tr),y2:H-B+4,stroke:'var(--signal)','stroke-width':'1.4'},svg);txt(svg,X(tr)+6,T+12,'change deployed',{'font-family':'var(--font-display)','font-size':'11',fill:'var(--signal)'});
+    txt(svg,X(n-1)-4,Y(a[n-1])-8,'actual',{'font-family':'var(--font-display)','font-size':'11','text-anchor':'end',fill:'var(--ink)'});txt(svg,X(n-1)-4,Y(c[n-1])+14,'counterfactual',{'font-family':'var(--font-display)','font-size':'11','text-anchor':'end',fill:'var(--accent)'});
+    txt(svg,X(0),H-10,'60 days before',{'font-family':'var(--font-mono)','font-size':'10',fill:'var(--muted)'});txt(svg,X(n-1),H-10,'30 days after',{'font-family':'var(--font-mono)','font-size':'10',fill:'var(--muted)','text-anchor':'end'});
+    txt(svg,X(tr+15),Y(102)-2,'estimated effect',{'font-family':'var(--font-display)','font-size':'11','text-anchor':'middle',fill:'var(--signal)'});
+    host.appendChild(svg);
+  })();
+  /* MAPE heatmap */
+  (function(){var host=document.getElementById('mapeArt');if(!host)return;
+    var cities=['City A','City B','City C','City D','City E'],metrics=['rides','requests','price','distance','duration'];
+    var v=[[5.3,7.4,4.4,3.5,7.7],[7.9,7.1,6.6,2.7,9.0],[9.4,7.5,2.9,2.1,6.1],[6.5,3.3,4.6,3.1,3.8],[4.4,8.0,4.8,2.7,10.2]];
+    var W=560,H=280,L=78,T=30,cw=(W-L-6)/5,ch=(H-T-28)/5,svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});
+    metrics.forEach(function(m,j){txt(svg,L+j*cw+cw/2,20,m,{'font-family':'var(--font-mono)','font-size':'10.5','text-anchor':'middle',fill:'var(--muted)'});});
+    cities.forEach(function(c,i){txt(svg,L-10,T+i*ch+ch/2+4,c,{'font-family':'var(--font-display)','font-size':'12','text-anchor':'end'});
+      v[i].forEach(function(x,j){var op=0.08+(x-2)/(10.5-2)*0.72;el('rect',{x:L+j*cw+2,y:T+i*ch+2,width:cw-4,height:ch-4,rx:3,fill:'var(--accent)','fill-opacity':op.toFixed(2)},svg);txt(svg,L+j*cw+cw/2,T+i*ch+ch/2+4.5,x.toFixed(1)+'%',{'font-family':'var(--font-mono)','font-size':'12','text-anchor':'middle',fill:op>0.5?'var(--accent-ink)':'var(--ink)'});});});
+    txt(svg,L,H-8,'lighter is better · 2.1% to 10.2%',{'font-family':'var(--font-display)','font-size':'10.5',fill:'var(--muted)'});
+    host.appendChild(svg);
+  })();
+  /* pooling hex heat + meter */
+  (function(){var host=document.getElementById('poolArt');if(!host)return;
+    var W=300,H=190,r=11;var f=hexField(host,W,H,r,blobs([[150,80,1,42],[70,130,0.7,30],[235,120,0.6,34],[110,40,0.4,22]]),3,{maxOp:0.9});var svg=f.svg;
+    svg.setAttribute('style','display:block;width:100%;height:auto');
+    var m=el('svg',{viewBox:'0 0 300 40','aria-hidden':'true',style:'display:block;width:100%;height:auto;margin-top:8px'});
+    el('rect',{x:0,y:14,width:300,height:10,rx:5,fill:'var(--surface-2)'},m);el('rect',{x:0,y:14,width:87,height:10,rx:5,fill:'var(--accent)'},m);el('rect',{x:72,y:12,width:15,height:14,rx:2,fill:'var(--accent)','fill-opacity':'.45'},m);
+    txt(m,0,9,'rides with a match candidate',{'font-family':'var(--font-display)','font-size':'10.5',fill:'var(--muted)'});txt(m,300,9,'24–29%',{'font-family':'var(--font-mono)','font-size':'10.5',fill:'var(--ink)','text-anchor':'end','font-weight':'600'});
+    txt(m,0,37,'0',{'font-family':'var(--font-mono)','font-size':'9',fill:'var(--muted)'});txt(m,300,37,'100%',{'font-family':'var(--font-mono)','font-size':'9',fill:'var(--muted)','text-anchor':'end'});
+    host.appendChild(m);
+  })();
+  /* SHAP beeswarm (illustrative) */
+  (function(){var host=document.getElementById('shapArt');if(!host)return;
+    var feats=['driver score','weekly income','price to income','recent finishes','destination familiarity','weekly accept rate'];var W=300,H=232,L=118,T=14,rh=(H-T-26)/feats.length,rnd=rng(99);
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true'});el('line',{x1:L+(W-L-8)/2,y1:T,x2:L+(W-L-8)/2,y2:H-22,stroke:'var(--line-2)','stroke-dasharray':'2 3'},svg);
+    feats.forEach(function(fn,i){var cy=T+i*rh+rh/2;txt(svg,L-8,cy+4,fn,{'font-family':'var(--font-display)','font-size':'10.5','text-anchor':'end'});var spread=1-i*0.13;
+      for(var k=0;k<34;k++){var u=(rnd()+rnd()+rnd())/3-0.5;var val=rnd();var x=L+(W-L-8)/2+u*2*(W-L-8)/2*spread*(0.9+0.2*val);var y=cy+(rnd()-0.5)*rh*0.7;el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:2.4,fill:'var(--accent)','fill-opacity':(0.25+0.7*val).toFixed(2)},svg);}});
+    txt(svg,L,H-6,'pushes down',{'font-family':'var(--font-display)','font-size':'9.5',fill:'var(--muted)'});txt(svg,W-8,H-6,'pushes up',{'font-family':'var(--font-display)','font-size':'9.5',fill:'var(--muted)','text-anchor':'end'});
+    host.appendChild(svg);
+  })();
+  /* copy + index */
+  var btn=document.getElementById('copyBtn'),mail=document.getElementById('mail');
+  if(btn&&mail){btn.addEventListener('click',function(){var t=mail.textContent;var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy address';},1800);};
+    var fallback=function(){try{var r=document.createRange();r.selectNodeContents(mail);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected';setTimeout(function(){btn.textContent='Copy address';},1800);}catch(e){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else{fallback();}});}
+  var links=document.querySelectorAll('.index a[data-sec]');
+  if(links.length&&'IntersectionObserver' in window){var map={};links.forEach(function(a){map[a.getAttribute('data-sec')]=a;});var cur=null;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;if(map[id]){if(cur)cur.classList.remove('on');cur=map[id];cur.classList.add('on');}}});},{rootMargin:'-20% 0px -65% 0px',threshold:0});
+    Object.keys(map).forEach(function(id){var e=document.getElementById(id);if(e)io.observe(e);});}
+})();
+</script>
+
+</body>
+</html>
