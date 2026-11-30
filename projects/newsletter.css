@@ -55,10 +55,28 @@ img { max-width: 100%; height: auto; display: block; }
   letter-spacing: -0.03em;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.7rem;
 }
 
-.spai-brand span { color: var(--signal-bright); }
+.spai-brand { flex: none; }
+
+.spai-brand .brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.spai-brand .brand-lockup img {
+  width: 1.75rem;
+  height: auto;
+  display: block;
+  flex: none;
+}
+
+.spai-brand .brand-word { line-height: 1; color: inherit; }
+.spai-brand .plus { color: var(--signal-bright); }
 
 .spai-crumb {
   font-family: "IBM Plex Mono", monospace;
@@ -173,9 +191,35 @@ img { max-width: 100%; height: auto; display: block; }
   box-shadow: var(--shadow);
 }
 
-.hero-showcase img {
+.hero-showcase img,
+.hero-showcase video {
   width: 100%;
   border-radius: 14px;
+  display: block;
+  background: #0b1220;
+}
+
+.still-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.still-row figure { margin: 0; }
+
+.still-row img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #0b1220;
+}
+
+.still-row figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--muted);
 }
 
 .hero-showcase figcaption {
@@ -476,6 +520,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 @media (max-width: 720px) {
+  .still-row { grid-template-columns: 1fr; }
   .conversion-box { padding: 1.4rem; }
   .issue-meta-bar { align-items: flex-start; }
   .hero-showcase figcaption,

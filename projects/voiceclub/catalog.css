@@ -56,7 +56,7 @@ a { color: inherit; }
 
 .rail {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 3.6rem auto 0 0;
   width: var(--rail);
   border-right: 1px solid var(--line);
   background: var(--paper);
@@ -69,9 +69,9 @@ a { color: inherit; }
 }
 
 .rail-mark {
-  width: 36px;
-  height: 36px;
-  object-fit: cover;
+  width: 34px;
+  height: auto;
+  object-fit: contain;
 }
 
 .rail nav {
@@ -115,17 +115,20 @@ a { color: inherit; }
 }
 
 .cover {
-  min-height: 100vh;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.95fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.6rem 3rem 2.2rem;
 }
 
 .cover-copy {
-  padding: 2.2rem 3.2rem 3rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
+  justify-content: center;
+  gap: 1.6rem;
 }
 
 .kicker {
@@ -150,10 +153,10 @@ a { color: inherit; }
 h1 {
   font-family: var(--serif);
   font-weight: 560;
-  font-size: clamp(4.6rem, 9vw, 8.4rem);
-  line-height: 0.86;
-  letter-spacing: -0.045em;
-  margin: 0.2rem 0 0.8rem;
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin: 0.85rem 0 0.7rem;
 }
 
 .deck {
@@ -199,17 +202,21 @@ h1 {
 .cover-figure {
   margin: 0;
   position: relative;
-  min-height: 100%;
-  background: var(--dark);
+  min-height: 0;
+  background: #16122a;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -28px rgba(18, 12, 34, 0.55);
 }
 
 .cover-figure img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
   object-position: center;
-  min-height: 100vh;
-  background: #07060d;
+  min-height: 0;
+  background: #120c22;
 }
 
 .scene {
@@ -252,16 +259,12 @@ h1 {
 }
 
 .cover-figure figcaption {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
-  color: var(--cream);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  background: rgba(18, 17, 14, 0.45);
-  padding: 0.55rem 0.7rem;
-  backdrop-filter: blur(6px);
+  position: static;
+  color: #d9d3ea;
+  font-size: 0.84rem;
+  letter-spacing: 0;
+  background: #16122a;
+  padding: 0.75rem 1rem 0.9rem;
 }
 
 .plate {
@@ -339,9 +342,10 @@ h2 {
 
 .card {
   padding: 1.5rem 1.4rem 1.6rem;
-  min-height: 28rem;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  border-radius: 16px;
 }
 
 .card h3 {
@@ -870,9 +874,9 @@ textarea {
   align-items: center;
 }
 .colophon .mark-row img {
-  width: 92px;
-  height: 92px;
-  object-fit: cover;
+  width: 64px;
+  height: auto;
+  object-fit: contain;
 }
 .domain {
   font-family: var(--serif);
@@ -889,15 +893,21 @@ textarea {
 @media (max-width: 980px) {
   .rail { display: none; }
   .wrap, .colophon { margin-left: 0; }
-  .cover, .split, .instruments, .stations, .holding, .paths, .facts, .studio-body, .inspector, .colophon, .agent-points, .beats {
+  .split, .instruments, .stations, .holding, .paths, .facts, .studio-body, .inspector, .colophon, .agent-points, .beats {
     grid-template-columns: 1fr;
   }
   .scene > figcaption, .beats { padding-left: 1.25rem; padding-right: 1.25rem; }
-  .cover-figure img { min-height: 52vw; }
+  .cover { padding: 1.6rem 1.25rem 1.2rem; gap: 1.4rem; }
+  .cover-figure img { min-height: 0; aspect-ratio: 16 / 10; }
   .cover-copy, .plate, .colophon { padding-left: 1.25rem; padding-right: 1.25rem; }
   .plate-head { grid-template-columns: 1fr; }
   .card { min-height: 0; }
   .facts li { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; }
+  .cover-figure { order: -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
