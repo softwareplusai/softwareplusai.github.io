@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cove Studio · Book a visit</title>
+  <meta name="description" content="Sample booking flow. Pick a service, a day, and a time, then see the confirmation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Booking. Cove Studio is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav"><a class="logo" href="./">Cove Studio</a></header>
+  <main class="wrap">
+    <div id="book">
+      <h1>Book a quiet hour.</h1>
+      <p class="lede">A clinic, a salon, or a consultant uses this same shape. Choose a service, a day, and a time.</p>
+      <div class="steps" aria-hidden="true"><span class="on" id="s1">1 Service</span><span id="s2">2 Day</span><span id="s3">3 Time</span></div>
+      <h2>Service</h2>
+      <div class="choices" id="services"></div>
+      <h2 style="margin-top:1.4rem">Day</h2>
+      <div class="days" id="days"></div>
+      <h2>Time</h2>
+      <div class="times" id="times"></div>
+      <label for="who" style="display:block;margin-top:1rem;font-weight:600">Name for the visit</label>
+      <input id="who" style="font:inherit;padding:0.7rem 0.8rem;border-radius:12px;border:1px solid var(--line);width:min(100%,24rem)" placeholder="Your name">
+      <div><button class="btn" id="confirm" type="button">Confirm the visit</button></div>
+      <p id="warn" class="lede" hidden>Choose a service, a day, a time, and a name.</p>
+    </div>
+    <div id="done" hidden>
+      <h1>You are booked.</h1>
+      <div class="card" id="receipt"></div>
+      <p class="lede">This confirmation lives in this browser. A live studio would send it by message.</p>
+      <button class="btn" id="again" type="button">Book another</button>
+    </div>
+  </main>
+  <footer class="site">Cove Studio · Sample booking</footer>
+  <script>
+    var services = [
+      { id: "consult", name: "Consult", detail: "40 min · $70" },
+      { id: "facial", name: "Facial", detail: "55 min · $110" },
+      { id: "cut", name: "Cut", detail: "45 min · $65" }
+    ];
+    var times = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
+    var state = { service: "", day: "", time: "" };
+    function days() {
+      var list = [];
+      var cursor = new Date();
+      cursor.setDate(cursor.getDate() + 1);
+      while (list.length < 5) {
+        if (cursor.getDay() !== 0) list.push(new Date(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return list;
+    }
+    function paint() {
+      document.getElementById("s1").className = state.service ? "on" : "";
+      document.getElementById("s2").className = state.day ? "on" : "";
+      document.getElementById("s3").className = state.time ? "on" : "";
+    }
+    var serviceBox = document.getElementById("services");
+    services.forEach(function (service) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.innerHTML = "<strong>" + service.name + "</strong><span>" + service.detail + "</span>";
+      button.addEventListener("click", function () {
+        state.service = service.name + " · " + service.detail;
+        serviceBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      serviceBox.appendChild(button);
+    });
+    var dayBox = document.getElementById("days");
+    days().forEach(function (day) {
+      var label = day.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" });
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "slot";
+      button.textContent = label;
+      button.addEventListener("click", function () {
+        state.day = label;
+        dayBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      dayBox.appendChild(button);
+    });
+    var timeBox = document.getElementById("times");
+    times.forEach(function (time) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "slot";
+      button.textContent = time;
+      button.addEventListener("click", function () {
+        state.time = time;
+        timeBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      timeBox.appendChild(button);
+    });
+    document.getElementById("confirm").addEventListener("click", function () {
+      var name = document.getElementById("who").value.trim();
+      if (!state.service || !state.day || !state.time || !name) {
+        document.getElementById("warn").hidden = false;
+        return;
+      }
+      document.getElementById("book").hidden = true;
+      document.getElementById("done").hidden = false;
+      document.getElementById("receipt").innerHTML = "<strong>" + name + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>";
+    });
+    document.getElementById("again").addEventListener("click", function () { location.reload(); });
+  </script>
+</body>
+</html>
