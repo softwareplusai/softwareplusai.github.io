@@ -4,4 +4,4 @@ Public showcase for **Software+AI** ([softwareplusai.com](https://softwareplusai
 
 - `/` - Unified overview portal
 - `/projects/` - Case studies of completed production systems
-- `/demo/` - Live previews. Client-specific demos stay unlisted until a contract is in place; a direct link still opens.
+- `/demo/` - Fictional sample sites, plus unlisted client previews. A direct client link still opens; it is not listed until a contract is in place.
