@@ -81,8 +81,8 @@ code,kbd,.mono{font-family:var(--font-mono);font-size:.86em}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 .topbar-in{max-width:1360px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding-block:14px;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
-.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.wordmark .mark{width:22px;height:22px;display:block}
+.wordmark{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.wordmark .mark{width:26px;height:auto;display:block}
 .topnav{display:none;gap:22px;font-family:var(--font-display);font-size:.9rem}
 .topnav a{color:var(--ink-2);text-decoration:none}
 .topnav a:hover{color:var(--accent)}
@@ -306,7 +306,7 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);font-family:var(
 <header class="topbar">
   <div class="topbar-in">
     <a class="wordmark" href="../../" aria-label="Software+AI home">
-      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,19 8,11 13,15 22,4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="4" r="2.6" fill="var(--accent)"/></svg>
+      <img class="mark" src="../../assets/logo.png" alt="" width="28" height="33">
       <span>Software+AI</span>
     </a>
     <nav class="topnav" aria-label="Sections"><a href="../../">Portal</a><a href="../">All Projects</a><a href="../../demo/">Demos</a>
