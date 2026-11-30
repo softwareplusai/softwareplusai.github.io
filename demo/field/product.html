@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product · Field &amp; Grain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Shop. Field &amp; Grain is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Field &amp; Grain</a>
+    <nav aria-label="Shop">
+      <a href="./">Goods</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="layout" id="product"></div>
+  </main>
+  <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="./">Back to goods</a></footer>
+  <script src="shop.js"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get("id");
+    var item = fieldGet(id);
+    var root = document.getElementById("product");
+    if (!item) {
+      root.innerHTML = "<p>That good is not on the counter. <a href=\"./\">See the goods.</a></p>";
+    } else {
+      document.title = item.name + " · Field & Grain";
+      root.innerHTML = "<div class=\"mark\" style=\"background:" + item.color + ";height:320px;border-radius:18px\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"lede\">" + item.note + "</p><button class=\"btn\" id=\"add\" type=\"button\">Add to cart</button><p class=\"note\" id=\"added\" hidden>Added. The cart is in this browser only.</p></div>";
+      document.getElementById("add").addEventListener("click", function () {
+        fieldAdd(item.id);
+        fieldBadge();
+        document.getElementById("added").hidden = false;
+      });
+    }
+    fieldBadge();
+  </script>
+</body>
+</html>

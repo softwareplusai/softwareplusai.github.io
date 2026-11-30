@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart · Field &amp; Grain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Shop. Field &amp; Grain is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Field &amp; Grain</a>
+    <nav aria-label="Shop">
+      <a href="./">Goods</a>
+      <a href="cart.html" aria-current="page">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Cart</h1>
+    <div id="lines"></div>
+    <p id="empty" hidden>The cart is empty. <a href="./">Choose a few goods.</a></p>
+    <p id="sum"></p>
+    <a class="btn" id="pay" href="checkout.html">Continue to checkout</a>
+  </main>
+  <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="./">Goods</a></footer>
+  <script src="shop.js"></script>
+  <script>
+    function draw() {
+      var cart = fieldCart();
+      var ids = Object.keys(cart);
+      var lines = document.getElementById("lines");
+      lines.innerHTML = "";
+      document.getElementById("empty").hidden = ids.length > 0;
+      document.getElementById("pay").hidden = ids.length === 0;
+      ids.forEach(function (id) {
+        var item = fieldGet(id);
+        if (!item) return;
+        var row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = "<div><strong>" + item.name + "</strong><div class=\"price\">$" + item.price + "</div></div><div class=\"qty\"><button type=\"button\" data-dir=\"-1\" aria-label=\"Fewer\">?</button><span>" + cart[id] + "</span><button type=\"button\" data-dir=\"1\" aria-label=\"More\">+</button></div>";
+        row.querySelectorAll("button").forEach(function (button) {
+          button.addEventListener("click", function () {
+            fieldSet(id, cart[id] + Number(button.getAttribute("data-dir")));
+            draw();
+          });
+        });
+        lines.appendChild(row);
+      });
+      document.getElementById("sum").textContent = ids.length ? "Total $" + fieldTotal() : "";
+      fieldBadge();
+    }
+    draw();
+  </script>
+</body>
+</html>

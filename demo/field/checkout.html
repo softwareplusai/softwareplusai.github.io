@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Field &amp; Grain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Shop. Field &amp; Grain is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Field &amp; Grain</a>
+    <nav aria-label="Shop"><a href="./">Goods</a><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></nav>
+  </header>
+  <main class="wrap">
+    <h1>Checkout</h1>
+    <p class="lede" id="sum"></p>
+    <p>This sample stops before payment. A live shop would take a card or a transfer here. Nothing on this page is charged.</p>
+    <button class="btn" id="place" type="button">Place the sample order</button>
+    <p class="note" id="done" hidden>Order noted in this browser only. No payment was taken.</p>
+    <p id="empty" hidden>The cart is empty. <a href="./">Return to the goods.</a></p>
+  </main>
+  <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="cart.html">Cart</a></footer>
+  <script src="shop.js"></script>
+  <script>
+    fieldBadge();
+    var total = fieldTotal();
+    if (!total) {
+      document.getElementById("empty").hidden = false;
+      document.getElementById("place").hidden = true;
+    } else {
+      document.getElementById("sum").textContent = "Total $" + total + ".";
+    }
+    document.getElementById("place").addEventListener("click", function () {
+      localStorage.removeItem("field-grain-cart");
+      document.getElementById("done").hidden = false;
+      document.getElementById("place").hidden = true;
+      fieldBadge();
+    });
+  </script>
+</body>
+</html>

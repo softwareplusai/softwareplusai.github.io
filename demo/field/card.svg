@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#f4f0e6"/>
+  <text x="80" y="140" font-family="Georgia, serif" font-size="54" fill="#1b2e22">Field &amp; Grain</text>
+  <text x="80" y="200" font-family="Georgia, serif" font-size="28" fill="#4d6154">A small counter of goods.</text>
+  <rect x="80" y="260" width="300" height="360" rx="18" fill="#fffdf8"/>
+  <rect x="110" y="290" width="240" height="150" rx="12" fill="#d8c27a"/>
+  <text x="110" y="490" font-family="Georgia, serif" font-size="28" fill="#1b2e22">Coast olive oil</text>
+  <text x="110" y="540" font-family="sans-serif" font-size="24" fill="#c4552a">$18</text>
+  <rect x="420" y="260" width="300" height="360" rx="18" fill="#fffdf8"/>
+  <rect x="450" y="290" width="240" height="150" rx="12" fill="#6b4634"/>
+  <text x="450" y="490" font-family="Georgia, serif" font-size="28" fill="#1b2e22">Morning coffee</text>
+  <text x="450" y="540" font-family="sans-serif" font-size="24" fill="#c4552a">$14</text>
+  <rect x="760" y="260" width="300" height="360" rx="18" fill="#fffdf8"/>
+  <rect x="790" y="290" width="240" height="150" rx="12" fill="#e0a045"/>
+  <text x="790" y="490" font-family="Georgia, serif" font-size="28" fill="#1b2e22">Heather honey</text>
+  <text x="790" y="540" font-family="sans-serif" font-size="24" fill="#c4552a">$11</text>
+</svg>
