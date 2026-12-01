@@ -34,35 +34,72 @@
         <div><h1>Open at Harbor Court</h1><p class="hint" id="who"></p></div>
         <button class="ghost" id="out" type="button">Sign out</button>
       </div>
+      <div class="filters" id="filters">
+        <button class="ghost on" type="button" data-filter="open">Open</button>
+        <button class="ghost" type="button" data-filter="done">Done</button>
+        <button class="ghost" type="button" data-filter="all">All</button>
+      </div>
       <div id="list"></div>
+      <p class="empty" id="none" hidden>Nothing in this view.</p>
       <div class="detail" id="detail" hidden></div>
+      <form class="detail composer" id="composer">
+        <h2>Send a request</h2>
+        <p class="hint">It stays in this browser, on this list.</p>
+        <label for="title">What needs doing</label>
+        <input id="title" required placeholder="The lamp in the stair">
+        <label for="place">Where</label>
+        <input id="place" required placeholder="Unit 3">
+        <label for="note">Note</label>
+        <input id="note" placeholder="It flickers after 6">
+        <p class="error" id="new-err" hidden>Add what it is, and where.</p>
+        <button class="btn" type="submit">Send</button>
+      </form>
     </div>
   </div>
   <script>
     var jobs = [
-      { id: "lights", title: "Lobby lights", place: "Level 1", when: "Maya is on site", status: "On site", cls: "", note: "Two fittings replaced this morning. The third arrives after lunch." },
-      { id: "door", title: "Door closer", place: "Unit 4", when: "Ordered Tuesday", status: "Waiting on parts", cls: "wait", note: "The closer is on a truck. The door is safe to use until it lands." },
-      { id: "filter", title: "Filter change", place: "North clinic", when: "Thursday, 7:30", status: "Scheduled", cls: "", note: "Booked before the clinic opens, so the first patient never sees the ladder." },
-      { id: "paint", title: "Paint by the bar", place: "Tasting room", when: "Finished yesterday", status: "Done", cls: "done", note: "The scuff is covered. The photos from the visit are on the job." },
-      { id: "leak", title: "Staff kitchen leak", place: "Unit 2", when: "Tomorrow at 8", status: "Scheduled", cls: "", note: "A plumber is set. The shutoff is labeled under the sink." },
-      { id: "sign", title: "Hours on the glass", place: "Street window", when: "Finished this morning", status: "Done", cls: "done", note: "The new hours are up. The old vinyl is gone." }
+      { id: "lights", title: "Lobby lights", place: "Level 1", when: "Maya is on site", status: "On site", cls: "", note: "Two fittings replaced this morning. The third arrives after lunch.", trail: ["Reported yesterday", "Maya assigned this morning", "Third fitting after lunch"] },
+      { id: "door", title: "Door closer", place: "Unit 4", when: "Ordered Tuesday", status: "Waiting on parts", cls: "wait", note: "The closer is on a truck. The door is safe to use until it lands.", trail: ["Reported Monday", "Part ordered Tuesday", "Due when the truck arrives"] },
+      { id: "filter", title: "Filter change", place: "North clinic", when: "Thursday, 7:30", status: "Scheduled", cls: "", note: "Booked before the clinic opens, so the first patient never sees the ladder.", trail: ["Requested by the clinic", "Thursday, 7:30", "Ladder out before the doors open"] },
+      { id: "paint", title: "Paint by the bar", place: "Tasting room", when: "Finished yesterday", status: "Done", cls: "done", note: "The scuff is covered. The photos from the visit are on the job.", trail: ["Seen on a walk-through", "Painted yesterday", "Marked done"] },
+      { id: "leak", title: "Staff kitchen leak", place: "Unit 2", when: "Tomorrow at 8", status: "Scheduled", cls: "", note: "A plumber is set. The shutoff is labeled under the sink.", trail: ["Reported this morning", "Shutoff labeled", "Plumber tomorrow at 8"] },
+      { id: "sign", title: "Hours on the glass", place: "Street window", when: "Finished this morning", status: "Done", cls: "done", note: "The new hours are up. The old vinyl is gone.", trail: ["New hours sent", "Vinyl cut", "On the glass this morning"] }
     ];
     var sessionKey = "harborline-session";
+    var extraKey = "harborline-extra";
+    var filter = "open";
+    function extras() {
+      try { return JSON.parse(sessionStorage.getItem(extraKey)) || []; }
+      catch (error) { return []; }
+    }
+    function allJobs() { return extras().concat(jobs); }
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+    }
     function showApp(email) {
       document.getElementById("gate").hidden = true;
       document.getElementById("app").hidden = false;
       document.getElementById("who").textContent = email;
       var list = document.getElementById("list");
       list.innerHTML = "";
-      jobs.forEach(function (job) {
+      var visible = allJobs().filter(function (job) {
+        if (filter === "done") return job.cls === "done";
+        if (filter === "open") return job.cls !== "done";
+        return true;
+      });
+      document.getElementById("none").hidden = visible.length > 0;
+      visible.forEach(function (job) {
         var button = document.createElement("button");
         button.type = "button";
         button.className = "job";
-        button.innerHTML = "<span><strong>" + job.title + "</strong><br><span class=\"hint\">" + job.place + "</span><br><span class=\"when\">" + job.when + "</span></span><span class=\"pill " + job.cls + "\">" + job.status + "</span>";
+        button.innerHTML = "<span><strong>" + esc(job.title) + "</strong><br><span class=\"hint\">" + esc(job.place) + "</span><br><span class=\"when\">" + esc(job.when) + "</span></span><span class=\"pill " + job.cls + "\">" + esc(job.status) + "</span>";
         button.addEventListener("click", function () {
           var detail = document.getElementById("detail");
+          var trail = (job.trail || []).map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("");
           detail.hidden = false;
-          detail.innerHTML = "<p class=\"hint\">" + job.place + "</p><h2>" + job.title + "</h2><p><span class=\"pill " + job.cls + "\">" + job.status + "</span></p><p>" + job.note + "</p>";
+          detail.innerHTML = "<p class=\"hint\">" + esc(job.place) + "</p><h2>" + esc(job.title) + "</h2><p><span class=\"pill " + job.cls + "\">" + esc(job.status) + "</span></p><p>" + esc(job.note) + "</p><ol class=\"trail\">" + trail + "</ol>";
           detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
         });
         list.appendChild(button);
@@ -80,6 +117,43 @@
       }
       sessionStorage.setItem(sessionKey, email);
       showApp(email);
+    });
+    document.getElementById("filters").addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      filter = button.getAttribute("data-filter");
+      document.querySelectorAll("#filters button").forEach(function (node) { node.classList.toggle("on", node === button); });
+      document.getElementById("detail").hidden = true;
+      showApp(sessionStorage.getItem(sessionKey) || "");
+    });
+    document.getElementById("composer").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var title = document.getElementById("title").value.trim();
+      var place = document.getElementById("place").value.trim();
+      var note = document.getElementById("note").value.trim();
+      if (!title || !place) {
+        document.getElementById("new-err").hidden = false;
+        return;
+      }
+      var next = extras();
+      next.unshift({
+        id: "new-" + Date.now(),
+        title: title,
+        place: place,
+        when: "Just sent",
+        status: "New",
+        cls: "",
+        note: note || "Sent from this browser.",
+        trail: ["Sent just now", "Waiting for someone at Harbor Court"]
+      });
+      sessionStorage.setItem(extraKey, JSON.stringify(next));
+      document.getElementById("composer").reset();
+      document.getElementById("new-err").hidden = true;
+      filter = "open";
+      document.querySelectorAll("#filters button").forEach(function (node) {
+        node.classList.toggle("on", node.getAttribute("data-filter") === "open");
+      });
+      showApp(sessionStorage.getItem(sessionKey) || "");
     });
     document.getElementById("out").addEventListener("click", function () {
       sessionStorage.removeItem(sessionKey);
