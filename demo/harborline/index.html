@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harborline · Requests</title>
-  <meta name="description" content="Sample customer app. Sign in, see a list of requests, and open a status.">
+  <title>Harborline · Harbor Court</title>
+  <meta name="description" content="Harborline shows what is open in the building. A fictional sample customer app.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -13,19 +13,25 @@
 <body>
   <div class="flag"><span>Sample · Customer app. Harborline is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
   <div class="shell">
-    <form class="login" id="login">
-      <h1>Harborline</h1>
-      <p class="hint">A sign-in for people who already have work with you. Any email, and a password of 4 or more characters. Nothing leaves this browser.</p>
-      <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="username" required>
-      <label for="pass">Password</label>
-      <input id="pass" type="password" autocomplete="current-password" required minlength="4">
-      <p class="error" id="err" hidden>Use an email and at least 4 characters.</p>
-      <button class="btn" type="submit">Sign in</button>
-    </form>
+    <div class="gate" id="gate">
+      <figure>
+        <img src="media/lobby.webp" alt="The lobby corridor at Harbor Court" width="1400" height="900">
+        <figcaption><strong>Harbor Court</strong><span>Six jobs open this week.</span></figcaption>
+      </figure>
+      <form class="login" id="login">
+        <h1>See what is open.</h1>
+        <p class="hint">Lights, doors, leaks, and the sign on the glass. Any email, and a password of 4 or more characters. Nothing leaves this browser.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="pass">Password</label>
+        <input id="pass" type="password" autocomplete="current-password" required minlength="4">
+        <p class="error" id="err" hidden>Use an email and at least 4 characters.</p>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </div>
     <div id="app" hidden>
       <div class="top">
-        <div><h1>Requests</h1><p class="hint" id="who"></p></div>
+        <div><h1>Open at Harbor Court</h1><p class="hint" id="who"></p></div>
         <button class="ghost" id="out" type="button">Sign out</button>
       </div>
       <div id="list"></div>
@@ -34,16 +40,16 @@
   </div>
   <script>
     var jobs = [
-      { id: "lights", title: "Lobby lights", place: "Harbor Court", status: "On site", cls: "", note: "Two fittings replaced this morning. The third arrives after lunch." },
-      { id: "door", title: "Door closer", place: "Unit 4", status: "Waiting on parts", cls: "wait", note: "The closer is ordered. The door is safe to use until it arrives." },
-      { id: "filter", title: "Filter change", place: "North clinic", status: "Scheduled", cls: "", note: "Booked for Thursday morning, before the clinic opens." },
-      { id: "paint", title: "Paint touch-up", place: "Tasting room", status: "Done", cls: "done", note: "The scuff by the bar is covered. Photos are on the visit." },
-      { id: "leak", title: "Staff kitchen leak", place: "Unit 2", status: "Scheduled", cls: "", note: "A plumber is set for tomorrow at 8. The shutoff is labeled." },
-      { id: "sign", title: "Street window sign", place: "Front", status: "Done", cls: "done", note: "The new hours are on the glass." }
+      { id: "lights", title: "Lobby lights", place: "Level 1", when: "Maya is on site", status: "On site", cls: "", note: "Two fittings replaced this morning. The third arrives after lunch." },
+      { id: "door", title: "Door closer", place: "Unit 4", when: "Ordered Tuesday", status: "Waiting on parts", cls: "wait", note: "The closer is on a truck. The door is safe to use until it lands." },
+      { id: "filter", title: "Filter change", place: "North clinic", when: "Thursday, 7:30", status: "Scheduled", cls: "", note: "Booked before the clinic opens, so the first patient never sees the ladder." },
+      { id: "paint", title: "Paint by the bar", place: "Tasting room", when: "Finished yesterday", status: "Done", cls: "done", note: "The scuff is covered. The photos from the visit are on the job." },
+      { id: "leak", title: "Staff kitchen leak", place: "Unit 2", when: "Tomorrow at 8", status: "Scheduled", cls: "", note: "A plumber is set. The shutoff is labeled under the sink." },
+      { id: "sign", title: "Hours on the glass", place: "Street window", when: "Finished this morning", status: "Done", cls: "done", note: "The new hours are up. The old vinyl is gone." }
     ];
     var sessionKey = "harborline-session";
     function showApp(email) {
-      document.getElementById("login").hidden = true;
+      document.getElementById("gate").hidden = true;
       document.getElementById("app").hidden = false;
       document.getElementById("who").textContent = email;
       var list = document.getElementById("list");
@@ -52,7 +58,7 @@
         var button = document.createElement("button");
         button.type = "button";
         button.className = "job";
-        button.innerHTML = "<span><strong>" + job.title + "</strong><br><span class=\"hint\">" + job.place + "</span></span><span class=\"pill " + job.cls + "\">" + job.status + "</span>";
+        button.innerHTML = "<span><strong>" + job.title + "</strong><br><span class=\"hint\">" + job.place + "</span><br><span class=\"when\">" + job.when + "</span></span><span class=\"pill " + job.cls + "\">" + job.status + "</span>";
         button.addEventListener("click", function () {
           var detail = document.getElementById("detail");
           detail.hidden = false;

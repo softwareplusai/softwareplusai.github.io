@@ -6,14 +6,23 @@
   --blue: #2f6fed;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; line-height: 1.5; }
 a { color: inherit; }
+img { max-width: 100%; }
+.gate > * { min-width: 0; }
 .flag { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.55rem 1.25rem; background: #0f1724; color: #dbe7ff; font-size: 0.82rem; }
 .flag a { color: #9ec0ff; }
 .shell { max-width: 920px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+.gate { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.2rem; align-items: stretch; margin-top: 1rem; }
+.gate figure { margin: 0; border-radius: 18px; overflow: hidden; position: relative; min-height: 420px; background: #0f1724; }
+.gate img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 420px; }
+.gate figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2rem 1.1rem 1rem; color: #fff; background: linear-gradient(transparent, rgba(15, 23, 36, 0.82)); }
+.gate figcaption strong { display: block; font-size: 1.35rem; }
 .login {
-  max-width: 420px; margin: 6vh auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem;
 }
+.when { color: var(--muted); font-size: 0.85rem; }
 h1 { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
 label { display: block; font-size: 0.85rem; margin: 0.8rem 0 0.25rem; }
 input { width: 100%; font: inherit; padding: 0.7rem 0.75rem; border-radius: 10px; border: 1px solid var(--line); }
@@ -27,3 +36,7 @@ input { width: 100%; font: inherit; padding: 0.7rem 0.75rem; border-radius: 10px
 .detail { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; }
 .hint { color: var(--muted); font-size: 0.92rem; }
 .error { color: #9b2c2c; }
+@media (max-width: 800px) {
+  .gate { grid-template-columns: 1fr; }
+  .gate figure, .gate img { min-height: 220px; }
+}

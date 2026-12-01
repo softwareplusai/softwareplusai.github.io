@@ -7,8 +7,8 @@
       slug: "halden",
       kind: "Company website",
       title: "Halden & Co.",
-      subtitle: "A studio site with work, services, and a way to write in.",
-      summary: "Home, services, about, and a contact form. The usual first website a firm asks for.",
+      subtitle: "The room is finished before the doors open.",
+      summary: "Recent rooms, three ways to hire the studio, and a note with your opening date.",
       pills: ["Multi-page site", "Services", "Contact"],
       meta: "Sample · Company website"
     },
@@ -16,8 +16,8 @@
       slug: "field",
       kind: "Online shop",
       title: "Field & Grain",
-      subtitle: "A catalog, a product page, and a cart.",
-      summary: "Browse a few goods, add them to a cart, and stop at the point where payment would start.",
+      subtitle: "Saturday's counter, in a basket.",
+      summary: "Olive oil, coffee, honey, and a loaf. Add them, then stop where a card would be taken.",
       pills: ["Catalog", "Cart", "Stops before payment"],
       meta: "Sample · Shop"
     },
@@ -25,8 +25,8 @@
       slug: "cove",
       kind: "Booking",
       title: "Cove Studio",
-      subtitle: "Pick a service, a day, and a time.",
-      summary: "A short appointment flow for a clinic, a salon, or a consultant, ending in a confirmation.",
+      subtitle: "An hour, held for you.",
+      summary: "A facial, a cut, or a first visit. Choose the day and leave with your name on the card.",
       pills: ["Services", "Calendar", "Confirmation"],
       meta: "Sample · Booking"
     },
@@ -34,8 +34,8 @@
       slug: "harborline",
       kind: "Customer app",
       title: "Harborline",
-      subtitle: "Sign in, see requests, and read a status.",
-      summary: "A small application rather than a brochure: a sign-in and a list of jobs with their state.",
+      subtitle: "Who is in the building, and what is still open.",
+      summary: "Sign in, see the jobs at Harbor Court, and open one to read who is on it.",
       pills: ["Sign in", "Request list", "Status"],
       meta: "Sample · Customer app"
     }
@@ -53,7 +53,7 @@
     }).join("");
     return "<a href=\"" + esc(base + sample.slug + "/") + "\">" +
       "<div class=\"card-media\">" +
-        "<img src=\"" + esc(base + sample.slug + "/card.svg") + "\" alt=\"\" width=\"1200\" height=\"750\">" +
+        "<img src=\"" + esc(base + sample.slug + "/card.webp") + "\" alt=\"\" width=\"1200\" height=\"750\">" +
         "<span class=\"card-issue\">Sample</span>" +
       "</div>" +
       "<div class=\"card-body\">" +
