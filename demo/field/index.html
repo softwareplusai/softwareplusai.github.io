@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Field &amp; Grain · Shop</title>
-  <meta name="description" content="Sample online shop. A catalog, a product page, and a cart that stops before payment.">
+  <title>Field &amp; Grain · Saturday's counter</title>
+  <meta name="description" content="Field &amp; Grain is a fictional shop. Olive oil, coffee, honey, and a loaf baked this morning.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
@@ -20,19 +20,20 @@
     </nav>
   </header>
   <main class="wrap">
-    <h1>A small counter of goods.</h1>
-    <p class="lede">Six things, a cart, and a checkout that stops before anyone is charged.</p>
+    <h1>Saturday's counter.</h1>
+    <p class="lede">Olive oil, coffee, honey, and a loaf that was baked this morning. Fill a basket. Checkout stops before anyone is charged.</p>
+    <figure class="banner"><img src="media/market.webp" alt="A market stall piled with fruit and vegetables" width="1600" height="720"></figure>
     <div class="grid" id="goods"></div>
   </main>
   <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="cart.html">Open the cart</a></footer>
-  <script src="shop.js"></script>
+  <script src="shop.js?v=2"></script>
   <script>
     var goods = document.getElementById("goods");
     FIELD.forEach(function (item) {
       var link = document.createElement("a");
       link.className = "card";
       link.href = "product.html?id=" + item.id;
-      link.innerHTML = "<div class=\"mark\" style=\"background:" + item.color + "\"></div><div class=\"body\"><h2>" + item.name + "</h2><p class=\"price\">$" + item.price + "</p></div>";
+      link.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div class=\"body\"><h2>" + item.name + "</h2><p class=\"price\">$" + item.price + "</p></div>";
       goods.appendChild(link);
     });
     fieldBadge();

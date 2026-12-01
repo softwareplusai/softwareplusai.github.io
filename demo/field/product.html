@@ -22,7 +22,7 @@
     <div class="layout" id="product"></div>
   </main>
   <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="./">Back to goods</a></footer>
-  <script src="shop.js"></script>
+  <script src="shop.js?v=2"></script>
   <script>
     var id = new URLSearchParams(location.search).get("id");
     var item = fieldGet(id);
@@ -31,7 +31,7 @@
       root.innerHTML = "<p>That good is not on the counter. <a href=\"./\">See the goods.</a></p>";
     } else {
       document.title = item.name + " · Field & Grain";
-      root.innerHTML = "<div class=\"mark\" style=\"background:" + item.color + ";height:320px;border-radius:18px\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"lede\">" + item.note + "</p><button class=\"btn\" id=\"add\" type=\"button\">Add to cart</button><p class=\"note\" id=\"added\" hidden>Added. The cart is in this browser only.</p></div>";
+      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"lede\">" + item.note + "</p><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button><p class=\"note\" id=\"added\" hidden>In the basket. It stays in this browser, and nothing is charged.</p></div>";
       document.getElementById("add").addEventListener("click", function () {
         fieldAdd(item.id);
         fieldBadge();

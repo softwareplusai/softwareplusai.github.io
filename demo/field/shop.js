@@ -1,10 +1,10 @@
 var FIELD = [
-  { id: "oil", name: "Coast olive oil", price: 18, note: "A half litre, cold pressed.", color: "#d8c27a" },
-  { id: "oats", name: "Stone-milled oats", price: 6, note: "A kilogram for the week.", color: "#e6d7b8" },
-  { id: "coffee", name: "Morning coffee", price: 14, note: "Whole beans, 250 grams.", color: "#6b4634" },
-  { id: "honey", name: "Heather honey", price: 11, note: "A jar from the late flowers.", color: "#e0a045" },
-  { id: "tomatoes", name: "Winter tomatoes", price: 5, note: "A small box, ripe now.", color: "#c4552a" },
-  { id: "loaf", name: "Country loaf", price: 4, note: "Baked this morning.", color: "#c49a6c" }
+  { id: "oil", name: "Coast olive oil", price: 18, note: "Half a litre, cold pressed. Peppery at the end, good on tomatoes and warm bread.", photo: "media/oil.webp" },
+  { id: "oats", name: "Stone-milled oats", price: 6, note: "A kilogram for the week. They cook thick, the way a Saturday breakfast should.", photo: "media/oats.webp" },
+  { id: "coffee", name: "Morning coffee", price: 14, note: "Whole beans, 250 grams. Chocolate and a little citrus. Ground when you ask.", photo: "media/coffee.webp" },
+  { id: "honey", name: "Heather honey", price: 11, note: "A jar from the late flowers. Dark, slow, and better than sugar in tea.", photo: "media/honey.webp" },
+  { id: "tomatoes", name: "Vine tomatoes", price: 5, note: "A small box, picked ripe. Eat them the day you take them home.", photo: "media/tomatoes.webp" },
+  { id: "loaf", name: "Country loaf", price: 4, note: "Baked this morning. A crackly crust and a soft middle.", photo: "media/loaf.webp" }
 ];
 var KEY = "field-grain-cart";
 
