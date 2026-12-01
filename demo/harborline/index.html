@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harborline · Harbor Court</title>
+  <meta name="description" content="Harborline shows what is open in the building. A fictional sample customer app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Customer app. Harborline is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <div class="shell">
+    <div class="gate" id="gate">
+      <section class="portal">
+        <img src="media/lobby.webp" alt="The lobby corridor at Harbor Court" width="1400" height="900">
+        <div class="portal-copy">
+          <p class="brand">Harborline</p>
+          <h1>Harbor Court</h1>
+          <p>Lights, doors, leaks, and the sign on the glass. The building's open work, in one place.</p>
+          <div class="score" aria-label="This week">
+            <div><strong>4</strong><span>open now</span></div>
+            <div><strong>1</strong><span>on site today</span></div>
+            <div><strong>Thu 7:30</strong><span>next visit</span></div>
+          </div>
+        </div>
+      </section>
+      <form class="login" id="login">
+        <h2>Sign in</h2>
+        <p class="hint">For the people who live or work here. Any email, and a password of 4 or more characters. Nothing leaves this browser.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="pass">Password</label>
+        <input id="pass" type="password" autocomplete="current-password" required minlength="4">
+        <p class="error" id="err" hidden>Use an email and at least 4 characters.</p>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div id="app" hidden>
+      <div class="top">
+        <div><h1>Good to see you.</h1><p class="hint" id="who"></p></div>
+        <button class="ghost" id="out" type="button">Sign out</button>
+      </div>
+      <div class="board" aria-label="Building today">
+        <article><strong id="n-open">0</strong><span>Open</span></article>
+        <article><strong id="n-site">0</strong><span>On site</span></article>
+        <article><strong id="n-done">0</strong><span>Done</span></article>
+      </div>
+      <div class="filters" id="filters">
+        <button class="ghost on" type="button" data-filter="open">Open</button>
+        <button class="ghost" type="button" data-filter="done">Done</button>
+        <button class="ghost" type="button" data-filter="all">All</button>
+      </div>
+      <div id="list"></div>
+      <p class="empty" id="none" hidden>Nothing in this view.</p>
+      <div class="detail" id="detail" hidden></div>
+      <form class="detail composer" id="composer">
+        <h2>Send a request</h2>
+        <p class="hint">It stays in this browser, on this list.</p>
+        <label for="title">What needs doing</label>
+        <input id="title" required placeholder="The lamp in the stair">
+        <label for="place">Where</label>
+        <input id="place" required placeholder="Unit 3">
+        <label for="note">Note</label>
+        <input id="note" placeholder="It flickers after 6">
+        <p class="error" id="new-err" hidden>Add what it is, and where.</p>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    var jobs = [
+      { id: "lights", title: "Lobby lights", place: "Level 1", when: "Maya is on site", status: "On site", cls: "", note: "Two fittings replaced this morning. The third arrives after lunch.", trail: ["Reported yesterday", "Maya assigned this morning", "Third fitting after lunch"] },
+      { id: "door", title: "Door closer", place: "Unit 4", when: "Ordered Tuesday", status: "Waiting on parts", cls: "wait", note: "The closer is on a truck. The door is safe to use until it lands.", trail: ["Reported Monday", "Part ordered Tuesday", "Due when the truck arrives"] },
+      { id: "filter", title: "Filter change", place: "North clinic", when: "Thursday, 7:30", status: "Scheduled", cls: "", note: "Booked before the clinic opens, so the first patient never sees the ladder.", trail: ["Requested by the clinic", "Thursday, 7:30", "Ladder out before the doors open"] },
+      { id: "paint", title: "Paint by the bar", place: "Tasting room", when: "Finished yesterday", status: "Done", cls: "done", note: "The scuff is covered. The photos from the visit are on the job.", trail: ["Seen on a walk-through", "Painted yesterday", "Marked done"] },
+      { id: "leak", title: "Staff kitchen leak", place: "Unit 2", when: "Tomorrow at 8", status: "Scheduled", cls: "", note: "A plumber is set. The shutoff is labeled under the sink.", trail: ["Reported this morning", "Shutoff labeled", "Plumber tomorrow at 8"] },
+      { id: "sign", title: "Hours on the glass", place: "Street window", when: "Finished this morning", status: "Done", cls: "done", note: "The new hours are up. The old vinyl is gone.", trail: ["New hours sent", "Vinyl cut", "On the glass this morning"] }
+    ];
+    var sessionKey = "harborline-session";
+    var extraKey = "harborline-extra";
+    var filter = "open";
+    function extras() {
+      try { return JSON.parse(sessionStorage.getItem(extraKey)) || []; }
+      catch (error) { return []; }
+    }
+    function allJobs() { return extras().concat(jobs); }
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+    }
+    function showApp(email) {
+      document.getElementById("gate").hidden = true;
+      document.getElementById("app").hidden = false;
+      document.getElementById("who").textContent = email + " · Harbor Court";
+      var all = allJobs();
+      document.getElementById("n-open").textContent = String(all.filter(function (job) { return job.cls !== "done"; }).length);
+      document.getElementById("n-site").textContent = String(all.filter(function (job) { return job.status === "On site"; }).length);
+      document.getElementById("n-done").textContent = String(all.filter(function (job) { return job.cls === "done"; }).length);
+      var list = document.getElementById("list");
+      list.innerHTML = "";
+      var visible = allJobs().filter(function (job) {
+        if (filter === "done") return job.cls === "done";
+        if (filter === "open") return job.cls !== "done";
+        return true;
+      });
+      document.getElementById("none").hidden = visible.length > 0;
+      visible.forEach(function (job) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "job";
+        button.innerHTML = "<span><strong>" + esc(job.title) + "</strong><br><span class=\"hint\">" + esc(job.place) + "</span><br><span class=\"when\">" + esc(job.when) + "</span></span><span class=\"pill " + job.cls + "\">" + esc(job.status) + "</span>";
+        button.addEventListener("click", function () {
+          var detail = document.getElementById("detail");
+          var trail = (job.trail || []).map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("");
+          detail.hidden = false;
+          detail.innerHTML = "<p class=\"hint\">" + esc(job.place) + "</p><h2>" + esc(job.title) + "</h2><p><span class=\"pill " + job.cls + "\">" + esc(job.status) + "</span></p><p>" + esc(job.note) + "</p><ol class=\"trail\">" + trail + "</ol>";
+          detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+        list.appendChild(button);
+      });
+    }
+    var saved = sessionStorage.getItem(sessionKey);
+    if (saved) showApp(saved);
+    document.getElementById("login").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var email = document.getElementById("email").value.trim();
+      var pass = document.getElementById("pass").value;
+      if (!email || pass.length < 4) {
+        document.getElementById("err").hidden = false;
+        return;
+      }
+      sessionStorage.setItem(sessionKey, email);
+      showApp(email);
+    });
+    document.getElementById("filters").addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      filter = button.getAttribute("data-filter");
+      document.querySelectorAll("#filters button").forEach(function (node) { node.classList.toggle("on", node === button); });
+      document.getElementById("detail").hidden = true;
+      showApp(sessionStorage.getItem(sessionKey) || "");
+    });
+    document.getElementById("composer").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var title = document.getElementById("title").value.trim();
+      var place = document.getElementById("place").value.trim();
+      var note = document.getElementById("note").value.trim();
+      if (!title || !place) {
+        document.getElementById("new-err").hidden = false;
+        return;
+      }
+      var next = extras();
+      next.unshift({
+        id: "new-" + Date.now(),
+        title: title,
+        place: place,
+        when: "Just sent",
+        status: "New",
+        cls: "",
+        note: note || "Sent from this browser.",
+        trail: ["Sent just now", "Waiting for someone at Harbor Court"]
+      });
+      sessionStorage.setItem(extraKey, JSON.stringify(next));
+      document.getElementById("composer").reset();
+      document.getElementById("new-err").hidden = true;
+      filter = "open";
+      document.querySelectorAll("#filters button").forEach(function (node) {
+        node.classList.toggle("on", node.getAttribute("data-filter") === "open");
+      });
+      showApp(sessionStorage.getItem(sessionKey) || "");
+    });
+    document.getElementById("out").addEventListener("click", function () {
+      sessionStorage.removeItem(sessionKey);
+      location.reload();
+    });
+  </script>
+</body>
+</html>

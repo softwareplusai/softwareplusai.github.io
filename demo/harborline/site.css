@@ -1,0 +1,59 @@
+:root {
+  --ink: #0f1724;
+  --muted: #5c6b80;
+  --paper: #f4f7fb;
+  --line: rgba(15, 23, 36, 0.12);
+  --blue: #2f6fed;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans", sans-serif; line-height: 1.5; }
+a { color: inherit; }
+img { max-width: 100%; }
+.gate > * { min-width: 0; }
+.flag { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.55rem 1.25rem; background: #0f1724; color: #dbe7ff; font-size: 0.82rem; }
+.flag a { color: #9ec0ff; }
+.shell { max-width: 920px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+.gate { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.2rem; align-items: stretch; margin-top: 0.4rem; }
+.portal { background: #0f1724; color: #fff; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.portal img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.portal-copy { padding: 1.25rem 1.3rem 1.4rem; }
+.brand { margin: 0 0 0.35rem; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.75rem; color: #9ec0ff; }
+.portal h1 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 0.4rem; }
+.portal p { margin: 0; color: #d5e2f5; }
+.score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.1rem; }
+.score div { background: rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 0.7rem 0.75rem; }
+.score strong { display: block; font-size: 1.05rem; }
+.score span { color: #c5d4ee; font-size: 0.78rem; }
+.login {
+  background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; align-self: center;
+}
+.login h2 { margin: 0 0 0.35rem; font-size: 1.45rem; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.board article { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem; }
+.board strong { display: block; font-size: 1.7rem; letter-spacing: -0.04em; }
+.board span { color: var(--muted); font-size: 0.85rem; }
+.when { color: var(--muted); font-size: 0.85rem; }
+h1 { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+label { display: block; font-size: 0.85rem; margin: 0.8rem 0 0.25rem; }
+input { width: 100%; font: inherit; padding: 0.7rem 0.75rem; border-radius: 10px; border: 1px solid var(--line); }
+.btn { margin-top: 1rem; width: 100%; background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 0.75rem; font: inherit; font-weight: 600; cursor: pointer; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.8rem; font: inherit; cursor: pointer; }
+.job { width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem; margin: 0 0 0.6rem; font: inherit; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.pill { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25rem 0.5rem; border-radius: 999px; background: #e7eefb; color: #1d4e9c; white-space: nowrap; }
+.pill.done { background: #e5f6ea; color: #1d6b3a; }
+.pill.wait { background: #fff1df; color: #8a4b12; }
+.detail { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; margin-top: 0.8rem; }
+.filters { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 0.8rem; }
+.filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.trail { list-style: none; padding: 0; margin: 0.8rem 0 0; }
+.trail li { padding: 0.4rem 0 0.4rem 0.85rem; border-left: 2px solid #d5e2f7; }
+.composer h2 { font-size: 1.15rem; margin: 0 0 0.2rem; }
+.empty { color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.92rem; }
+.error { color: #9b2c2c; }
+@media (max-width: 800px) {
+  .gate, .board { grid-template-columns: 1fr; }
+  .portal img { height: 160px; }
+}
