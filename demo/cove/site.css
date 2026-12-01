@@ -46,6 +46,13 @@ button.choice.on, button.slot.on { border-color: var(--deep); box-shadow: inset 
 .card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem; margin-top: 0.6rem; }
 .field { display: block; margin-top: 1rem; font-weight: 600; }
 .field input, .field textarea { display: block; width: min(100%, 24rem); margin-top: 0.35rem; font: inherit; padding: 0.7rem 0.8rem; border-radius: 12px; border: 1px solid var(--line); background: var(--white); color: inherit; }
+.kicker { margin: 0 0 0.45rem; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; color: var(--clay); }
+.intro { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6rem; align-items: center; margin-bottom: 2.4rem; }
+.intro .room img { height: 520px; }
+.menu { margin: 0.4rem 0 2.2rem; }
+.menu > h2 { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 0.6rem; }
+#book h2 { font-size: 1.05rem; margin: 1.1rem 0 0.45rem; font-weight: 650; }
+#book .book-title { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: clamp(2rem, 4vw, 2.8rem); margin: 0 0 0.4rem; }
 .studio { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
 .info article, .people article { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.05rem; }
@@ -54,8 +61,8 @@ button.choice.on, button.slot.on { border-color: var(--deep); box-shadow: inset 
 .people { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.6rem; }
 footer.site { padding: 1.2rem 1.4rem; color: var(--muted); }
 @media (max-width: 800px) {
-  .stage { grid-template-columns: 1fr; }
+  .stage, .intro { grid-template-columns: 1fr; }
   .room { position: static; }
-  .room img { min-height: 240px; max-height: 320px; }
+  .room img, .intro .room img { height: 240px; min-height: 240px; max-height: 280px; }
   .choices, .times, .info, .people { grid-template-columns: 1fr; }
 }

@@ -15,19 +15,35 @@
   <header class="nav">
     <a class="logo" href="./">Cove Studio</a>
     <nav aria-label="Studio">
+      <a href="#menu">Menu</a>
       <a href="#book">Book</a>
       <a href="#studio">The studio</a>
     </nav>
   </header>
   <main class="wrap">
-    <div id="book" class="stage">
+    <section class="intro" id="intro">
       <figure class="room">
-        <img src="media/room.webp" alt="A quiet bathing room with a stone tub and towels" width="1400" height="900">
-        <figcaption>The quiet room. Phones stay in the locker.</figcaption>
+        <img src="media/room.webp" alt="A quiet bathing room with a stone tub, towels, and a palm" width="1400" height="900">
       </figure>
       <div>
-        <h1>Keep an hour for yourself.</h1>
-        <p class="lede">A facial, a cut, or a first conversation. Pick the day. We will hold the chair.</p>
+        <p class="kicker">Tuesday to Saturday, 9 to 6</p>
+        <h1>A quiet hour, kept for you.</h1>
+        <p class="lede">Facials with Mara. Cuts with Jonah. The phone stays in the locker, and the chair is yours for the length of the visit.</p>
+        <a class="btn" href="#book">Book an hour</a>
+      </div>
+    </section>
+    <section class="menu" id="menu">
+      <h2>The menu</h2>
+      <div class="info">
+        <article><h3>First conversation</h3><p>40 minutes, $70. Mara asks about skin, hair, and what you actually have time for.</p></article>
+        <article><h3>Signature facial</h3><p>55 minutes, $110. Cleanse, a slow massage, and nothing else on the calendar.</p></article>
+        <article><h3>Cut and finish</h3><p>45 minutes, $65. Jonah leaves a shape that still looks like you meant it on Thursday.</p></article>
+      </div>
+    </section>
+    <div id="book">
+      <div>
+        <h2 class="book-title">Hold an hour</h2>
+        <p class="lede">Choose the service, the day, and the time. We keep the chair.</p>
         <div class="steps" aria-hidden="true"><span class="on" id="s1">1 Service</span><span id="s2">2 Day</span><span id="s3">3 Time</span></div>
         <h2>Service</h2>
         <div class="choices" id="services"></div>
@@ -139,6 +155,8 @@
         document.getElementById("warn").hidden = false;
         return;
       }
+      document.getElementById("intro").hidden = true;
+      document.getElementById("menu").hidden = true;
       document.getElementById("book").hidden = true;
       document.getElementById("done").hidden = false;
       function esc(value) {
