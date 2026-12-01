@@ -12,7 +12,13 @@
 </head>
 <body>
   <div class="flag"><span>Sample · Booking. Cove Studio is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
-  <header class="nav"><a class="logo" href="./">Cove Studio</a></header>
+  <header class="nav">
+    <a class="logo" href="./">Cove Studio</a>
+    <nav aria-label="Studio">
+      <a href="#book">Book</a>
+      <a href="#studio">The studio</a>
+    </nav>
+  </header>
   <main class="wrap">
     <div id="book" class="stage">
       <figure class="room">
@@ -29,8 +35,12 @@
         <div class="days" id="days"></div>
         <h2>Time</h2>
         <div class="times" id="times"></div>
-        <label for="who" style="display:block;margin-top:1rem;font-weight:600">Name on the booking</label>
-        <input id="who" style="font:inherit;padding:0.7rem 0.8rem;border-radius:12px;border:1px solid var(--line);width:min(100%,24rem)" placeholder="Your name">
+        <label class="field" for="who">Name on the booking
+          <input id="who" placeholder="Your name" autocomplete="name">
+        </label>
+        <label class="field" for="note">Anything we should know
+          <textarea id="note" rows="3" placeholder="A sensitive scalp, a first visit, a time you cannot run over"></textarea>
+        </label>
         <div><button class="btn" id="confirm" type="button">Hold this hour</button></div>
         <p id="warn" class="lede" hidden>Choose a service, a day, a time, and a name.</p>
       </div>
@@ -38,9 +48,22 @@
     <div id="done" hidden>
       <h1>The hour is yours.</h1>
       <div class="card" id="receipt"></div>
-      <p class="lede">This confirmation stays in this browser. A live studio would send it by message.</p>
+      <p class="lede">Arrive 10 minutes early. Phones stay in the locker. This confirmation stays in this browser. A live studio would send it by message.</p>
       <button class="btn" id="again" type="button">Book another hour</button>
     </div>
+    <section class="studio" id="studio">
+      <h2>Before you come</h2>
+      <div class="info">
+        <article><h3>Hours</h3><p>Tuesday to Saturday, 9 to 6. Closed Sunday and Monday.</p></article>
+        <article><h3>Arrive early</h3><p>Ten minutes is enough to change and leave your phone in the locker.</p></article>
+        <article><h3>Need to cancel</h3><p>The day before is free. The morning of, we can usually move you.</p></article>
+      </div>
+      <h2 style="margin-top:1.6rem">Who you will see</h2>
+      <div class="people">
+        <article><h3>Mara Ellison</h3><p>Facials and first conversations. She starts by asking what you have time for.</p></article>
+        <article><h3>Jonah Reed</h3><p>Cuts. He leaves a shape that still looks like you meant it on Thursday.</p></article>
+      </div>
+    </section>
   </main>
   <footer class="site">Cove Studio · Sample booking</footer>
   <script>
@@ -111,16 +134,20 @@
     });
     document.getElementById("confirm").addEventListener("click", function () {
       var name = document.getElementById("who").value.trim();
+      var note = document.getElementById("note").value.trim();
       if (!state.service || !state.day || !state.time || !name) {
         document.getElementById("warn").hidden = false;
         return;
       }
       document.getElementById("book").hidden = true;
       document.getElementById("done").hidden = false;
-      var safe = name.replace(/[&<>"]/g, function (ch) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
-      });
-      document.getElementById("receipt").innerHTML = "<strong>" + safe + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>";
+      function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+        });
+      }
+      document.getElementById("receipt").innerHTML = "<strong>" + esc(name) + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>" + (note ? "<p>" + esc(note) + "</p>" : "");
+      window.scrollTo(0, 0);
     });
     document.getElementById("again").addEventListener("click", function () { location.reload(); });
   </script>
