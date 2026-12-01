@@ -31,11 +31,27 @@
       root.innerHTML = "<p>That good is not on the counter. <a href=\"./\">See the goods.</a></p>";
     } else {
       document.title = item.name + " · Field & Grain";
-      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"lede\">" + item.note + "</p><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button><p class=\"note\" id=\"added\" hidden>In the basket. It stays in this browser, and nothing is charged.</p></div>";
+      var others = FIELD.filter(function (good) { return good.id !== item.id; }).slice(0, 2);
+      var also = others.map(function (good) {
+        return "<a class=\"card\" href=\"product.html?id=" + good.id + "\"><div class=\"photo\"><img src=\"" + good.photo + "\" alt=\"\"></div><div class=\"body\"><h2>" + good.name + "</h2><p class=\"price\">$" + good.price + "</p></div></a>";
+      }).join("");
+      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"meta\">" + item.size + "</p><p class=\"lede\">" + item.note + "</p><div class=\"qty\"><button type=\"button\" id=\"less\" aria-label=\"Fewer\">−</button><span id=\"qty\">1</span><button type=\"button\" id=\"more\" aria-label=\"More\">+</button></div><div><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button></div><p class=\"note\" id=\"added\" hidden></p><h2 style=\"margin-top:2rem\">Also on the counter</h2><div class=\"also\">" + also + "</div></div>";
+      var count = 1;
+      var qtyNode = document.getElementById("qty");
+      document.getElementById("less").addEventListener("click", function () {
+        count = Math.max(1, count - 1);
+        qtyNode.textContent = String(count);
+      });
+      document.getElementById("more").addEventListener("click", function () {
+        count += 1;
+        qtyNode.textContent = String(count);
+      });
       document.getElementById("add").addEventListener("click", function () {
-        fieldAdd(item.id);
+        fieldAdd(item.id, count);
         fieldBadge();
-        document.getElementById("added").hidden = false;
+        var added = document.getElementById("added");
+        added.hidden = false;
+        added.textContent = count + " added. The basket stays in this browser, and nothing is charged.";
       });
     }
     fieldBadge();

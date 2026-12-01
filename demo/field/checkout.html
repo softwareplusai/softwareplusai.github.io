@@ -16,28 +16,65 @@
     <nav aria-label="Shop"><a href="./">Goods</a><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></nav>
   </header>
   <main class="wrap">
-    <h1>Almost yours.</h1>
-    <p class="lede" id="sum"></p>
-    <p>A live shop would take a card here. This one stops first. Nothing on this page is charged.</p>
-    <button class="btn" id="place" type="button">Place the order</button>
-    <p class="note" id="done" hidden>Order noted in this browser only. No payment was taken.</p>
-    <p id="empty" hidden>The cart is empty. <a href="./">Return to the goods.</a></p>
+    <div id="form">
+      <h1>Almost yours.</h1>
+      <p class="lede" id="sum"></p>
+      <div id="lines"></div>
+      <p>A live shop would take a card here. This one asks for a name and stops. Nothing is charged.</p>
+      <label for="name">Name for the order</label>
+      <input id="name" autocomplete="name" required style="max-width:28rem">
+      <label for="where">Where it should wait</label>
+      <input id="where" placeholder="The front counter, a clinic, a door" style="max-width:28rem">
+      <p class="lede" id="need" hidden>Add your name before placing the order.</p>
+      <button class="btn" id="place" type="button">Place the order</button>
+    </div>
+    <div id="done" hidden>
+      <h1>Order <span id="code"></span></h1>
+      <p class="lede" id="receipt"></p>
+      <p class="note">Saved in this browser only. No payment was taken, and nothing was sent.</p>
+      <a class="btn" href="./">Back to the counter</a>
+    </div>
+    <p id="empty" hidden>The basket is empty. <a href="./">Return to the goods.</a></p>
   </main>
   <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="cart.html">Cart</a></footer>
   <script src="shop.js?v=2"></script>
   <script>
+    function esc(value) {
+      return String(value).replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+    }
     fieldBadge();
-    var total = fieldTotal();
-    if (!total) {
+    var cart = fieldCart();
+    var ids = Object.keys(cart);
+    var lines = document.getElementById("lines");
+    if (!ids.length) {
       document.getElementById("empty").hidden = false;
-      document.getElementById("place").hidden = true;
+      document.getElementById("form").hidden = true;
     } else {
-      document.getElementById("sum").textContent = "Total $" + total + ".";
+      document.getElementById("sum").textContent = "Total $" + fieldTotal() + ".";
+      ids.forEach(function (id) {
+        var item = fieldGet(id);
+        if (!item) return;
+        var row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = "<div class=\"line\"><img class=\"thumb\" src=\"" + item.photo + "\" alt=\"\"><div><strong>" + item.name + "</strong><div>" + cart[id] + " × $" + item.price + "</div></div></div><div class=\"price\">$" + (item.price * cart[id]) + "</div>";
+        lines.appendChild(row);
+      });
     }
     document.getElementById("place").addEventListener("click", function () {
+      var name = document.getElementById("name").value.trim();
+      if (!name) {
+        document.getElementById("need").hidden = false;
+        return;
+      }
+      var where = document.getElementById("where").value.trim();
+      var code = "FG-" + String(Date.now()).slice(-4);
+      document.getElementById("code").textContent = code;
+      document.getElementById("receipt").innerHTML = esc(name) + ", your basket is noted" + (where ? " for " + esc(where) : "") + ". Total $" + fieldTotal() + ".";
       localStorage.removeItem("field-grain-cart");
+      document.getElementById("form").hidden = true;
       document.getElementById("done").hidden = false;
-      document.getElementById("place").hidden = true;
       fieldBadge();
     });
   </script>

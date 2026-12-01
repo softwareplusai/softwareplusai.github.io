@@ -35,6 +35,12 @@ h2 { font-family: "Libre Baskerville", serif; font-weight: 400; margin: 0; }
 .btn, button.btn { display: inline-block; background: var(--leaf); color: #f4f0e6; border: 0; border-radius: 999px; padding: 0.75rem 1.1rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.line { display: flex; gap: 0.8rem; align-items: center; min-width: 0; }
+.thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex: none; }
+.also { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.6rem; }
+.meta { color: var(--muted); margin-top: 0; }
+label { display: block; font-weight: 700; margin: 0.9rem 0 0.3rem; }
+input { width: min(100%, 28rem); font: inherit; padding: 0.7rem 0.75rem; border-radius: 12px; border: 1px solid var(--line); background: var(--white); color: inherit; }
 .qty { display: flex; align-items: center; gap: 0.4rem; }
 .qty button { width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font: inherit; cursor: pointer; }
 .layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.5rem; align-items: start; }

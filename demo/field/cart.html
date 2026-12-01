@@ -40,7 +40,7 @@
         if (!item) return;
         var row = document.createElement("div");
         row.className = "row";
-        row.innerHTML = "<div><strong>" + item.name + "</strong><div class=\"price\">$" + item.price + "</div></div><div class=\"qty\"><button type=\"button\" data-dir=\"-1\" aria-label=\"Fewer\">−</button><span>" + cart[id] + "</span><button type=\"button\" data-dir=\"1\" aria-label=\"More\">+</button></div>";
+        row.innerHTML = "<div class=\"line\"><img class=\"thumb\" src=\"" + item.photo + "\" alt=\"\"><div><strong>" + item.name + "</strong><div class=\"price\">$" + item.price + " · " + item.size + "</div></div></div><div class=\"qty\"><button type=\"button\" data-dir=\"-1\" aria-label=\"Fewer\">−</button><span>" + cart[id] + "</span><button type=\"button\" data-dir=\"1\" aria-label=\"More\">+</button></div>";
         row.querySelectorAll("button").forEach(function (button) {
           button.addEventListener("click", function () {
             fieldSet(id, cart[id] + Number(button.getAttribute("data-dir")));
