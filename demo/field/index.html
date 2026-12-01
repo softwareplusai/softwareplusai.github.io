@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field &amp; Grain · Saturday's counter</title>
+  <meta name="description" content="Field &amp; Grain is a fictional shop. Olive oil, coffee, honey, and a loaf baked this morning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Shop. Field &amp; Grain is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Field &amp; Grain</a>
+    <nav aria-label="Shop">
+      <a href="./" aria-current="page">Goods</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="shop-hero">
+      <div>
+        <p class="eyebrow">The counter, this morning</p>
+        <h1>The loaf came out at six.</h1>
+        <p class="lede">Olive oil, coffee, honey, oats, tomatoes, and one country loaf. If it is on the counter, it is packed the day you take it.</p>
+        <div class="actions" style="margin-top:1.2rem"><a class="btn" href="#goods">Shop the counter</a></div>
+      </div>
+      <a class="feature" href="product.html?id=loaf">
+        <img src="media/loaf.webp" alt="Country loaves with a crackled crust" width="900" height="900">
+        <span><strong>Country loaf</strong>$4, baked this morning</span>
+      </a>
+    </section>
+    <div class="head" id="goods">
+      <h2>On the counter</h2>
+      <p class="lede">Six things. Nothing else until next week.</p>
+    </div>
+    <div class="grid" id="goods-grid"></div>
+    <section class="notes" aria-label="How the counter works">
+      <article><h3>Packed this morning</h3><p>The loaf, the oil, and the tomatoes leave the same day you order them.</p></article>
+      <article><h3>A small counter</h3><p>Six goods, so each one is the thing we would take home ourselves.</p></article>
+      <article><h3>No card on this sample</h3><p>Fill the basket and place the order. It is noted here, and nothing is charged.</p></article>
+    </section>
+  </main>
+  <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="cart.html">Open the cart</a></footer>
+  <script src="shop.js?v=2"></script>
+  <script>
+    var goods = document.getElementById("goods-grid");
+    FIELD.forEach(function (item) {
+      var link = document.createElement("a");
+      link.className = "card";
+      link.href = "product.html?id=" + item.id;
+      link.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div class=\"body\"><h2>" + item.name + "</h2><p class=\"meta\">" + item.size + "</p><p class=\"price\">$" + item.price + "</p></div>";
+      goods.appendChild(link);
+    });
+    fieldBadge();
+  </script>
+</body>
+</html>

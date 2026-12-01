@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product · Field &amp; Grain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Shop. Field &amp; Grain is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Field &amp; Grain</a>
+    <nav aria-label="Shop">
+      <a href="./">Goods</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="layout" id="product"></div>
+    <section class="also-band" id="also" hidden>
+      <h2>Also on the counter</h2>
+      <div class="also" id="also-grid"></div>
+    </section>
+  </main>
+  <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="./">Back to goods</a></footer>
+  <script src="shop.js?v=2"></script>
+  <script>
+    var id = new URLSearchParams(location.search).get("id");
+    var item = fieldGet(id);
+    var root = document.getElementById("product");
+    if (!item) {
+      root.innerHTML = "<p>That good is not on the counter. <a href=\"./\">See the goods.</a></p>";
+    } else {
+      document.title = item.name + " · Field & Grain";
+      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div class=\"product-copy\"><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"meta\">" + item.size + "</p><p class=\"lede\">" + item.note + "</p><div class=\"buy\"><div class=\"qty\"><button type=\"button\" id=\"less\" aria-label=\"Fewer\">−</button><span id=\"qty\">1</span><button type=\"button\" id=\"more\" aria-label=\"More\">+</button></div><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button></div><p class=\"note\" id=\"added\" hidden></p></div>";
+      var others = FIELD.filter(function (good) { return good.id !== item.id; }).slice(0, 2);
+      var also = document.getElementById("also");
+      also.hidden = false;
+      document.getElementById("also-grid").innerHTML = others.map(function (good) {
+        return "<a class=\"also-card\" href=\"product.html?id=" + good.id + "\"><img src=\"" + good.photo + "\" alt=\"\"><div><h3>" + good.name + "</h3><p class=\"meta\">" + good.size + "</p><p class=\"price\">$" + good.price + "</p></div></a>";
+      }).join("");
+      var count = 1;
+      var qtyNode = document.getElementById("qty");
+      document.getElementById("less").addEventListener("click", function () {
+        count = Math.max(1, count - 1);
+        qtyNode.textContent = String(count);
+      });
+      document.getElementById("more").addEventListener("click", function () {
+        count += 1;
+        qtyNode.textContent = String(count);
+      });
+      document.getElementById("add").addEventListener("click", function () {
+        fieldAdd(item.id, count);
+        fieldBadge();
+        var added = document.getElementById("added");
+        added.hidden = false;
+        added.textContent = count + " added. The basket stays in this browser, and nothing is charged.";
+      });
+    }
+    fieldBadge();
+  </script>
+</body>
+</html>
