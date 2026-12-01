@@ -206,6 +206,54 @@ footer.site {
   gap: 1rem;
   flex-wrap: wrap;
 }
+.cover {
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: flex-end;
+  color: #fffdf8;
+  background: #1c1915;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-copy {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 6rem 1.4rem 2.4rem;
+  background: linear-gradient(transparent, rgba(18, 14, 10, 0.82));
+}
+.cover h1 { color: #fffdf8; max-width: 11ch; }
+.cover .lede { color: rgba(255, 253, 248, 0.9); }
+.cover .eyebrow { color: #f0c7b4; }
+.btn.on-photo { background: #fffdf8; color: #1c1915; }
+.btn.ghost.on-photo { background: transparent; color: #fffdf8; border-color: rgba(255, 253, 248, 0.5); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.stats article { padding: 1.2rem 0 1rem; border-bottom: 1px solid var(--line); }
+.stats strong { display: block; font-family: Fraunces, serif; font-size: 1.85rem; font-weight: 560; letter-spacing: -0.03em; }
+.stats span { color: var(--muted); }
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.offers a {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem 1.25rem;
+  text-decoration: none;
+}
+.offers strong { display: block; font-family: Fraunces, serif; font-size: 1.45rem; font-weight: 560; margin: 0.2rem 0; }
+.offers em { color: var(--copper); font-style: normal; font-weight: 700; font-size: 0.92rem; }
+.offers p { margin: 0; color: var(--muted); }
+.close-band {
+  margin-top: 3rem;
+  padding: 1.6rem 1.4rem;
+  border-radius: 18px;
+  background: #1c1915;
+  color: #f6f1e8;
+}
+.close-band h2 { color: #fffdf8; }
+.close-band p { color: rgba(246, 241, 232, 0.8); max-width: 36rem; }
 @media (max-width: 800px) {
-  .hero, .grid, ol.path { grid-template-columns: 1fr; }
+  .hero, .grid, ol.path, .stats, .offers { grid-template-columns: 1fr; }
+  .cover { min-height: 70vh; }
 }
