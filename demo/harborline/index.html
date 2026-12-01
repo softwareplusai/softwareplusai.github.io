@@ -14,13 +14,22 @@
   <div class="flag"><span>Sample · Customer app. Harborline is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
   <div class="shell">
     <div class="gate" id="gate">
-      <figure>
+      <section class="portal">
         <img src="media/lobby.webp" alt="The lobby corridor at Harbor Court" width="1400" height="900">
-        <figcaption><strong>Harbor Court</strong><span>Six jobs open this week.</span></figcaption>
-      </figure>
+        <div class="portal-copy">
+          <p class="brand">Harborline</p>
+          <h1>Harbor Court</h1>
+          <p>Lights, doors, leaks, and the sign on the glass. The building's open work, in one place.</p>
+          <div class="score" aria-label="This week">
+            <div><strong>4</strong><span>open now</span></div>
+            <div><strong>1</strong><span>on site today</span></div>
+            <div><strong>Thu 7:30</strong><span>next visit</span></div>
+          </div>
+        </div>
+      </section>
       <form class="login" id="login">
-        <h1>See what is open.</h1>
-        <p class="hint">Lights, doors, leaks, and the sign on the glass. Any email, and a password of 4 or more characters. Nothing leaves this browser.</p>
+        <h2>Sign in</h2>
+        <p class="hint">For the people who live or work here. Any email, and a password of 4 or more characters. Nothing leaves this browser.</p>
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="username" required>
         <label for="pass">Password</label>
@@ -31,8 +40,13 @@
     </div>
     <div id="app" hidden>
       <div class="top">
-        <div><h1>Open at Harbor Court</h1><p class="hint" id="who"></p></div>
+        <div><h1>Good to see you.</h1><p class="hint" id="who"></p></div>
         <button class="ghost" id="out" type="button">Sign out</button>
+      </div>
+      <div class="board" aria-label="Building today">
+        <article><strong id="n-open">0</strong><span>Open</span></article>
+        <article><strong id="n-site">0</strong><span>On site</span></article>
+        <article><strong id="n-done">0</strong><span>Done</span></article>
       </div>
       <div class="filters" id="filters">
         <button class="ghost on" type="button" data-filter="open">Open</button>
@@ -81,7 +95,11 @@
     function showApp(email) {
       document.getElementById("gate").hidden = true;
       document.getElementById("app").hidden = false;
-      document.getElementById("who").textContent = email;
+      document.getElementById("who").textContent = email + " · Harbor Court";
+      var all = allJobs();
+      document.getElementById("n-open").textContent = String(all.filter(function (job) { return job.cls !== "done"; }).length);
+      document.getElementById("n-site").textContent = String(all.filter(function (job) { return job.status === "On site"; }).length);
+      document.getElementById("n-done").textContent = String(all.filter(function (job) { return job.cls === "done"; }).length);
       var list = document.getElementById("list");
       list.innerHTML = "";
       var visible = allJobs().filter(function (job) {
