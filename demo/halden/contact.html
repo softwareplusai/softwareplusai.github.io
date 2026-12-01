@@ -15,6 +15,7 @@
     <a class="logo" href="./">Halden &amp; Co.</a>
     <nav aria-label="Studio">
       <a href="./">Home</a>
+      <a href="./#rooms">Work</a>
       <a href="services.html">Services</a>
       <a href="about.html">About</a>
       <a href="contact.html" aria-current="page">Contact</a>
@@ -29,10 +30,20 @@
       <input id="name" name="name" required autocomplete="name">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="kind">What you need</label>
+      <select id="kind" name="kind">
+        <option>A drawing</option>
+        <option>A full fit-out</option>
+        <option>A season visit</option>
+        <option>Not sure yet</option>
+      </select>
       <label for="room">The room, and when it has to be ready</label>
       <textarea id="room" name="room" rows="4" required></textarea>
       <div class="actions"><button class="btn" type="submit">Send the note</button></div>
-      <p class="note" id="done" hidden>Noted. Nothing was sent. On the real site, this is the message the studio would receive.</p>
+      <div class="note" id="done" hidden>
+        <strong>Noted. Nothing left this browser.</strong>
+        <p>On a live site, Leah would answer within a day with two times to walk the room. The visit is free. You leave with a sense of the weeks, and a price only after the drawing.</p>
+      </div>
     </form>
   </main>
   <footer class="site"><span>Halden &amp; Co. · Sample site</span><a href="./">Home</a></footer>

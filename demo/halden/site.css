@@ -150,16 +150,39 @@ h2 {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 1.1rem 1.15rem 1.2rem;
+  padding: 0 0 1.15rem;
   text-decoration: none;
   display: block;
 }
+ol.path {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+ol.path li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.05rem;
+  margin: 0;
+}
+ol.path strong { display: block; font-family: Fraunces, serif; font-size: 1.25rem; font-weight: 560; margin-bottom: 0.35rem; }
+ol.path span, .people p { color: var(--muted); }
+.people .tile { padding: 1.15rem 1.2rem 1.3rem; }
+.people .tile h3, .people .tile p { padding-left: 0; padding-right: 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0 1rem; }
+.facts span { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 0.28rem 0.7rem; font-size: 0.88rem; }
+footer.site nav { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+footer.site a { color: inherit; }
 .tile h3 { margin: 0.35rem 0; font-family: Fraunces, serif; font-weight: 560; font-size: 1.4rem; }
 .tile p { margin: 0; color: var(--muted); }
 .swatch { height: 92px; border-radius: 12px; }
 .section { margin-top: 3.2rem; }
 label { display: block; font-weight: 700; margin: 0.9rem 0 0.3rem; }
-input, textarea {
+input, textarea, select {
   width: 100%;
   font: inherit;
   padding: 0.75rem 0.8rem;
@@ -184,5 +207,5 @@ footer.site {
   flex-wrap: wrap;
 }
 @media (max-width: 800px) {
-  .hero, .grid { grid-template-columns: 1fr; }
+  .hero, .grid, ol.path { grid-template-columns: 1fr; }
 }
