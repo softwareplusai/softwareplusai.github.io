@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cove Studio · Keep an hour</title>
+  <meta name="description" content="Book a facial, a cut, or a first visit at Cove Studio. A fictional sample booking flow.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Booking. Cove Studio is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Cove Studio</a>
+    <nav aria-label="Studio">
+      <a href="#menu">Menu</a>
+      <a href="#book">Book</a>
+      <a href="#studio">The studio</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" id="intro">
+      <figure class="room">
+        <img src="media/room.webp" alt="A quiet bathing room with a stone tub, towels, and a palm" width="1400" height="900">
+      </figure>
+      <div>
+        <p class="kicker">Tuesday to Saturday, 9 to 6</p>
+        <h1>A quiet hour, kept for you.</h1>
+        <p class="lede">Facials with Mara. Cuts with Jonah. The phone stays in the locker, and the chair is yours for the length of the visit.</p>
+        <a class="btn" href="#book">Book an hour</a>
+      </div>
+    </section>
+    <section class="menu" id="menu">
+      <h2>The menu</h2>
+      <div class="info">
+        <article><h3>First conversation</h3><p>40 minutes, $70. Mara asks about skin, hair, and what you actually have time for.</p></article>
+        <article><h3>Signature facial</h3><p>55 minutes, $110. Cleanse, a slow massage, and nothing else on the calendar.</p></article>
+        <article><h3>Cut and finish</h3><p>45 minutes, $65. Jonah leaves a shape that still looks like you meant it on Thursday.</p></article>
+      </div>
+    </section>
+    <div id="book">
+      <div>
+        <h2 class="book-title">Hold an hour</h2>
+        <p class="lede">Choose the service, the day, and the time. We keep the chair.</p>
+        <div class="steps" aria-hidden="true"><span class="on" id="s1">1 Service</span><span id="s2">2 Day</span><span id="s3">3 Time</span></div>
+        <h2>Service</h2>
+        <div class="choices" id="services"></div>
+        <h2 style="margin-top:1.4rem">Day</h2>
+        <div class="days" id="days"></div>
+        <h2>Time</h2>
+        <div class="times" id="times"></div>
+        <label class="field" for="who">Name on the booking
+          <input id="who" placeholder="Your name" autocomplete="name">
+        </label>
+        <label class="field" for="note">Anything we should know
+          <textarea id="note" rows="3" placeholder="A sensitive scalp, a first visit, a time you cannot run over"></textarea>
+        </label>
+        <div><button class="btn" id="confirm" type="button">Hold this hour</button></div>
+        <p id="warn" class="lede" hidden>Choose a service, a day, a time, and a name.</p>
+      </div>
+    </div>
+    <div id="done" hidden>
+      <h1>The hour is yours.</h1>
+      <div class="card" id="receipt"></div>
+      <p class="lede">Arrive 10 minutes early. Phones stay in the locker. This confirmation stays in this browser. A live studio would send it by message.</p>
+      <button class="btn" id="again" type="button">Book another hour</button>
+    </div>
+    <section class="studio" id="studio">
+      <h2>Before you come</h2>
+      <div class="info">
+        <article><h3>Hours</h3><p>Tuesday to Saturday, 9 to 6. Closed Sunday and Monday.</p></article>
+        <article><h3>Arrive early</h3><p>Ten minutes is enough to change and leave your phone in the locker.</p></article>
+        <article><h3>Need to cancel</h3><p>The day before is free. The morning of, we can usually move you.</p></article>
+      </div>
+      <h2 style="margin-top:1.6rem">Who you will see</h2>
+      <div class="people">
+        <article><h3>Mara Ellison</h3><p>Facials and first conversations. She starts by asking what you have time for.</p></article>
+        <article><h3>Jonah Reed</h3><p>Cuts. He leaves a shape that still looks like you meant it on Thursday.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site">Cove Studio · Sample booking</footer>
+  <script>
+    var services = [
+      { id: "consult", name: "First conversation", detail: "40 min · $70", line: "Skin, hair, and what you actually have time for." },
+      { id: "facial", name: "Signature facial", detail: "55 min · $110", line: "Cleanse, a slow massage, and nothing else on the calendar." },
+      { id: "cut", name: "Cut and finish", detail: "45 min · $65", line: "A cut that still looks like you meant it on Thursday." }
+    ];
+    var times = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
+    var state = { service: "", day: "", time: "" };
+    function days() {
+      var list = [];
+      var cursor = new Date();
+      cursor.setDate(cursor.getDate() + 1);
+      while (list.length < 5) {
+        if (cursor.getDay() !== 0) list.push(new Date(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return list;
+    }
+    function paint() {
+      document.getElementById("s1").className = state.service ? "on" : "";
+      document.getElementById("s2").className = state.day ? "on" : "";
+      document.getElementById("s3").className = state.time ? "on" : "";
+    }
+    var serviceBox = document.getElementById("services");
+    services.forEach(function (service) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.innerHTML = "<strong>" + service.name + "</strong><span>" + service.detail + "</span><span>" + service.line + "</span>";
+      button.addEventListener("click", function () {
+        state.service = service.name + " · " + service.detail;
+        serviceBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      serviceBox.appendChild(button);
+    });
+    var dayBox = document.getElementById("days");
+    days().forEach(function (day) {
+      var label = day.toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" });
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "slot";
+      button.textContent = label;
+      button.addEventListener("click", function () {
+        state.day = label;
+        dayBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      dayBox.appendChild(button);
+    });
+    var timeBox = document.getElementById("times");
+    times.forEach(function (time) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "slot";
+      button.textContent = time;
+      button.addEventListener("click", function () {
+        state.time = time;
+        timeBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
+        button.classList.add("on");
+        paint();
+      });
+      timeBox.appendChild(button);
+    });
+    document.getElementById("confirm").addEventListener("click", function () {
+      var name = document.getElementById("who").value.trim();
+      var note = document.getElementById("note").value.trim();
+      if (!state.service || !state.day || !state.time || !name) {
+        document.getElementById("warn").hidden = false;
+        return;
+      }
+      document.getElementById("intro").hidden = true;
+      document.getElementById("menu").hidden = true;
+      document.getElementById("book").hidden = true;
+      document.getElementById("done").hidden = false;
+      function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+        });
+      }
+      document.getElementById("receipt").innerHTML = "<strong>" + esc(name) + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>" + (note ? "<p>" + esc(note) + "</p>" : "");
+      window.scrollTo(0, 0);
+    });
+    document.getElementById("again").addEventListener("click", function () { location.reload(); });
+  </script>
+</body>
+</html>
