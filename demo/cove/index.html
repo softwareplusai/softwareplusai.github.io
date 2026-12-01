@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cove Studio · Book a visit</title>
-  <meta name="description" content="Sample booking flow. Pick a service, a day, and a time, then see the confirmation.">
+  <title>Cove Studio · Keep an hour</title>
+  <meta name="description" content="Book a facial, a cut, or a first visit at Cove Studio. A fictional sample booking flow.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
@@ -14,34 +14,40 @@
   <div class="flag"><span>Sample · Booking. Cove Studio is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
   <header class="nav"><a class="logo" href="./">Cove Studio</a></header>
   <main class="wrap">
-    <div id="book">
-      <h1>Book a quiet hour.</h1>
-      <p class="lede">A clinic, a salon, or a consultant uses this same shape. Choose a service, a day, and a time.</p>
-      <div class="steps" aria-hidden="true"><span class="on" id="s1">1 Service</span><span id="s2">2 Day</span><span id="s3">3 Time</span></div>
-      <h2>Service</h2>
-      <div class="choices" id="services"></div>
-      <h2 style="margin-top:1.4rem">Day</h2>
-      <div class="days" id="days"></div>
-      <h2>Time</h2>
-      <div class="times" id="times"></div>
-      <label for="who" style="display:block;margin-top:1rem;font-weight:600">Name for the visit</label>
-      <input id="who" style="font:inherit;padding:0.7rem 0.8rem;border-radius:12px;border:1px solid var(--line);width:min(100%,24rem)" placeholder="Your name">
-      <div><button class="btn" id="confirm" type="button">Confirm the visit</button></div>
-      <p id="warn" class="lede" hidden>Choose a service, a day, a time, and a name.</p>
+    <div id="book" class="stage">
+      <figure class="room">
+        <img src="media/room.webp" alt="A quiet bathing room with a stone tub and towels" width="1400" height="900">
+        <figcaption>The quiet room. Phones stay in the locker.</figcaption>
+      </figure>
+      <div>
+        <h1>Keep an hour for yourself.</h1>
+        <p class="lede">A facial, a cut, or a first conversation. Pick the day. We will hold the chair.</p>
+        <div class="steps" aria-hidden="true"><span class="on" id="s1">1 Service</span><span id="s2">2 Day</span><span id="s3">3 Time</span></div>
+        <h2>Service</h2>
+        <div class="choices" id="services"></div>
+        <h2 style="margin-top:1.4rem">Day</h2>
+        <div class="days" id="days"></div>
+        <h2>Time</h2>
+        <div class="times" id="times"></div>
+        <label for="who" style="display:block;margin-top:1rem;font-weight:600">Name on the booking</label>
+        <input id="who" style="font:inherit;padding:0.7rem 0.8rem;border-radius:12px;border:1px solid var(--line);width:min(100%,24rem)" placeholder="Your name">
+        <div><button class="btn" id="confirm" type="button">Hold this hour</button></div>
+        <p id="warn" class="lede" hidden>Choose a service, a day, a time, and a name.</p>
+      </div>
     </div>
     <div id="done" hidden>
-      <h1>You are booked.</h1>
+      <h1>The hour is yours.</h1>
       <div class="card" id="receipt"></div>
-      <p class="lede">This confirmation lives in this browser. A live studio would send it by message.</p>
-      <button class="btn" id="again" type="button">Book another</button>
+      <p class="lede">This confirmation stays in this browser. A live studio would send it by message.</p>
+      <button class="btn" id="again" type="button">Book another hour</button>
     </div>
   </main>
   <footer class="site">Cove Studio · Sample booking</footer>
   <script>
     var services = [
-      { id: "consult", name: "Consult", detail: "40 min · $70" },
-      { id: "facial", name: "Facial", detail: "55 min · $110" },
-      { id: "cut", name: "Cut", detail: "45 min · $65" }
+      { id: "consult", name: "First conversation", detail: "40 min · $70", line: "Skin, hair, and what you actually have time for." },
+      { id: "facial", name: "Signature facial", detail: "55 min · $110", line: "Cleanse, a slow massage, and nothing else on the calendar." },
+      { id: "cut", name: "Cut and finish", detail: "45 min · $65", line: "A cut that still looks like you meant it on Thursday." }
     ];
     var times = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
     var state = { service: "", day: "", time: "" };
@@ -65,7 +71,7 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "choice";
-      button.innerHTML = "<strong>" + service.name + "</strong><span>" + service.detail + "</span>";
+      button.innerHTML = "<strong>" + service.name + "</strong><span>" + service.detail + "</span><span>" + service.line + "</span>";
       button.addEventListener("click", function () {
         state.service = service.name + " · " + service.detail;
         serviceBox.querySelectorAll("button").forEach(function (node) { node.classList.remove("on"); });
@@ -111,7 +117,10 @@
       }
       document.getElementById("book").hidden = true;
       document.getElementById("done").hidden = false;
-      document.getElementById("receipt").innerHTML = "<strong>" + name + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>";
+      var safe = name.replace(/[&<>"]/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[ch];
+      });
+      document.getElementById("receipt").innerHTML = "<strong>" + safe + "</strong><p>" + state.service + "</p><p>" + state.day + " at " + state.time + "</p>";
     });
     document.getElementById("again").addEventListener("click", function () { location.reload(); });
   </script>
