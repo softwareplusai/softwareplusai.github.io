@@ -221,18 +221,21 @@ footer.site {
 .cover {
   position: relative;
   min-height: 84vh;
-  display: flex;
-  align-items: flex-end;
   color: #fffdf8;
   background: #1c1915;
 }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover-frame {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: min(1080px, 100%);
-  margin: 0 auto;
-  padding: 5rem 1.4rem 2.2rem;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  margin: 0;
+  padding: 2rem 1.5rem 2.2rem;
+  display: flex;
+  justify-content: flex-start;
 }
 .cover-copy {
   max-width: 36rem;
@@ -278,6 +281,6 @@ footer.site {
   .band-stats .stats article { border-right: none; border-bottom: 1px solid var(--line); }
   .band-stats .stats article:last-child { border-bottom: none; }
   .cover { min-height: 70vh; }
-  .cover-frame { padding: 3.2rem 1rem 1.3rem; }
+  .cover-frame { padding: 1.4rem 1rem 1.3rem; }
   .cover-copy { padding: 1.2rem 1.15rem 1.15rem; }
 }
