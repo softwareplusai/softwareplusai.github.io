@@ -351,6 +351,10 @@ h1 {
   margin: 0;
 }
 
+.dek + .cards-grid {
+  margin-top: 2.5rem;
+}
+
 .project-card {
   background: var(--card);
   border: 1px solid var(--line);

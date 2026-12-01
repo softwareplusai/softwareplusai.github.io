@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Halden &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div class="flag"><span>Sample · Company website. Halden &amp; Co. is fictional.</span><span><a href="../../">Software+AI</a> · <a href="../">All samples</a></span></div>
+  <header class="nav">
+    <a class="logo" href="./">Halden &amp; Co.</a>
+    <nav aria-label="Studio">
+      <a href="./">Home</a>
+      <a href="./#rooms">Work</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1>When do you open?</h1>
+    <p class="lede">Tell us the room and the date. On a live site this note reaches the studio. Here it stays in the browser.</p>
+    <form id="note" style="max-width:36rem">
+      <label for="name">Name</label>
+      <input id="name" name="name" required autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="kind">What you need</label>
+      <select id="kind" name="kind">
+        <option>A drawing</option>
+        <option>A full fit-out</option>
+        <option>A season visit</option>
+        <option>Not sure yet</option>
+      </select>
+      <label for="room">The room, and when it has to be ready</label>
+      <textarea id="room" name="room" rows="4" required></textarea>
+      <div class="actions"><button class="btn" type="submit">Send the note</button></div>
+      <div class="note" id="done" hidden>
+        <strong>Noted. Nothing left this browser.</strong>
+        <p>On a live site, Leah would answer within a day with two times to walk the room. The visit is free. You leave with a sense of the weeks, and a price only after the drawing.</p>
+      </div>
+    </form>
+  </main>
+  <footer class="site"><span>Halden &amp; Co. · Sample site</span><a href="./">Home</a></footer>
+  <script>
+    document.getElementById("note").addEventListener("submit", function (event) {
+      event.preventDefault();
+      document.getElementById("done").hidden = false;
+    });
+  </script>
+</body>
+</html>
