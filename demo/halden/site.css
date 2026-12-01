@@ -210,31 +210,35 @@ footer.site {
   flex-wrap: wrap;
 }
 .cover {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 2rem;
-  align-items: center;
-  max-width: 1080px;
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: flex-end;
+  color: #fffdf8;
+  background: #1c1915;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-frame {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
   margin: 0 auto;
-  padding: 1.6rem 1.4rem 0.2rem;
+  padding: 5rem 1.4rem 2.2rem;
 }
-.cover-copy { min-width: 0; }
-.cover-photo {
-  margin: 0;
+.cover-copy {
+  max-width: 36rem;
+  padding: 1.45rem 1.5rem 1.35rem;
   border-radius: 22px;
-  overflow: hidden;
-  min-width: 0;
-  background: #ebe3d6;
+  background: rgba(16, 12, 9, 0.62);
+  border: 1px solid rgba(255, 253, 248, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
-.cover-photo img {
-  width: 100%;
-  height: 560px;
-  object-fit: cover;
-  object-position: center 42%;
-  display: block;
-}
-.cover h1 { max-width: 12ch; }
-.cover .lede { max-width: 34rem; }
+.cover h1 { color: #fffdf8; max-width: 11ch; }
+.cover .lede { color: rgba(255, 253, 248, 0.92); max-width: none; }
+.cover .eyebrow { color: #f0c7b4; }
+.btn.on-photo { background: #fffdf8; color: #1c1915; }
+.btn.ghost.on-photo { background: transparent; color: #fffdf8; border-color: rgba(255, 253, 248, 0.55); }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .stats article { padding: 1.2rem 0 1rem; border-bottom: 1px solid var(--line); }
 .stats strong { display: block; font-family: Fraunces, serif; font-size: 1.85rem; font-weight: 560; letter-spacing: -0.03em; }
@@ -261,7 +265,8 @@ footer.site {
 .close-band h2 { color: #fffdf8; }
 .close-band p { color: rgba(246, 241, 232, 0.8); max-width: 36rem; }
 @media (max-width: 800px) {
-  .hero, .grid, ol.path, .stats, .offers, .cover { grid-template-columns: 1fr; }
-  .cover { padding-top: 1.1rem; }
-  .cover-photo img { height: 280px; }
+  .hero, .grid, ol.path, .stats, .offers { grid-template-columns: 1fr; }
+  .cover { min-height: 70vh; }
+  .cover-frame { padding: 3.2rem 1rem 1.3rem; }
+  .cover-copy { padding: 1.2rem 1.15rem 1.15rem; }
 }
