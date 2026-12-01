@@ -20,6 +20,10 @@
   </header>
   <main class="wrap">
     <div class="layout" id="product"></div>
+    <section class="also-band" id="also" hidden>
+      <h2>Also on the counter</h2>
+      <div class="also" id="also-grid"></div>
+    </section>
   </main>
   <footer class="site"><span>Field &amp; Grain · Sample shop</span><a href="./">Back to goods</a></footer>
   <script src="shop.js?v=2"></script>
@@ -31,11 +35,13 @@
       root.innerHTML = "<p>That good is not on the counter. <a href=\"./\">See the goods.</a></p>";
     } else {
       document.title = item.name + " · Field & Grain";
+      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div class=\"product-copy\"><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"meta\">" + item.size + "</p><p class=\"lede\">" + item.note + "</p><div class=\"buy\"><div class=\"qty\"><button type=\"button\" id=\"less\" aria-label=\"Fewer\">−</button><span id=\"qty\">1</span><button type=\"button\" id=\"more\" aria-label=\"More\">+</button></div><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button></div><p class=\"note\" id=\"added\" hidden></p></div>";
       var others = FIELD.filter(function (good) { return good.id !== item.id; }).slice(0, 2);
-      var also = others.map(function (good) {
-        return "<a class=\"card\" href=\"product.html?id=" + good.id + "\"><div class=\"photo\"><img src=\"" + good.photo + "\" alt=\"\"></div><div class=\"body\"><h2>" + good.name + "</h2><p class=\"price\">$" + good.price + "</p></div></a>";
+      var also = document.getElementById("also");
+      also.hidden = false;
+      document.getElementById("also-grid").innerHTML = others.map(function (good) {
+        return "<a class=\"also-card\" href=\"product.html?id=" + good.id + "\"><img src=\"" + good.photo + "\" alt=\"\"><div><h3>" + good.name + "</h3><p class=\"meta\">" + good.size + "</p><p class=\"price\">$" + good.price + "</p></div></a>";
       }).join("");
-      root.innerHTML = "<div class=\"photo\"><img src=\"" + item.photo + "\" alt=\"\"></div><div><p class=\"price\">$" + item.price + "</p><h1>" + item.name + "</h1><p class=\"meta\">" + item.size + "</p><p class=\"lede\">" + item.note + "</p><div class=\"qty\"><button type=\"button\" id=\"less\" aria-label=\"Fewer\">−</button><span id=\"qty\">1</span><button type=\"button\" id=\"more\" aria-label=\"More\">+</button></div><div><button class=\"btn\" id=\"add\" type=\"button\">Add to basket</button></div><p class=\"note\" id=\"added\" hidden></p><h2 style=\"margin-top:2rem\">Also on the counter</h2><div class=\"also\">" + also + "</div></div>";
       var count = 1;
       var qtyNode = document.getElementById("qty");
       document.getElementById("less").addEventListener("click", function () {
